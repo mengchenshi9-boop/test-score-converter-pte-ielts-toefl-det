@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Convert a score now",
-      "href": "/",
+      "href": "/#converter",
       "primary": true
     },
     {
@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Pick your test",
-          "body": "Choose which of the four scales your score is on: PTE Academic, IELTS, TOEFL iBT or the Duolingo English Test."
+          "body": "Open the first dropdown and choose the test your score is on."
         },
         {
           "title": "Enter your score",
@@ -31,18 +31,36 @@
         },
         {
           "title": "Choose the target scale",
-          "body": "Pick the test your institution asks for, in either direction."
+          "body": "Pick the test your institution asks for — the dropdowns work in either direction."
         },
         {
           "title": "Read the equivalent",
-          "body": "You get the equivalent score, the official table it comes from, and the date that table was last checked."
+          "body": "The answer arrives on the slip below: the equivalent score, the official table it comes from, and the date that table was last checked."
         }
       ]
     },
     {
       "id": "data-sources",
       "title": "Where the numbers come from",
-      "body": "Every conversion is read off the test publishers' own concordance tables — the published comparisons that map one test's scale onto another's. PTE Academic scores run from 10 to 90 and are set by [Pearson's own score guide](https://www.pearsonpte.com/scoreguide); IELTS band scores run from 0 to 9, as [IELTS explains](https://www.ielts.org/). Pearson also publishes what a score means in practice, including how it sits against [CEFR levels](https://www.pearsonpte.com/pte-academic/scoring/understand-your-score/). When the publishers update a table, the check date on your result moves with it. Institutions can set their own minimum scores, so treat every equivalent as indicative and confirm it with the place you are applying to. This site is independent and not affiliated with Pearson, IELTS, ETS or Duolingo — see our [Terms of Use](/terms/)."
+      "body": "Every conversion is read off the test publishers' own concordance tables — the published comparisons that map one test's scale onto another's. Institutions set their own minimum scores, so treat every equivalent as indicative and confirm it with the place you are applying to. When the publishers update a table, the check date shown with every result moves with it.\n\nThis site is independent and not affiliated with Pearson, IELTS, ETS or Duolingo — see our [Terms of Use](/terms/).",
+      "items": [
+        {
+          "label": "PTE Academic",
+          "body": "Scores run from 10 to 90, set by [Pearson's own score guide](https://www.pearsonpte.com/scoreguide). Pearson also publishes how a score sits against [CEFR levels](https://www.pearsonpte.com/pte-academic/scoring/understand-your-score/)."
+        },
+        {
+          "label": "IELTS",
+          "body": "Band scores run from 0 to 9, as [IELTS explains](https://www.ielts.org/)."
+        },
+        {
+          "label": "TOEFL iBT",
+          "body": "Scores run from 0 to 120; its concordance table is queued for a fresh re-check."
+        },
+        {
+          "label": "Duolingo English Test",
+          "body": "Scores run from 10 to 160; its table is queued for a fresh re-check."
+        }
+      ]
     },
     {
       "id": "compare-link",

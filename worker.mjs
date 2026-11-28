@@ -123,6 +123,26 @@ function jsonResponse(body, status) {
   });
 }
 
+// The environment's own D1 holds the two tables the Worker writes. The
+// migrations (migrations/0001, 0002) create them; the first write also makes
+// sure they exist, so a database that has not had its migrations applied
+// (a fresh local copy, a new environment) answers instead of turning the
+// visitor's submit into a 500. Same schema as the migrations, idempotent,
+// run at most once per isolate.
+let tablesEnsured = false;
+async function ensureTables(env) {
+  if (tablesEnsured) return;
+  // D1's exec() splits a multi-statement string on newlines, so the DDL goes
+  // through batch() — one single-line statement each. Same schema as the
+  // migrations; idempotent.
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS contact_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL DEFAULT '', email TEXT NOT NULL, message TEXT NOT NULL, created_at TEXT NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT, occurred_at TEXT NOT NULL)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events (occurred_at)"),
+  ]);
+  tablesEnsured = true;
+}
+
 async function handleContact(request, env) {
   const url = new URL(request.url);
   if (request.method === "GET" || request.method === "HEAD") {
@@ -146,6 +166,7 @@ async function handleContact(request, env) {
   if (!emailOk || !messageOk) return jsonResponse({ ok: false, error: "invalid" }, 400);
   if (!env.DB) return jsonResponse({ ok: false, error: "storage_missing" }, 503);
   try {
+    await ensureTables(env);
     await env.DB
       .prepare("INSERT INTO contact_messages (name, email, message, created_at) VALUES (?, ?, ?, ?)")
       .bind(name, email, message, new Date().toISOString())
@@ -157,12 +178,85 @@ async function handleContact(request, env) {
   }
 }
 
+// ---- POST /api/_site/events: the site's own metric events -------------------
+// page_view (with its entrance/returning props), task_start and task_complete
+// land here from lib/track.ts. Kept in shipsite_events on the environment's
+// own database; rows older than 90 days are pruned at most once an hour, and
+// one visitor cannot flood the table (30 events a minute).
+
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const EVENT_PRUNE_INTERVAL_MS = 60 * 60 * 1000;
+const EVENT_RATE_LIMIT_PER_MINUTE = 30;
+const lastEventPrune = { at: 0 };
+const eventWindow = new Map(); // visitor key -> [windowStartMs, count]
+
+function eventId() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return "evt_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function eventAllowed(visitorKey) {
+  const now = Date.now();
+  const entry = eventWindow.get(visitorKey);
+  if (!entry || now - entry[0] > 60000) {
+    eventWindow.set(visitorKey, [now, 1]);
+    return true;
+  }
+  entry[1] += 1;
+  return entry[1] <= EVENT_RATE_LIMIT_PER_MINUTE;
+}
+
+async function handleEvents(request, env) {
+  if (request.method !== "POST") {
+    return new Response(null, { status: 405, headers: { Allow: "POST" } });
+  }
+  const visitorKey = request.headers.get("x-shipsite-qa-visit") || request.headers.get("cf-connecting-ip") || "unknown";
+  if (!eventAllowed(visitorKey)) return jsonResponse({ ok: false, error: "rate_limited" }, 429);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ ok: false, error: "bad_request" }, 400);
+  }
+  const record = typeof body === "object" && body !== null ? body : {};
+  const name = String(record.name ?? "");
+  const path = String(record.path ?? "/").slice(0, 256);
+  const props = record.props;
+  if (!EVENT_NAME.test(name)) return jsonResponse({ ok: false, error: "bad_name" }, 400);
+  if (!path.startsWith("/")) return jsonResponse({ ok: false, error: "bad_path" }, 400);
+  if (typeof props !== "object" || props === null || Array.isArray(props)) {
+    return jsonResponse({ ok: false, error: "bad_props" }, 400);
+  }
+  if (!env.DB) return jsonResponse({ ok: false, error: "storage_missing" }, 503);
+  try {
+    await ensureTables(env);
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(eventId(), name, path, JSON.stringify(props), new Date().toISOString())
+      .run();
+    if (Date.now() - lastEventPrune.at > EVENT_PRUNE_INTERVAL_MS) {
+      lastEventPrune.at = Date.now();
+      await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+        .bind(new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString())
+        .run();
+    }
+    return jsonResponse({ ok: true });
+  } catch (error) {
+    console.error("event-store-failed:", error && typeof error === "object" && "message" in error ? error.message : error);
+    return jsonResponse({ ok: false, error: "store_failed" }, 500);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname === "/api/contact") {
       return handleContact(request, env);
+    }
+    if (new URL(request.url).pathname === "/api/_site/events") {
+      return handleEvents(request, env);
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

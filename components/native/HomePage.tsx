@@ -11,6 +11,7 @@ import { renderRich } from "./rich";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SCALES, TEST_ORDER } from "@/lib/scores";
 import { ConcordanceExcerpt, ScoreReportFigure } from "./ScoreFigures";
+import type { ReactNode } from "react";
 import type { NativeRouteProps } from "./registry";
 
 type Step = { title: string; body: string };
@@ -19,28 +20,39 @@ type Section = {
   title?: string;
   body?: string;
   steps?: Step[];
+  items?: { label: string; body: string }[];
 };
 
-function HomeSection({ section }: { section: Section }) {
+// The sources section's prose: its first paragraph opens the list of tables,
+// the rest close it, so the column reads intro → list → caveats.
+function sourceParas(section: Section, start: number): ReactNode[] {
+  return (section.body ?? "")
+    .split("\n\n")
+    .slice(start)
+    .map((para, index) => <p key={`${start}-${index}`}>{renderRich(para)}{" "}</p>);
+}
+
+function HomeSection({ section, actions }: { section: Section; actions?: ReactNode }) {
   if (section.id === "how-to-use") {
     return (
       <section className="band" id={section.id}>
         <div className="container split">
           <div>
-            <h2>{section.title}</h2>
-            <p>{renderRich(section.body)}</p>
+            <h2>{section.title}{" "}</h2>
+            <p>{renderRich(section.body)}{" "}</p>
             <ol className="steps">
               {(section.steps ?? []).map((step) => (
                 <li key={step.title}>
                   <div>
-                    <strong>{step.title}</strong>
-                    <p>{renderRich(step.body)}</p>
+                    <strong>{step.title}{" "}</strong>
+                    <p>{renderRich(step.body)}{" "}</p>
                   </div>
                 </li>
               ))}
             </ol>
           </div>
           <Photo
+            eager
             src="/images/how-to-use-phone.png"
             alt="A person seen from behind at a wooden table, holding a smartphone; books and a notebook lie beside it."
             caption="One hand, one phone: the same conversion works between two stops on a commute."
@@ -57,10 +69,17 @@ function HomeSection({ section }: { section: Section }) {
             <ConcordanceExcerpt />
           </div>
           <div>
-            <h2>{section.title}</h2>
-            {(section.body ?? "").split("\n\n").map((para, index) => (
-              <p key={index}>{renderRich(para)}</p>
-            ))}
+            <h2>{section.title}{" "}</h2>
+            {sourceParas(section, 0).slice(0, 1)}
+            <ul className="source-list" aria-label="The source table behind each test">
+              {(section.items ?? []).map((item) => (
+                <li key={item.label}>
+                  <strong>{item.label}{" "}</strong>
+                  <span>{renderRich(item.body)}{" "}</span>
+                </li>
+              ))}
+            </ul>
+            {sourceParas(section, 1)}
           </div>
         </div>
       </section>
@@ -73,19 +92,20 @@ function HomeSection({ section }: { section: Section }) {
       <section className="band" id={section.id}>
         <div className="container split-73">
           <div>
-            <h2>{section.title}</h2>
-            <p>{renderRich(section.body)}</p>
+            <h2>{section.title}{" "}</h2>
+            <p>{renderRich(section.body)}{" "}</p>
             <ul className="scale-list" aria-label="The four scales at a glance">
               {TEST_ORDER.map((id) => (
                 <li key={id}>
-                  <span className="scale-name">{SCALES[id].name}</span>
-                  <span className="scale-pub">{SCALES[id].publisher}</span>
+                  <span className="scale-name">{SCALES[id].name}{" "}</span>
+                  <span className="scale-pub">{SCALES[id].publisher}{" "}</span>
                   <span className="scale-range">
-                    {SCALES[id].min}–{SCALES[id].max}
+                    {SCALES[id].min}–{SCALES[id].max}{" "}
                   </span>
                 </li>
               ))}
             </ul>
+            {actions}
           </div>
           <Photo
             src="/images/compare-link-books.png"
@@ -101,8 +121,8 @@ function HomeSection({ section }: { section: Section }) {
     <section className="band" id={section.id}>
       <div className="container split-73">
         <div>
-          <h2>{section.title}</h2>
-          <p>{renderRich(section.body)}</p>
+          <h2>{section.title}{" "}</h2>
+          <p>{renderRich(section.body)}{" "}</p>
         </div>
         <Photo
           src="/images/compare-link-books.png"
@@ -128,35 +148,39 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <div className="container">
             <div className="stage-grid">
               <div className="stage-main">
-                <h1>{content.h1}</h1>
-                <ScoreConverter t={t} />
-                <p className="lede">{renderRich(content.heroText)}</p>
+                <h1>{content.h1}{" "}</h1>
+                <ScoreConverter t={t} />{" "}
+                <p className="lede">{renderRich(content.heroText)}{" "}</p>
               </div>
               <ScoreReportFigure />
             </div>
           </div>
         </div>
 
+        {/* The page's exit actions close the compare section: one row of
+            buttons, their labels on the column's shared text edge. */}
         {sections.map((section) => (
-          <HomeSection key={section.id} section={section} />
+          <HomeSection
+            key={section.id}
+            section={section}
+            actions={
+              section.id === "compare-link" ? (
+                <div className="section-actions">
+                  {primary ? (
+                    <a className="btn-primary" href={primary.href}>
+                      {primary.label}
+                    </a>
+                  ) : null}
+                  {secondary.map((cta) => (
+                    <a key={cta.href} className="btn-secondary" href={cta.href}>
+                      {cta.label}
+                    </a>
+                  ))}
+                </div>
+              ) : undefined
+            }
+          />
         ))}
-
-        <section className="band" id="home-actions">
-          <div className="container">
-            <div className="section-actions">
-              {primary ? (
-                <a className="btn-primary" href={primary.href}>
-                  {primary.label}
-                </a>
-              ) : null}
-              {secondary.map((cta) => (
-                <a key={cta.href} className="btn-secondary" href={cta.href}>
-                  {cta.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {content.faq?.length ? (
           <section className="band" id="faq">
@@ -164,8 +188,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <dl className="faq">
                 {content.faq.map((entry) => (
                   <div key={entry.question}>
-                    <dt>{entry.question}</dt>
-                    <dd>{renderRich(entry.answer)}</dd>
+                    <dt>{entry.question}{" "}</dt>
+                    <dd>{renderRich(entry.answer)}{" "}</dd>
                   </div>
                 ))}
               </dl>

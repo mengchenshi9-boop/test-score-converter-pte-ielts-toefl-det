@@ -27,12 +27,13 @@ export function Photo({ src, alt, caption, eager, sizes }: PhotoProps) {
             height={derived.height}
             loading={eager ? "eager" : "lazy"}
             decoding="async"
+            fetchPriority={eager ? "high" : undefined}
           />
         </picture>
       ) : (
-        <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" />
+        <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" fetchPriority={eager ? "high" : undefined} />
       )}
-      {caption ? <figcaption>{caption}</figcaption> : null}
+      {caption ? <figcaption>{caption}{" "}</figcaption> : null}
     </figure>
   );
 }

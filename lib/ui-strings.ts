@@ -33,6 +33,7 @@ const primary = {
   convertPending: "Type your score",
   convertReady: "Convert score",
   convertWorking: "Reading the tables…",
+  errEmpty: "Type the score you want to convert first.",
 
   // Score converter — the slip
   slipTitle: "Your equivalent",

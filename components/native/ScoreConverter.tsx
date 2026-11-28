@@ -8,7 +8,7 @@
 // Ported from the plan step's greyscale prototype (state, snapping, the
 // range and below-table error paths); the visual design is the score slip.
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CHECKED_ON,
   SCALES,
@@ -21,6 +21,7 @@ import {
   type TestId,
 } from "@/lib/scores";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/track";
 
 // Every input opens filled with the first acceptance sample's values, so the
 // opening example runs on the first click of the button.
@@ -158,13 +159,18 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   const [sourceTest, setSourceTest] = useState<TestId>(OPENING.source);
   const [score, setScore] = useState<string>(OPENING.score);
   const [targetTest, setTargetTest] = useState<TestId>(OPENING.target);
-  const [result, setResult] = useState<Conversion | null>(null);
-  const [ran, setRan] = useState(false);
+  // The answer is tied to the exact inputs it was computed from. After the
+  // first run it follows the inputs; empty any input and the slip stands down,
+  // so a stale slip can never present itself as the current answer.
+  type Answer = { r: Conversion; source: TestId; score: string; target: TestId };
+  const [answer, setAnswer] = useState<Answer | null>(null);
+  const [hasRun, setHasRun] = useState(false);
+  const [nudged, setNudged] = useState(false);
   const scoreRef = useRef<HTMLInputElement>(null);
 
   const typed = score.trim().length > 0;
   const state: "idle" | "success" | "error" =
-    !ran || result === null ? "idle" : result.ok ? "success" : "error";
+    answer === null ? "idle" : answer.r.ok ? "success" : "error";
 
   // The two scales are always different: picking the one already in the
   // other slot swaps them, so no dead "PTE → PTE" choice ever sits there.
@@ -179,12 +185,44 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
 
   function run() {
     if (!typed) {
+      setNudged(true);
       scoreRef.current?.focus();
       return;
     }
-    setResult(convert(sourceTest, score, targetTest));
-    setRan(true);
+    setNudged(false);
+    const r = convert(sourceTest, score, targetTest);
+    setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
+    setHasRun(true);
+    // The site's own events: one task_start and, when it lands, one
+    // task_complete per conversion.
+    track("task_start");
+    if (r.ok) track("task_complete");
   }
+
+  // After a run the answer follows the inputs: change a scale or the score
+  // and the slip recomputes; empty the score and it stands down. A change
+  // that leaves the typed score without a valid answer — out of the new
+  // scale's range, or below a table's floor — stands the slip down too:
+  // there is no result for these inputs to keep, and the range warning
+  // belongs to the next Convert press, not to a select move.
+  useEffect(() => {
+    if (!hasRun || !typed) {
+      setAnswer(null);
+      return;
+    }
+    const r = convert(sourceTest, score, targetTest);
+    if (!r.ok) {
+      setAnswer(null);
+      return;
+    }
+    setAnswer({
+      r,
+      source: sourceTest,
+      score: score.trim(),
+      target: targetTest,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasRun, sourceTest, score, targetTest]);
 
   return (
     <form
@@ -257,6 +295,7 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
           onClick={(event) => {
             if (!typed) {
               event.preventDefault();
+              setNudged(true);
               scoreRef.current?.focus();
             }
           }}
@@ -266,13 +305,17 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
         <p className="hint">{t.slipPrivacy}</p>
       </div>
       <div data-tool-output aria-live="polite">
-        {ran && result !== null ? (
-          result.ok ? (
-            <SlipView r={result} t={t} />
-          ) : (
-            <FailView f={result} t={t} />
-          )
-        ) : null}
+        {answer === null ? (
+          nudged && !typed ? (
+            <p className="err" role="status">
+              {t.errEmpty}
+            </p>
+          ) : null
+        ) : answer.r.ok ? (
+          <SlipView r={answer.r} t={t} />
+        ) : (
+          <FailView f={answer.r} t={t} />
+        )}
       </div>
     </form>
   );

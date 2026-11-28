@@ -7,8 +7,10 @@
 // come from lib/ui-strings — never a literal sentence, never lib/site-config
 // at run time.
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { uiStringsFor } from "@/lib/ui-strings";
+import VisitPing from "./VisitPing";
 import type { NativeRouteProps } from "../native/registry";
 
 type ChromeConfig = NativeRouteProps["config"];
@@ -49,28 +51,58 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
   const pathname = usePathname() ?? currentPath ?? "/";
   const current = cleanPath(pathname);
   const isCurrent = (href: string) => cleanPath(href) === current;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
+  const navLink = (item: ChromeConfig["nav"][number], onPick?: () => void) => (
+    <a
+      key={item.href}
+      href={item.href}
+      aria-current={isCurrent(item.href) ? "page" : undefined}
+      onClick={onPick}
+    >
+      {item.label}{" "}
+    </a>
+  );
+
   return (
     <header className="site chrome-head">
+      {/* The site's own analytics: marks this page view once per tab. */}
+      <VisitPing />
       <a className="skip" href="#main">
         {t.skipToContent}
       </a>
       <div className="container chrome-bar">
         <BrandMark config={config} />
         <nav className="chrome-nav" aria-label="Main">
-          {config.nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={isCurrent(item.href) ? "page" : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
+          {config.nav.map((item) => navLink(item))}
         </nav>
         <a className="btn-primary chrome-cta" href="/#converter">
           {t.headerCta}
         </a>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {t.menuToggle}
+        </button>
       </div>
+      {/* The drawer stays in the DOM so the phone header always carries its
+          menu; `hidden` keeps it closed for visitors and assistive tech. */}
+      <nav
+        id="site-menu"
+        className="chrome-drawer"
+        aria-label="Main"
+        hidden={!menuOpen}
+      >
+        {config.nav.map((item) => navLink(item, closeMenu))}
+        <a className="btn-primary chrome-cta" href="/#converter" onClick={closeMenu}>
+          {t.headerCta}
+        </a>
+      </nav>
     </header>
   );
 }
@@ -85,10 +117,10 @@ export function SiteFooter({ config }: ChromeProps) {
           </div>
           {(config.footerGroups ?? []).map((group) => (
             <div key={group.title} className="foot-col">
-              <p className="foot-title">{group.title}</p>
+              <p className="foot-title">{group.title}{" "}</p>
               {group.links.map((link) => (
                 <a key={link.href} href={link.href}>
-                  {link.label}
+                  {link.label}{" "}
                 </a>
               ))}
             </div>

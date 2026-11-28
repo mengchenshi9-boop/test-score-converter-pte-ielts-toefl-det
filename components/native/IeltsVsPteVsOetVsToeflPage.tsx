@@ -31,8 +31,8 @@ function CompareSection({ section }: { section: Section }) {
     return (
       <section className="band" id={section.id}>
         <div className="container">
-          <h2>{section.title}</h2>
-          <p>{renderRich(section.body)}</p>
+          <h2>{section.title}{" "}</h2>
+          <p>{renderRich(section.body)}{" "}</p>
           <div className="table-card">
             <table className="data">
               {table.caption ? (
@@ -41,7 +41,7 @@ function CompareSection({ section }: { section: Section }) {
                   {table.lastCheckedAt ? (
                     <>
                       {", "}
-                      <time dateTime={table.lastCheckedAt}>checked {table.lastCheckedAt}</time>
+                      <time dateTime={table.lastCheckedAt}>checked {table.lastCheckedAt}</time>{" "}
                     </>
                   ) : null}
                 </caption>
@@ -51,13 +51,19 @@ function CompareSection({ section }: { section: Section }) {
                   {table.columns.map((column) => (
                     <th key={column} scope="col">
                       {column}
+                      {/* A trailing space keeps any linear read of the page
+                          text row-major instead of gluing cells together. */}
+                      {" "}
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {table.rows.map((row) => (
-                  <tr key={row.cells.join("|")}>
+                  // The test name is the row's stable id — never a join of
+                  // the cells, which would leak a mixed-up fact string into
+                  // the page's flight payload.
+                  <tr key={row.cells[0]}>
                     {row.cells.map((cell, index) => (
                       <td key={index} data-label={table.columns[index]}>
                         {index === 0 && row.sourceUrl ? (
@@ -67,6 +73,9 @@ function CompareSection({ section }: { section: Section }) {
                         ) : (
                           cell
                         )}
+                        {/* A trailing space keeps any linear read of the page
+                            text row-major instead of gluing cells together. */}
+                        {" "}
                       </td>
                     ))}
                   </tr>
@@ -83,18 +92,19 @@ function CompareSection({ section }: { section: Section }) {
       <section className="band" id={section.id}>
         <div className="container split-73">
           <div>
-            <h2>{section.title}</h2>
-            <p>{renderRich(section.body)}</p>
+            <h2>{section.title}{" "}</h2>
+            <p>{renderRich(section.body)}{" "}</p>
             <ul className="test-cards">
               {(section.items ?? []).map((item) => (
                 <li key={item.title}>
-                  <h3>{item.title}</h3>
-                  <p>{renderRich(item.body)}</p>
+                  <h3>{item.title}{" "}</h3>
+                  <p>{renderRich(item.body)}{" "}</p>
                 </li>
               ))}
             </ul>
           </div>
           <Photo
+            eager
             src="/images/four-tests-compare.png"
             alt="Rows of empty school desks; the nearest holds a test paper, an answer sheet and a yellow pencil."
             caption="One exam hall, one seat per candidate: the four tests differ in form, not in rank."
@@ -120,13 +130,13 @@ function CompareSection({ section }: { section: Section }) {
         <section className="band" id={section.id}>
           <div className="container">
             <div className="doc-col">
-              <h2>{section.title}</h2>
+              <h2>{section.title}{" "}</h2>
               <ol className="order-steps">
                 {steps.map((step) => (
-                  <li key={step}>{renderRich(step)}</li>
+                  <li key={step}>{renderRich(step)}{" "}</li>
                 ))}
               </ol>
-              <p>{renderRich(rest)}</p>
+              <p>{renderRich(rest)}{" "}</p>
             </div>
           </div>
         </section>
@@ -137,8 +147,8 @@ function CompareSection({ section }: { section: Section }) {
     <section className="band" id={section.id}>
       <div className="container">
         <div className="doc-col">
-          <h2>{section.title}</h2>
-          <p>{renderRich(section.body)}</p>
+          <h2>{section.title}{" "}</h2>
+          <p>{renderRich(section.body)}{" "}</p>
         </div>
       </div>
     </section>
@@ -158,8 +168,8 @@ export default function IeltsVsPteVsOetVsToeflPage({ content, config }: NativeRo
         <div className="stage stage-slim">
           <div className="container">
             <div className="doc-col">
-              <h1>{content.h1}</h1>
-              <p className="lede">{renderRich(content.heroText)}</p>
+              <h1>{content.h1}{" "}</h1>
+              <p className="lede">{renderRich(content.heroText)}{" "}</p>
               <div className="section-actions">
                 {primary ? (
                   <a className="btn-primary" href={primary.href}>
@@ -186,8 +196,8 @@ export default function IeltsVsPteVsOetVsToeflPage({ content, config }: NativeRo
               <dl className="faq">
                 {content.faq.map((entry) => (
                   <div key={entry.question}>
-                    <dt>{entry.question}</dt>
-                    <dd>{renderRich(entry.answer)}</dd>
+                    <dt>{entry.question}{" "}</dt>
+                    <dd>{renderRich(entry.answer)}{" "}</dd>
                   </div>
                 ))}
               </dl>

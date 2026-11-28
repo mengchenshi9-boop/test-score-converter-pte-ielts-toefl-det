@@ -53,11 +53,13 @@
    Nothing here is under 13px; nothing here draws a decorative rule.
    ========================================================================== */
 
-/* Skip link — first focusable thing on every page. */
+/* Skip link — first focusable thing on every page. Its resting text sits on
+   the site's one content edge: the container's inner edge, pulled left by the
+   badge's own 18px padding so the label itself starts exactly on that edge. */
 .skip {
   position: absolute;
   top: 12px;
-  left: 12px;
+  left: max(12px, calc(max((100% - var(--container)) / 2, 0px) + clamp(16px, 4vw, 32px) - 18px));
   z-index: 60;
   background: var(--accent);
   color: var(--ink);
@@ -71,16 +73,48 @@
 }
 .skip:focus-visible { transform: translateY(0); }
 
-/* Header: brand left, links grouped close, main action far right. */
-.chrome-bar { display: flex; align-items: center; gap: 28px; padding-block: 14px; }
+/* Header: brand left, links grouped close, main action far right. The bar
+   itself is chrome — header.site (the recipe) paints it a tone deeper than
+   the page ground and sticks it to the top while the page scrolls. */
+.chrome-head { padding-block: 6px; }
+.chrome-bar { display: flex; align-items: center; gap: 28px; padding-block: 8px; }
 .chrome-bar .brand { margin-right: auto; }
+.chrome-nav { display: flex; gap: 28px; align-items: center; }
 .brand-logo { display: block; width: 28px; height: 28px; border-radius: 7px; object-fit: cover; }
 .chrome-cta { flex: none; }
+/* Phone: the nav sits behind a Menu toggle; the open drawer lists the same
+   links plus the header's action, on the header's own darker tone. */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #3F565B;
+  border-radius: var(--radius-field);
+  background: transparent;
+  color: #F7F8F3;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.menu-toggle:active { background: #0F2F37; }
+.chrome-drawer { display: none; padding: 4px clamp(16px, 4vw, 32px) 16px; background: #0D282F; }
+.chrome-drawer a { display: block; padding: 10px 0; font-size: 16px; text-decoration: none; color: #F7F8F3; }
+.chrome-drawer a:hover,
+.chrome-drawer a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }
+.chrome-drawer .chrome-cta { margin-top: 10px; }
+/* The closed drawer stays in the DOM for the phone header's menu; the
+   attribute wins over the media rule's display:grid. */
+.chrome-drawer[hidden] { display: none; }
 @media (max-width: 720px) {
-  .chrome-bar { flex-wrap: wrap; row-gap: 6px; }
-  .chrome-bar .brand { flex: 1 1 100%; }
+  .chrome-bar { flex-wrap: nowrap; }
+  .chrome-bar .brand { flex: 1 1 auto; }
   .chrome-bar .chrome-cta { display: none; }
-  .chrome-nav { flex-basis: 100%; gap: 24px; padding-block: 2px; }
+  .chrome-nav { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .chrome-drawer { display: grid; }
 }
 
 /* Buttons that are anchors share the .primary geometry: one primary look
@@ -102,8 +136,8 @@
   cursor: pointer;
   transition: background 0.16s var(--ease), transform 0.1s var(--ease);
 }
-.btn-primary:hover { background: #ffc45f; }
-.btn-primary:active { background: #d79b27; transform: translateY(1px); }
+.btn-primary:hover { background: #e2a41e; }
+.btn-primary:active { background: #c88c10; transform: translateY(1px); }
 
 .quiet-link {
   display: inline-flex;
@@ -145,7 +179,7 @@
 /* Reading column for legal and comparison prose. It starts on the site's one
    content edge (every block on every page reads from that edge); its width,
    not a centred box, sets the measure. */
-.doc-col { max-width: 72ch; }
+.doc-col { max-width: 65ch; }
 .stage-slim { padding-block: var(--space-4) var(--space-2); }
 .doc-body { padding-block: var(--space-3) var(--space-5); }
 .doc-body section { margin-top: var(--space-4); }
@@ -289,6 +323,14 @@ ul.test-cards { grid-template-columns: minmax(0, 1fr); }
 .scale-list .scale-name { color: var(--text); font-weight: 600; }
 .scale-list .scale-pub { font-size: 14px; }
 .scale-list .scale-range { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--text); }
+/* The sources list on the deep band: one row per test — publisher and table
+   status beside the name, so the column scans like the slip's own rows. */
+.source-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
+.source-list li { display: grid; grid-template-columns: minmax(8.5em, auto) minmax(0, 1fr); gap: 2px 16px; align-items: baseline; font-size: 15px; color: var(--muted); }
+.source-list strong { color: var(--text); font-weight: 600; }
+@media (max-width: 560px) {
+  .source-list li { grid-template-columns: minmax(0, 1fr); }
+}
 /* Table test names link to the publisher: underline marks it on the slip. */
 .table-card a { text-decoration: underline; text-underline-offset: 2px; }
 /* Guidance sections under the form, inside the form column. */
@@ -297,8 +339,8 @@ ul.test-cards { grid-template-columns: minmax(0, 1fr); }
 .stage-main .lede { margin-top: var(--space-3); }
 
 /* --- Second pass, after looking at the rendered pages --- */
-/* The header nav links read as one run of words ("ConverterWhich Test?"). */
-.chrome-nav { display: flex; gap: 28px; align-items: center; }
+/* (The header nav rule moved up beside the chrome bar, so the phone media
+   block below the header can hide it: same specificity, later wins.) */
 /* Ordered steps need list-item display: grid hides the numbers. */
 ol.order-steps { display: block; list-style: decimal; }
 .order-steps li { margin-bottom: 10px; }

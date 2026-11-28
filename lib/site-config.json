@@ -267,7 +267,7 @@
         },
         {
           "type": "group",
-          "variant": "stage 场地",
+          "variant": "stage",
           "children": [
             {
               "type": "row",
@@ -403,7 +403,7 @@
           },
           {
             "type": "group",
-            "variant": "场地",
+            "variant": "venue",
             "children": [
               {
                 "type": "row",
@@ -512,7 +512,7 @@
           },
           {
             "type": "group",
-            "variant": "场地",
+            "variant": "venue",
             "children": [
               {
                 "type": "hero",
@@ -561,7 +561,7 @@
           },
           {
             "type": "group",
-            "variant": "场地",
+            "variant": "venue",
             "children": [
               {
                 "type": "hero",
@@ -605,7 +605,7 @@
           },
           {
             "type": "group",
-            "variant": "场地",
+            "variant": "venue",
             "children": [
               {
                 "type": "hero",
@@ -649,7 +649,7 @@
           },
           {
             "type": "group",
-            "variant": "stage 场地",
+            "variant": "stage",
             "children": [
               {
                 "type": "row",

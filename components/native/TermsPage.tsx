@@ -17,8 +17,8 @@ export default function TermsPage({ content, config }: NativeRouteProps) {
         <div className="stage stage-slim">
           <div className="container">
             <div className="doc-col">
-              <h1>{content.h1}</h1>
-              <p className="lede">{renderRich(content.heroText)}</p>
+              <h1>{content.h1}{" "}</h1>
+              <p className="lede">{renderRich(content.heroText)}{" "}</p>
             </div>
           </div>
         </div>
@@ -26,8 +26,8 @@ export default function TermsPage({ content, config }: NativeRouteProps) {
           <div className="doc-col">
             {sections.map((section) => (
               <section key={section.id} id={section.id}>
-                <h2>{section.title}</h2>
-                <p>{renderRich(section.body)}</p>
+                <h2>{section.title}{" "}</h2>
+                <p>{renderRich(section.body)}{" "}</p>
               </section>
             ))}
           </div>

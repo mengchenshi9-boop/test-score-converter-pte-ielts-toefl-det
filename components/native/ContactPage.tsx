@@ -18,14 +18,14 @@ type Section = { id: string; title?: string; body?: string; items?: Item[] };
 function ContactSection({ section }: { section: Section }) {
   return (
     <section id={section.id}>
-      <h2>{section.title}</h2>
-      {section.body ? <p>{renderRich(section.body)}</p> : null}
+      <h2>{section.title}{" "}</h2>
+      {section.body ? <p>{renderRich(section.body)}{" "}</p> : null}
       {section.items?.length ? (
         <ul className="help-list">
           {section.items.map((item) => (
             <li key={item.title}>
-              <strong>{item.title}</strong>
-              <p>{renderRich(item.body)}</p>
+              <strong>{item.title}{" "}</strong>
+              <p>{renderRich(item.body)}{" "}</p>
             </li>
           ))}
         </ul>
@@ -48,8 +48,8 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         <div className="stage stage-slim">
           <div className="container">
             <div className="doc-col">
-              <h1>{content.h1}</h1>
-              <p className="lede">{renderRich(content.heroText)}</p>
+              <h1>{content.h1}{" "}</h1>
+              <p className="lede">{renderRich(content.heroText)}{" "}</p>
             </div>
           </div>
         </div>
@@ -61,6 +61,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
             </div>
             <div className="contact-help">
               <Photo
+                eager
                 src="/images/contact-desk.png"
                 alt="Black-and-white overhead view of a wooden desk with a dip pen, a handwritten note and sealed envelopes."
                 caption="A letter, a pen and sealed envelopes: a message sent to a person who reads it."
