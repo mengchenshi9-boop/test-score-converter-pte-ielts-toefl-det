@@ -54,11 +54,11 @@
         },
         {
           "label": "TOEFL iBT",
-          "body": "Scores run from 0 to 120; its concordance table is queued for a fresh re-check."
+          "body": "ETS moved TOEFL iBT to a 1–6 scale on 21 January 2026; this site converts on the comparable 0–120 values still printed on score reports during ETS's two-year transition, and labels them as the pre-2026 scale ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)). Its concordance table is queued for a fresh re-check."
         },
         {
           "label": "Duolingo English Test",
-          "body": "Scores run from 10 to 160; its table is queued for a fresh re-check."
+          "body": "Scores run from 10 to 160, read off [Duolingo's own score comparison chart](https://englishtest.duolingo.com/test_takers/scores)."
         }
       ]
     },

@@ -39,6 +39,11 @@ const primary = {
   slipTitle: "Your equivalent",
   slipEquivalent: "{name} equivalent",
   slipSourceBand: "Your {score} on {name} sits in the published band {band} ({low}–{high}).",
+  // IELTS publishes half bands only — the ±0.25 interval is this engine's
+  // internal pivot, never an official published range, so its sentence says so.
+  slipSourceBandIelts: "Your {score} on {name} is reported as a half band: {band}.",
+  slipToeflLegacy:
+    "TOEFL iBT equivalents use the pre-2026 0–120 scale: ETS moved the test to 1–6 on 21 January 2026 and reports the comparable 0–120 value on score reports during a two-year transition.",
   slipRulerCaption: "{name} · {min}–{max}",
   slipSourceLabel: "Source",
   slipChecked: "checked {date}",
@@ -51,7 +56,7 @@ const primary = {
 
   // Score converter — error states
   errFormat: "Type the score as a number, like 79.",
-  errRange: "Enter a {name} score between {min} and {max}.",
+  errRange: "Enter a score between {min} and {max} — the range {name} reports.",
   errBelowTable:
     "{name} scores below {floor} have no published equivalent: the comparison table starts there. Ask your university which scores they accept.",
 

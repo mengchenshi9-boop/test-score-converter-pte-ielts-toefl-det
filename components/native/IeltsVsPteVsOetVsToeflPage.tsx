@@ -41,7 +41,7 @@ function CompareSection({ section }: { section: Section }) {
                   {table.lastCheckedAt ? (
                     <>
                       {", "}
-                      <time dateTime={table.lastCheckedAt}>checked {table.lastCheckedAt}</time>{" "}
+                      <time dateTime={table.lastCheckedAt}>checked {table.lastCheckedAt}</time>{"."}
                     </>
                   ) : null}
                 </caption>
@@ -64,15 +64,22 @@ function CompareSection({ section }: { section: Section }) {
                   // the cells, which would leak a mixed-up fact string into
                   // the page's flight payload.
                   <tr key={row.cells[0]}>
-                    {row.cells.map((cell, index) => (
-                      <td key={index} data-label={table.columns[index]}>
-                        {index === 0 && row.sourceUrl ? (
-                          <a href={row.sourceUrl} target="_blank" rel="noreferrer">
-                            {cell}
-                          </a>
-                        ) : (
-                          cell
-                        )}
+                    {/* The first column names the row: a real row header, so
+                        the row reads as one attributed fact wherever the page
+                        is linearised. */}
+                    <th scope="row" data-label={table.columns[0]}>
+                      {row.sourceUrl ? (
+                        <a href={row.sourceUrl} target="_blank" rel="noreferrer">
+                          {row.cells[0]}
+                        </a>
+                      ) : (
+                        row.cells[0]
+                      )}
+                      {" "}
+                    </th>
+                    {row.cells.slice(1).map((cell, index) => (
+                      <td key={index + 1} data-label={table.columns[index + 1]}>
+                        {cell}
                         {/* A trailing space keeps any linear read of the page
                             text row-major instead of gluing cells together. */}
                         {" "}

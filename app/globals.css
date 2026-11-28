@@ -206,14 +206,15 @@ table.data th {
   border-bottom: 2px solid var(--slip-alt);
 }
 table.data td { padding: 13px 16px; border-bottom: 1px solid var(--slip-alt); vertical-align: top; }
-table.data tbody tr:last-child td { border-bottom: 0; }
+table.data tbody th { text-align: left; font-size: 16px; font-weight: 600; color: inherit; padding: 13px 16px; border-bottom: 1px solid var(--slip-alt); vertical-align: top; }
+table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bottom: 0; }
 @media (max-width: 700px) {
   table.data thead { display: none; }
-  table.data, table.data tbody, table.data tr, table.data td { display: block; width: 100%; }
+  table.data, table.data caption, table.data tbody, table.data tr, table.data td, table.data tbody th { display: block; width: 100%; }
   table.data tr { padding: 12px 0; border-bottom: 1px solid var(--slip-alt); }
   table.data tbody tr:last-child { border-bottom: 0; }
-  table.data td { border: 0; padding: 3px 0; display: flex; justify-content: space-between; gap: 16px; }
-  table.data td::before { content: attr(data-label); color: var(--slip-muted); font-size: 13px; flex: none; }
+  table.data td, table.data tbody th { border: 0; padding: 3px 0; display: flex; justify-content: space-between; gap: 16px; }
+  table.data td::before, table.data tbody th::before { content: attr(data-label); color: var(--slip-muted); font-size: 13px; flex: none; }
 }
 
 /* The four "what each test suits" panels. */

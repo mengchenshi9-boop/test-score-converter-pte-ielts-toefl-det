@@ -111,10 +111,13 @@ export function cacheControlFor(pathname, status) {
 }
 
 // ---- The site's own API -----------------------------------------------------
-// POST /api/contact: the contact form's store. The message lands in the D1
-// table contact_messages on the environment's own database (preview rows and
-// visitor rows never share a database). GET answers with the contact page,
-// so a visitor who opens the endpoint sees a page, never raw JSON.
+// POST /api/contact: the contact form's store. Each submission is one row in
+// the D1 table shipsite_contact_messages (id "msg_"+16 hex, the page path it
+// was sent from, the submission itself as JSON, created_at) on the
+// environment's own database (preview rows and visitor rows never share a
+// database). The success answer goes out only after the insert has committed.
+// GET answers with the contact page, so a visitor who opens the endpoint sees
+// a page, never raw JSON.
 
 function jsonResponse(body, status) {
   return new Response(JSON.stringify(body), {
@@ -123,8 +126,14 @@ function jsonResponse(body, status) {
   });
 }
 
+function messageId() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return "msg_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 // The environment's own D1 holds the two tables the Worker writes. The
-// migrations (migrations/0001, 0002) create them; the first write also makes
+// migrations (migrations/0003, 0002) create them; the first write also makes
 // sure they exist, so a database that has not had its migrations applied
 // (a fresh local copy, a new environment) answers instead of turning the
 // visitor's submit into a 500. Same schema as the migrations, idempotent,
@@ -136,7 +145,7 @@ async function ensureTables(env) {
   // through batch() — one single-line statement each. Same schema as the
   // migrations; idempotent.
   await env.DB.batch([
-    env.DB.prepare("CREATE TABLE IF NOT EXISTS contact_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL DEFAULT '', email TEXT NOT NULL, message TEXT NOT NULL, created_at TEXT NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT NOT NULL, payload TEXT NOT NULL, created_at TEXT NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT, occurred_at TEXT NOT NULL)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events (occurred_at)"),
   ]);
@@ -165,11 +174,15 @@ async function handleContact(request, env) {
   const messageOk = message.length > 0 && message.length <= 5000;
   if (!emailOk || !messageOk) return jsonResponse({ ok: false, error: "invalid" }, 400);
   if (!env.DB) return jsonResponse({ ok: false, error: "storage_missing" }, 503);
+  const path =
+    typeof record.path === "string" && record.path.startsWith("/") && record.path.length <= 256
+      ? record.path
+      : "/contact/";
   try {
     await ensureTables(env);
     await env.DB
-      .prepare("INSERT INTO contact_messages (name, email, message, created_at) VALUES (?, ?, ?, ?)")
-      .bind(name, email, message, new Date().toISOString())
+      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(messageId(), path, JSON.stringify({ name, email, message }), new Date().toISOString())
       .run();
     return jsonResponse({ ok: true });
   } catch (error) {

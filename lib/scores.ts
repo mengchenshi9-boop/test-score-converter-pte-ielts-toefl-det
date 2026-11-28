@@ -6,8 +6,16 @@
 // Checked against the publishers' pages on 2026-11-28:
 // - Pearson plc, PTE Academic ↔ IELTS concordance report (2021), pearsonpte.com
 // - ETS, TOEFL iBT ↔ IELTS score comparison, ets.org — not re-verified against
-//   the original this round; results carry the honest pending-re-check line
-// - Duolingo, DET score comparison chart, englishtest.duolingo.com — same
+//   the original this round; results carry the honest pending-re-check line.
+//   TOEFL iBT left the 0–120 scale on 21 Jan 2026: ETS now scores 1–6 in 0.5
+//   steps and prints the comparable 0–120 value on score reports for a
+//   two-year transition (ets.org/toefl/score-users/ibt/compare-scores.html),
+//   so 0–120 is kept here as the labelled legacy scale, never as current.
+// - Duolingo, overall score comparison chart,
+//   englishtest.duolingo.com/test_takers/scores — re-read row by row on
+//   2026-11-28: IELTS 8.5–9 = DET 160, 8.0 = 140–150, 7.5 = 135–139,
+//   7.0 = 130–135, 6.5 = 120–125, 6.0 = 105–110, 5.5 = 100–105, 5.0 = 95–99,
+//   4.5 = 85–90, 4.0 = 80–85.
 
 export type TestId = "pte" | "ielts" | "toefl" | "det";
 
@@ -29,6 +37,7 @@ export interface TestScale {
   publisher: string;
   sourceUrl: string;
   sourceLinkLabel: string; // visible words on the slip's source link
+  scaleTag?: string; // printed after the range in the dropdowns ("pre-2026 scale")
   recheck: boolean; // true when this table could not be re-verified this round
 }
 
@@ -72,6 +81,7 @@ export const SCALES: Record<TestId, TestScale> = {
     publisher: "ETS",
     sourceUrl: "https://www.ets.org/toefl.html",
     sourceLinkLabel: "ets.org",
+    scaleTag: "pre-2026 scale",
     recheck: true,
   },
   det: {
@@ -138,17 +148,22 @@ export const BANDS: Record<TestId, BandRow[]> = {
     { band: 4.5, low: 32, high: 34 },
     { band: 4.0, low: 31, high: 31 },
   ],
-  // Duolingo comparison chart, englishtest.duolingo.com
+  // Duolingo overall score comparison chart, englishtest.duolingo.com —
+  // re-read row by row on 2026-11-28. The chart's top label spans IELTS
+  // 8.5–9 at 160; both rows carry it, and a DET 160 source takes the lower
+  // band (8.5), the conservative read.
   det: [
     { band: 9.0, low: 160, high: 160 },
-    { band: 8.5, low: 155, high: 159 },
+    { band: 8.5, low: 160, high: 160 },
     { band: 8.0, low: 140, high: 150 },
-    { band: 7.5, low: 130, high: 135 },
-    { band: 7.0, low: 120, high: 125 },
-    { band: 6.5, low: 110, high: 115 },
-    { band: 6.0, low: 100, high: 105 },
-    { band: 5.5, low: 95, high: 99 },
-    { band: 5.0, low: 90, high: 94 },
+    { band: 7.5, low: 135, high: 139 },
+    { band: 7.0, low: 130, high: 135 },
+    { band: 6.5, low: 120, high: 125 },
+    { band: 6.0, low: 105, high: 110 },
+    { band: 5.5, low: 100, high: 105 },
+    { band: 5.0, low: 95, high: 99 },
+    { band: 4.5, low: 85, high: 90 },
+    { band: 4.0, low: 80, high: 85 },
   ],
 };
 
@@ -162,6 +177,10 @@ export interface ConversionFail {
   min: number;
   max: number;
   floor: number;
+  /** The two tests involved, so an error slip cites them like a result slip. */
+  from: TestId;
+  to: TestId;
+  sources: ConversionOk["sources"];
 }
 
 export interface ConversionOk {
@@ -182,7 +201,9 @@ export interface ConversionOk {
 function bandForScore(scaleId: TestId, value: number): BandRow | null {
   let best: BandRow | null = null;
   for (const row of BANDS[scaleId]) {
-    if (row.low <= value && (!best || row.low > best.low)) best = row;
+    // >= keeps the lowest band when two published rows share a boundary
+    // (Duolingo's chart: DET 160 is IELTS 8.5–9) — the conservative read.
+    if (row.low <= value && (!best || row.low >= best.low)) best = row;
   }
   return best;
 }
@@ -198,6 +219,21 @@ function snap(value: number, granularity: number): number {
   return Math.round(snapped * 100) / 100;
 }
 
+/** The publisher citations for a conversion: both tests, deduplicated. */
+function buildSources(a: TestScale, b: TestScale): ConversionOk["sources"] {
+  const list: ConversionOk["sources"] = [];
+  for (const scale of [a, b]) {
+    if (!list.some((entry) => entry.publisher === scale.publisher)) {
+      list.push({
+        publisher: scale.publisher,
+        url: scale.sourceUrl,
+        label: scale.sourceLinkLabel,
+      });
+    }
+  }
+  return list;
+}
+
 function fail(
   reason: ConversionFailReason,
   scale: TestScale,
@@ -210,6 +246,9 @@ function fail(
     min: scale.min,
     max: scale.max,
     floor: scale.tableStartsAt,
+    from: scale.id,
+    to: scale.id,
+    sources: [],
     ...extra,
   };
 }
@@ -224,13 +263,15 @@ export type Conversion = ConversionOk | ConversionFail;
 export function convert(sourceId: TestId, rawScore: string, targetId: TestId): Conversion {
   const source = SCALES[sourceId];
   const target = SCALES[targetId];
+  const sources = buildSources(source, target);
+  const failContext = { sources, from: source.id, to: target.id };
 
   const parsed = Number.parseFloat(rawScore.trim().replace(",", "."));
   if (!Number.isFinite(parsed)) {
-    return fail("format", source);
+    return fail("format", source, failContext);
   }
   if (parsed < source.min || parsed > source.max) {
-    return fail("range", source);
+    return fail("range", source, failContext);
   }
 
   const sourceValue = snap(parsed, source.granularity);
@@ -244,7 +285,7 @@ export function convert(sourceId: TestId, rawScore: string, targetId: TestId): C
     pivot = sourceValue;
   } else {
     if (!sourceBand || sourceValue < source.tableStartsAt) {
-      return fail("below-table", source);
+      return fail("below-table", source, failContext);
     }
     pivot = sourceBand.band;
   }
@@ -256,23 +297,12 @@ export function convert(sourceId: TestId, rawScore: string, targetId: TestId): C
     value = pivot;
   } else {
     if (!targetBand) {
-      return fail("below-table", target);
+      return fail("below-table", target, failContext);
     }
     value = targetBand.low;
   }
 
   const display = target.decimals > 0 ? value.toFixed(1) : String(Math.round(value));
-
-  const sources: ConversionOk["sources"] = [];
-  for (const scale of [source, target]) {
-    if (!sources.some((entry) => entry.publisher === scale.publisher)) {
-      sources.push({
-        publisher: scale.publisher,
-        url: scale.sourceUrl,
-        label: scale.sourceLinkLabel,
-      });
-    }
-  }
 
   return {
     ok: true,

@@ -32,6 +32,7 @@ export default function ContactForm({ t }: { t: UiStrings }) {
           name: String(data.get("name") ?? "").trim(),
           email,
           message,
+          path: window.location.pathname,
         }),
       });
       const out = (await response.json().catch(() => ({}))) as { ok?: boolean };

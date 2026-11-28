@@ -1,5 +1,5 @@
 {
-  "title": "IELTS vs PTE vs OET vs TOEFL — TOEFL vs Duolingo",
+  "title": "IELTS vs PTE vs TOEFL vs Duolingo: Which English Test?",
   "description": "Compare IELTS, PTE Academic, TOEFL iBT and the Duolingo English Test: scales, what each suits, and how to convert a score you already have.",
   "h1": "Which English test should you take?",
   "heroText": "The test you take is usually decided for you: the institution you are applying to names the tests it accepts and the minimum score on each. What you can choose is which of the accepted tests fits your situation best. Here is the short version of how they differ.",
@@ -24,7 +24,7 @@
     {
       "id": "at-a-glance",
       "title": "The four tests at a glance",
-      "body": "Each test scores on its own scale, which is why a converter exists at all. The scales below are the published ones; TOEFL iBT sits on a 0–120 scale and the Duolingo English Test on a 10–160 scale.",
+      "body": "Each test scores on its own scale, which is why a converter exists at all. The scales below are the published ones; the Duolingo English Test scores on a 10–160 scale, and TOEFL iBT on the 0–120 scale it used before January 2026 — ETS has since moved it to 1–6 in half-point steps, with the comparable 0–120 value still printed on score reports during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)).",
       "table": {
         "caption": "The published scales",
         "columns": [
@@ -37,7 +37,7 @@
             "cells": [
               "PTE Academic",
               "10–90",
-              "Pearson"
+              "Published by Pearson."
             ],
             "status": "working",
             "recordKey": "test-pte-academic",
@@ -51,7 +51,7 @@
             "cells": [
               "IELTS",
               "0–9 band scores",
-              "British Council, IDP and Cambridge"
+              "Published by the British Council, IDP and Cambridge."
             ],
             "status": "working",
             "recordKey": "test-ielts",
@@ -61,16 +61,16 @@
           {
             "cells": [
               "TOEFL iBT",
-              "0–120",
-              "ETS"
+              "0–120 (pre-2026 scale)",
+              "Published by ETS."
             ],
-            "sourceUrl": "https://www.ets.org/toefl/score-user/scores-understand.html"
+            "sourceUrl": "https://www.ets.org/toefl/score-users/ibt/compare-scores.html"
           },
           {
             "cells": [
               "Duolingo English Test",
               "10–160",
-              "Duolingo"
+              "Published by Duolingo."
             ],
             "sourceUrl": "https://englishtest.duolingo.com/"
           }
@@ -93,7 +93,7 @@
         },
         {
           "title": "TOEFL iBT",
-          "body": "Scored on a 0–120 scale and a long-standing standard for United States universities. Entirely computer-based, with recorded speaking responses."
+          "body": "Scored on a 0–120 scale until 21 January 2026, when ETS moved it to 1–6 in half-point steps; score reports keep the comparable 0–120 value during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)). A long-standing standard for United States universities, entirely computer-based, with recorded speaking responses."
         },
         {
           "title": "Duolingo English Test",
@@ -130,7 +130,7 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "Which English test should you take?",
+        "headline": "IELTS vs PTE vs TOEFL vs Duolingo: Which English Test?",
         "about": [
           "IELTS",
           "PTE Academic",

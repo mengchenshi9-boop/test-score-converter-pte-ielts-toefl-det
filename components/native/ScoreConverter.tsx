@@ -81,13 +81,19 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
         <span className="of">{formatMessage(t.slipEquivalent, { name: r.target.name })}</span>
       </div>
       <p className="band-line">
-        {formatMessage(t.slipSourceBand, {
-          score: fmtValue(r.sourceValue, r.source.decimals),
-          name: r.source.name,
-          band: r.pivotBand.toFixed(1),
-          low: fmtValue(r.sourceBand.low, r.source.decimals),
-          high: fmtValue(r.sourceBand.high, r.source.decimals),
-        })}
+        {r.source.id === "ielts"
+          ? formatMessage(t.slipSourceBandIelts, {
+              score: fmtValue(r.sourceValue, r.source.decimals),
+              name: r.source.name,
+              band: r.pivotBand.toFixed(1),
+            })
+          : formatMessage(t.slipSourceBand, {
+              score: fmtValue(r.sourceValue, r.source.decimals),
+              name: r.source.name,
+              band: r.pivotBand.toFixed(1),
+              low: fmtValue(r.sourceBand.low, r.source.decimals),
+              high: fmtValue(r.sourceBand.high, r.source.decimals),
+            })}
       </p>
       <div className="rulers" style={{ marginTop: 18 }}>
         <RulerScale
@@ -110,6 +116,9 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
         />
       </div>
       {r.rounded ? <p className="hint" style={{ marginTop: 10 }}>{t.slipRounded}</p> : null}
+      {r.source.id === "toefl" || r.target.id === "toefl" ? (
+        <p className="hint" style={{ marginTop: 10 }}>{t.slipToeflLegacy}</p>
+      ) : null}
       <p className="source">
         {t.slipSourceLabel}:{" "}
         {r.sources.map((source, index) => (
@@ -151,6 +160,22 @@ function FailView({ f, t }: { f: ConversionFail; t: UiStrings }) {
       <p className="err" role="alert">
         {message}
       </p>
+      {f.from === "toefl" || f.to === "toefl" ? (
+        <p className="hint" style={{ marginTop: 10 }}>{t.slipToeflLegacy}</p>
+      ) : null}
+      <p className="source">
+        {t.slipSourceLabel}:{" "}
+        {f.sources.map((source, index) => (
+          <span key={source.url}>
+            {index > 0 ? " · " : ""}
+            <a href={source.url} target="_blank" rel="noopener noreferrer">
+              {source.label}
+            </a>
+          </span>
+        ))}
+        {f.sources.length > 0 ? " · " : ""}
+        {formatMessage(t.slipChecked, { date: CHECKED_ON })}
+      </p>
     </div>
   );
 }
@@ -159,13 +184,23 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   const [sourceTest, setSourceTest] = useState<TestId>(OPENING.source);
   const [score, setScore] = useState<string>(OPENING.score);
   const [targetTest, setTargetTest] = useState<TestId>(OPENING.target);
-  // The answer is tied to the exact inputs it was computed from. After the
-  // first run it follows the inputs; empty any input and the slip stands down,
-  // so a stale slip can never present itself as the current answer.
+  // The slip always answers the inputs on screen: the opening defaults are
+  // converted before the first paint (pure published data, the same answer on
+  // server and client), and every later change recomputes in place — whatever
+  // convert() returns, a result or its own rejection, is the terminal state
+  // shown. Only an empty score field has no answer; the slip stands down then.
   type Answer = { r: Conversion; source: TestId; score: string; target: TestId };
-  const [answer, setAnswer] = useState<Answer | null>(null);
-  const [hasRun, setHasRun] = useState(false);
+  const [answer, setAnswer] = useState<Answer | null>(() => {
+    const r = convert(OPENING.source, OPENING.score, OPENING.target);
+    return { r, source: OPENING.source, score: OPENING.score, target: OPENING.target };
+  });
   const [nudged, setNudged] = useState(false);
+  // Whether the visitor has typed a score of their own. While the field still
+  // holds the number the page opened with, a scale move that turns it into an
+  // out-of-range answer stands the slip down instead of showing the rejection:
+  // the visitor has not chosen that number, so the slip waits for their input.
+  // Once they have typed, every answer — result or rejection — is terminal.
+  const [scoreTouched, setScoreTouched] = useState(false);
   const scoreRef = useRef<HTMLInputElement>(null);
 
   const typed = score.trim().length > 0;
@@ -192,37 +227,32 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
     setNudged(false);
     const r = convert(sourceTest, score, targetTest);
     setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
-    setHasRun(true);
     // The site's own events: one task_start and, when it lands, one
     // task_complete per conversion.
     track("task_start");
     if (r.ok) track("task_complete");
   }
 
-  // After a run the answer follows the inputs: change a scale or the score
-  // and the slip recomputes; empty the score and it stands down. A change
-  // that leaves the typed score without a valid answer — out of the new
-  // scale's range, or below a table's floor — stands the slip down too:
-  // there is no result for these inputs to keep, and the range warning
-  // belongs to the next Convert press, not to a select move.
+  // After the first paint the answer follows the inputs: type a score and the
+  // slip recomputes in place — into the engine's own rejection as well, which
+  // is a terminal state, never a stand-down (an out-of-range score must land
+  // on "Enter a score between 10 and 90", not on a card that waits forever).
+  // Empty the score and the slip stands down: no input, no answer. And while
+  // the field still holds the page's own opening number, a scale move
+  // recomputes only into a still-good answer — see scoreTouched above.
   useEffect(() => {
-    if (!hasRun || !typed) {
+    if (score.trim().length === 0) {
       setAnswer(null);
       return;
     }
     const r = convert(sourceTest, score, targetTest);
-    if (!r.ok) {
+    if (!r.ok && !scoreTouched) {
       setAnswer(null);
       return;
     }
-    setAnswer({
-      r,
-      source: sourceTest,
-      score: score.trim(),
-      target: targetTest,
-    });
+    setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasRun, sourceTest, score, targetTest]);
+  }, [sourceTest, score, targetTest, scoreTouched]);
 
   return (
     <form
@@ -249,7 +279,8 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
           >
             {TEST_ORDER.map((id) => (
               <option key={id} value={id}>
-                {SCALES[id].name} ({SCALES[id].min}–{SCALES[id].max})
+                {SCALES[id].name} ({SCALES[id].min}–{SCALES[id].max}
+                {SCALES[id].scaleTag ? `, ${SCALES[id].scaleTag}` : ""})
               </option>
             ))}
           </select>
@@ -266,7 +297,10 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
             placeholder={t.scorePlaceholder}
             aria-label={t.scoreAria}
             value={score}
-            onChange={(event) => setScore(event.target.value)}
+            onChange={(event) => {
+              setScoreTouched(true);
+              setScore(event.target.value);
+            }}
           />
         </div>
         <div className="field">
@@ -280,7 +314,8 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
           >
             {TEST_ORDER.map((id) => (
               <option key={id} value={id}>
-                {SCALES[id].name} ({SCALES[id].min}–{SCALES[id].max})
+                {SCALES[id].name} ({SCALES[id].min}–{SCALES[id].max}
+                {SCALES[id].scaleTag ? `, ${SCALES[id].scaleTag}` : ""})
               </option>
             ))}
           </select>

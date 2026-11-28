@@ -100,7 +100,8 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
                   <span className="scale-name">{SCALES[id].name}{" "}</span>
                   <span className="scale-pub">{SCALES[id].publisher}{" "}</span>
                   <span className="scale-range">
-                    {SCALES[id].min}–{SCALES[id].max}{" "}
+                    {SCALES[id].min}–{SCALES[id].max}
+                    {SCALES[id].scaleTag ? ` (${SCALES[id].scaleTag})` : ""}{" "}
                   </span>
                 </li>
               ))}
