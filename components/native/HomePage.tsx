@@ -114,7 +114,7 @@ function HomeSection({ section }: { section: Section }) {
   );
 }
 
-export default function HomePage({ route, content, config }: NativeRouteProps) {
+export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
   const sections = content.sections as unknown as Section[];
   const ctas = content.ctas ?? [];
@@ -122,7 +122,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const secondary = ctas.filter((cta) => !cta.primary);
   return (
     <>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={config} />
       <main id="main">
         <div className="stage">
           <div className="container">
@@ -130,7 +130,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               <div className="stage-main">
                 <h1>{content.h1}</h1>
                 <ScoreConverter t={t} />
-                <p className="lede">{content.heroText}</p>
+                <p className="lede">{renderRich(content.heroText)}</p>
               </div>
               <ScoreReportFigure />
             </div>
@@ -173,7 +173,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           </section>
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

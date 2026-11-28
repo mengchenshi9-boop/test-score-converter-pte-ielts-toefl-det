@@ -145,21 +145,21 @@ function CompareSection({ section }: { section: Section }) {
   );
 }
 
-export default function IeltsVsPteVsOetVsToeflPage({ route, content }: NativeRouteProps) {
+export default function IeltsVsPteVsOetVsToeflPage({ content, config }: NativeRouteProps) {
   const sections = content.sections as unknown as Section[];
   const ctas = content.ctas ?? [];
   const primary = ctas.find((cta) => cta.primary) ?? null;
   const quiet = ctas.filter((cta) => !cta.primary);
   return (
     <>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={config} />
       <main id="main">
         <article>
         <div className="stage stage-slim">
           <div className="container">
             <div className="doc-col">
               <h1>{content.h1}</h1>
-              <p className="lede">{content.heroText}</p>
+              <p className="lede">{renderRich(content.heroText)}</p>
               <div className="section-actions">
                 {primary ? (
                   <a className="btn-primary" href={primary.href}>
@@ -196,7 +196,7 @@ export default function IeltsVsPteVsOetVsToeflPage({ route, content }: NativeRou
         ) : null}
         </article>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

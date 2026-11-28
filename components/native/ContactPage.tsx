@@ -34,7 +34,7 @@ function ContactSection({ section }: { section: Section }) {
   );
 }
 
-export default function ContactPage({ route, content, config }: NativeRouteProps) {
+export default function ContactPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
   const sections = content.sections as unknown as Section[];
   // Stored order decides: the first section sits beside the form, the rest
@@ -42,14 +42,14 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
   const [firstSection, ...laterSections] = sections;
   return (
     <>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={config} />
       <main id="main">
         <article>
         <div className="stage stage-slim">
           <div className="container">
             <div className="doc-col">
               <h1>{content.h1}</h1>
-              <p className="lede">{content.heroText}</p>
+              <p className="lede">{renderRich(content.heroText)}</p>
             </div>
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
         </div>
         </article>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

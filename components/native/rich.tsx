@@ -6,17 +6,21 @@ import type { ReactNode } from "react";
 export function renderRich(text: string | undefined | null): ReactNode[] {
   if (!text) return [];
   const nodes: ReactNode[] = [];
-  const pattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  const pattern = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
   let last = 0;
   let key = 0;
   let match: RegExpExecArray | null;
   while ((match = pattern.exec(text)) !== null) {
     if (match.index > last) nodes.push(text.slice(last, match.index));
-    nodes.push(
-      <a key={key++} href={match[2]}>
-        {match[1]}
-      </a>,
-    );
+    if (match[1] !== undefined) {
+      nodes.push(<strong key={key++}>{match[1]}</strong>);
+    } else {
+      nodes.push(
+        <a key={key++} href={match[3]}>
+          {match[2]}
+        </a>,
+      );
+    }
     last = match.index + match[0].length;
   }
   if (last < text.length) nodes.push(text.slice(last));

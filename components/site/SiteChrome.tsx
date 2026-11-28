@@ -1,36 +1,63 @@
+"use client";
+
 // The site's shared chrome: the header and footer every page renders. A new
-// site gets no chrome from the platform; this file is the site's own. It
-// reads its links, brand and smallprint from lib/site-config and its words
-// from lib/ui-strings — never a literal sentence in markup.
+// site gets no chrome from the platform; this file is the site's own. It is a
+// client component because aria-current must follow the real URL (usePathname),
+// so its links, brand and smallprint arrive as props (config) and its words
+// come from lib/ui-strings — never a literal sentence, never lib/site-config
+// at run time.
 
-import { normalizeRoutePath, siteConfig } from "@/lib/site-config";
+import { usePathname } from "next/navigation";
 import { uiStringsFor } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "../native/registry";
 
-function BrandMark() {
+type ChromeConfig = NativeRouteProps["config"];
+
+type ChromeProps = {
+  config: ChromeConfig;
+  /** Optional: the page's own path. aria-current prefers the real URL. */
+  currentPath?: string;
+};
+
+// Nav hrefs carry the trailing slash of the exported route; the live pathname
+// may not. Compare both from a trimmed form.
+const cleanPath = (path: string) => {
+  const trimmed = path.replace(/\/+$/, "");
+  return trimmed === "" ? "/" : trimmed;
+};
+
+function BrandMark({ config }: { config: ChromeConfig }) {
   return (
-    <a className="brand" href="/" aria-label={siteConfig.brandName}>
-      {siteConfig.brandLogo ? (
+    <a className="brand" href="/" aria-label={config.brandName}>
+      {config.brandLogo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={siteConfig.brandLogo} alt="" width={28} height={28} />
+        <img
+          className="brand-logo"
+          src={config.brandLogo}
+          alt=""
+          width={28}
+          height={28}
+        />
       ) : null}
-      <span>{siteConfig.brandName}</span>
+      <span>{config.brandName}</span>
     </a>
   );
 }
 
-export function SiteHeader({ path }: { path: string }) {
-  const t = uiStringsFor(siteConfig.language || "en");
-  const current = normalizeRoutePath(path);
-  const isCurrent = (href: string) => normalizeRoutePath(href) === current;
+export function SiteHeader({ config, currentPath }: ChromeProps) {
+  const t = uiStringsFor(config.language || "en");
+  const pathname = usePathname() ?? currentPath ?? "/";
+  const current = cleanPath(pathname);
+  const isCurrent = (href: string) => cleanPath(href) === current;
   return (
     <header className="site chrome-head">
       <a className="skip" href="#main">
         {t.skipToContent}
       </a>
       <div className="container chrome-bar">
-        <BrandMark />
+        <BrandMark config={config} />
         <nav className="chrome-nav" aria-label="Main">
-          {siteConfig.nav.map((item) => (
+          {config.nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -48,15 +75,15 @@ export function SiteHeader({ path }: { path: string }) {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ config }: ChromeProps) {
   return (
     <footer className="site foot">
       <div className="container">
         <div className="cols">
           <div className="foot-brand">
-            <BrandMark />
+            <BrandMark config={config} />
           </div>
-          {(siteConfig.footerGroups ?? []).map((group) => (
+          {(config.footerGroups ?? []).map((group) => (
             <div key={group.title} className="foot-col">
               <p className="foot-title">{group.title}</p>
               {group.links.map((link) => (
@@ -67,7 +94,7 @@ export function SiteFooter() {
             </div>
           ))}
         </div>
-        <p className="smallprint">{siteConfig.footerNote}</p>
+        <p className="smallprint">{config.footerNote}</p>
       </div>
     </footer>
   );

@@ -74,6 +74,7 @@
 /* Header: brand left, links grouped close, main action far right. */
 .chrome-bar { display: flex; align-items: center; gap: 28px; padding-block: 14px; }
 .chrome-bar .brand { margin-right: auto; }
+.brand-logo { display: block; width: 28px; height: 28px; border-radius: 7px; object-fit: cover; }
 .chrome-cta { flex: none; }
 @media (max-width: 720px) {
   .chrome-bar { flex-wrap: wrap; row-gap: 6px; }
@@ -141,8 +142,10 @@
 .steps strong { display: block; font-size: 16px; }
 .steps li p { margin: 3px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
 
-/* Reading column for legal and comparison prose. */
-.doc-col { max-width: 72ch; margin-inline: auto; }
+/* Reading column for legal and comparison prose. It starts on the site's one
+   content edge (every block on every page reads from that edge); its width,
+   not a centred box, sets the measure. */
+.doc-col { max-width: 72ch; }
 .stage-slim { padding-block: var(--space-4) var(--space-2); }
 .doc-body { padding-block: var(--space-3) var(--space-5); }
 .doc-body section { margin-top: var(--space-4); }
@@ -260,7 +263,6 @@ section#faq dl.faq {
   columns: 2;
   column-gap: 56px;
   max-width: 880px;
-  margin-inline: auto;
 }
 section#faq dl.faq > div { break-inside: avoid; margin-bottom: var(--space-3); }
 section#faq dl.faq > div:last-child { margin-bottom: 0; }
