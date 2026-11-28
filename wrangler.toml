@@ -42,6 +42,12 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-d15f9c74-822-test-score-conv.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "test-score-converter-preview"
+database_id = "7199de8c-4722-49e8-a5ae-40500caea753"
+migrations_dir = "migrations"
+
 [env.production]
 name = "shipsite-site-prj-d15f9c74-822-test-score-conv"
 workers_dev = true
@@ -61,3 +67,9 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-d15f9c74-822-test-score-conv.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "test-score-converter-production"
+database_id = "d4d44c24-ab03-4240-acb6-40da674cf230"
+migrations_dir = "migrations"

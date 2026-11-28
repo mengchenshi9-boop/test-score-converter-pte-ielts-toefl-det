@@ -12,13 +12,60 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Chrome
+  skipToContent: "Skip to content",
+  menuToggle: "Menu",
+  headerCta: "Convert a score",
+
+  // Score converter — inputs
+  sourceTestLabel: "Your score is on",
+  sourceTestAria: "The test you already have a score for",
+  scoreLabel: "Your score",
+  scoreAria: "Your score on that test",
+  scorePlaceholder: "e.g. 79",
+  targetTestLabel: "Convert to",
+  targetTestAria: "The scale the requirement is written on",
+
+  // Score converter — primary button states
+  convertPending: "Type your score",
+  convertReady: "Convert score",
+  convertWorking: "Reading the tables…",
+
+  // Score converter — the slip
+  slipTitle: "Your equivalent",
+  slipEquivalent: "{name} equivalent",
+  slipSourceBand: "Your {score} on {name} sits in the published band {band} ({low}–{high}).",
+  slipRulerCaption: "{name} · {min}–{max}",
+  slipSourceLabel: "Source",
+  slipChecked: "checked {date}",
+  slipRounded: "Rounded to the nearest published step.",
+  slipRecheckTagOne: "{name} table pending re-check",
+  slipRecheckTagMany: "{names} tables pending re-check",
+  slipRecheckNote:
+    "Couldn't re-verify this one against the original this round. Treat it as indicative and confirm with your university.",
+  slipPrivacy: "Runs in your browser: your score never leaves this page.",
+
+  // Score converter — error states
+  errFormat: "Type the score as a number, like 79.",
+  errRange: "Enter a {name} score between {min} and {max}.",
+  errBelowTable:
+    "{name} scores below {floor} have no published equivalent: the comparison table starts there. Ask your university which scores they accept.",
+
+  // Contact form
+  formNameLabel: "Your name",
+  formNamePlaceholder: "Optional",
+  formEmailLabel: "Your email",
+  formEmailPlaceholder: "you@example.com",
+  formMessageLabel: "Your message",
+  formMessagePlaceholder: "What do you need converted, checked or fixed?",
+  formSend: "Send message",
+  formSending: "Sending…",
+  formSent: "Message received. Thank you; we reply within two working days.",
+  formMissing: "Add your email and a short message first.",
+  formError: "That didn't go through. Check your connection and try again.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -28,8 +75,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
@@ -39,8 +85,13 @@ export function uiStringsFor(language: string): UiStrings {
 }
 
 /** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+export function formatMessage(
+  template: string,
+  values: Record<string, string | number>,
+): string {
+  return template.replace(/\{(\w+)\}/g, (slot, name: string) =>
+    name in values ? String(values[name]) : slot,
+  );
 }
 
 /** A number as this language writes it (1,234.5 or 1.234,5). */
@@ -50,5 +101,7 @@ export function formatNumber(value: number, language: string, options?: Intl.Num
 
 /** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
 export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(
+    amount,
+  );
 }

@@ -110,10 +110,60 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// ---- The site's own API -----------------------------------------------------
+// POST /api/contact: the contact form's store. The message lands in the D1
+// table contact_messages on the environment's own database (preview rows and
+// visitor rows never share a database). GET answers with the contact page,
+// so a visitor who opens the endpoint sees a page, never raw JSON.
+
+function jsonResponse(body, status) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
+async function handleContact(request, env) {
+  const url = new URL(request.url);
+  if (request.method === "GET" || request.method === "HEAD") {
+    return Response.redirect(new URL("/contact/", url.origin), 302);
+  }
+  if (request.method !== "POST") {
+    return new Response(null, { status: 405, headers: { Allow: "POST", Location: "/contact/" } });
+  }
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ ok: false, error: "bad_request" }, 400);
+  }
+  const record = (typeof body === "object" && body !== null ? body : {});
+  const email = String(record.email ?? "").trim();
+  const message = String(record.message ?? "").trim();
+  const name = String(record.name ?? "").trim().slice(0, 200);
+  const emailOk = email.length <= 320 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const messageOk = message.length > 0 && message.length <= 5000;
+  if (!emailOk || !messageOk) return jsonResponse({ ok: false, error: "invalid" }, 400);
+  if (!env.DB) return jsonResponse({ ok: false, error: "storage_missing" }, 503);
+  try {
+    await env.DB
+      .prepare("INSERT INTO contact_messages (name, email, message, created_at) VALUES (?, ?, ?, ?)")
+      .bind(name, email, message, new Date().toISOString())
+      .run();
+    return jsonResponse({ ok: true });
+  } catch (error) {
+    console.error("contact-store-failed:", error && typeof error === "object" && "message" in error ? error.message : error);
+    return jsonResponse({ ok: false, error: "store_failed" }, 500);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (new URL(request.url).pathname === "/api/contact") {
+      return handleContact(request, env);
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

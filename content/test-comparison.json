@@ -57,6 +57,22 @@
             "recordKey": "test-ielts",
             "observedAt": "2026-11-28",
             "sourceUrl": "https://www.ielts.org/"
+          },
+          {
+            "cells": [
+              "TOEFL iBT",
+              "0–120",
+              "ETS"
+            ],
+            "sourceUrl": "https://www.ets.org/toefl/score-user/scores-understand.html"
+          },
+          {
+            "cells": [
+              "Duolingo English Test",
+              "10–160",
+              "Duolingo"
+            ],
+            "sourceUrl": "https://englishtest.duolingo.com/"
           }
         ],
         "lastCheckedAt": "2026-11-28"

@@ -6,641 +6,259 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "PTE to IELTS Converter – Convert PTE, IELTS, TOEFL & DET Scores",
-    "description": "Convert a PTE score to IELTS instantly — or between TOEFL and Duolingo. Each equivalent score shows its official source and check date. Free, no sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Converter",
-    "role": "tool",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "68d53cbbd2f1160c6014089873eddda488e2e9f260a350ba7a520693eb8c2656",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:3380d7a92cd386b988ef0a89f7275063a07e06fc4f2b97862a3c780809cbe3c7",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  },
-  {
-    "path": "/ielts-vs-pte-vs-oet-vs-toefl/",
-    "contentKey": "test-comparison",
-    "title": "IELTS vs PTE vs OET vs TOEFL — TOEFL vs Duolingo",
-    "description": "Compare IELTS, PTE Academic, TOEFL iBT and the Duolingo English Test: scales, what each suits, and how to convert a score you already have.",
-    "index": false,
-    "canonical": "/ielts-vs-pte-vs-oet-vs-toefl/",
-    "navLabel": "Which Test?",
-    "role": "compare",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/ielts-vs-pte-vs-oet-vs-toefl/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "962a94e3e9499e0dd56b9208d9b00d3f4a7a4740d5074f9202b995752ea2792f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:e7cd228dd48637c086b9d443365358d8e3c237adcaa782051bac45b022c6217d",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – Pte to Ielts Converter",
-    "description": "What this site handles: score numbers processed in your browser and not stored, no accounts, no tracking cookies.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1f6c4c642699b18f7919acf18d58dc52e7ad83056f6a3df8214f8b9961135780",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:aaf3437bce2162f81f31ca78647c869ef5806e61f6fc33dc43f5be178018f3dd",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use – Pte to Ielts Converter",
-    "description": "Independent score-conversion tool; no affiliation with Pearson, IELTS, ETS or Duolingo; results are indicative only.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "11c7bec5b2308a6b71ef15057ca8de742cdddda72c74d4fa2db30d4bb8296768",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:48a18a261cb5d45fb240baeeccc7e896a2fe904b3523bd61a6fa2a4b6fe9a858",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact – Pte to Ielts Converter",
-    "description": "Write to the site's owner about a result that looks wrong, a missing feature, or a privacy question.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ffc3b50428c84ed99689bc424772269c978bd043df0121f8c273cbbfe32a412f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:a10d921cd9c5ea4b23f2cc150af5b2a4afd3c5d279ca2ad3173afc62a01fc202",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "PTE to IELTS Converter – Convert PTE, IELTS, TOEFL & DET Scores",
+      "description": "Convert a PTE score to IELTS instantly — or between TOEFL and Duolingo. Each equivalent score shows its official source and check date. Free, no sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Converter",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "68d53cbbd2f1160c6014089873eddda488e2e9f260a350ba7a520693eb8c2656",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:3380d7a92cd386b988ef0a89f7275063a07e06fc4f2b97862a3c780809cbe3c7",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/ielts-vs-pte-vs-oet-vs-toefl/",
+      "contentKey": "test-comparison",
+      "title": "IELTS vs PTE vs OET vs TOEFL — TOEFL vs Duolingo",
+      "description": "Compare IELTS, PTE Academic, TOEFL iBT and the Duolingo English Test: scales, what each suits, and how to convert a score you already have.",
+      "index": false,
+      "canonical": "/ielts-vs-pte-vs-oet-vs-toefl/",
+      "navLabel": "Which Test?",
+      "role": "compare",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/ielts-vs-pte-vs-oet-vs-toefl/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "962a94e3e9499e0dd56b9208d9b00d3f4a7a4740d5074f9202b995752ea2792f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e7cd228dd48637c086b9d443365358d8e3c237adcaa782051bac45b022c6217d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Pte to Ielts Converter",
+      "description": "What this site handles: score numbers processed in your browser and not stored, no accounts, no tracking cookies.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1f6c4c642699b18f7919acf18d58dc52e7ad83056f6a3df8214f8b9961135780",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:aaf3437bce2162f81f31ca78647c869ef5806e61f6fc33dc43f5be178018f3dd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use – Pte to Ielts Converter",
+      "description": "Independent score-conversion tool; no affiliation with Pearson, IELTS, ETS or Duolingo; results are indicative only.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "11c7bec5b2308a6b71ef15057ca8de742cdddda72c74d4fa2db30d4bb8296768",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:48a18a261cb5d45fb240baeeccc7e896a2fe904b3523bd61a6fa2a4b6fe9a858",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact – Pte to Ielts Converter",
+      "description": "Write to the site's owner about a result that looks wrong, a missing feature, or a privacy question.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ffc3b50428c84ed99689bc424772269c978bd043df0121f8c273cbbfe32a412f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a10d921cd9c5ea4b23f2cc150af5b2a4afd3c5d279ca2ad3173afc62a01fc202",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    }
+  ],
   "nav": [
-  {
-    "label": "Converter",
-    "href": "/"
-  },
-  {
-    "label": "Which Test?",
-    "href": "/ielts-vs-pte-vs-oet-vs-toefl/"
-  }
-],
+    {
+      "label": "Converter",
+      "href": "/"
+    },
+    {
+      "label": "Which Test?",
+      "href": "/ielts-vs-pte-vs-oet-vs-toefl/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#12333b",
-  "surface": "#1b4750",
-  "text": "#edf3ef",
-  "accent": "#f2b33d",
-  "font": "Instrument Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "stage",
-    "how-to-use",
-    "data-sources",
-    "compare-link",
-    "faq",
-    "footer"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.45,
-  "headingWeight": 400,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1160,
-  "colors": {
     "background": "#12333b",
     "surface": "#1b4750",
     "text": "#edf3ef",
     "accent": "#f2b33d",
-    "secondary": "#7fc8c0",
-    "gradient": {
-      "angle": 180,
-      "from": "#2d423b",
-      "to": "#55593c"
+    "font": "Instrument Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "stage",
+      "how-to-use",
+      "data-sources",
+      "compare-link",
+      "faq",
+      "footer"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.45,
+    "headingWeight": 400,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#12333b",
+      "surface": "#1b4750",
+      "text": "#edf3ef",
+      "accent": "#f2b33d",
+      "secondary": "#7fc8c0",
+      "gradient": {
+        "angle": 180,
+        "from": "#2d423b",
+        "to": "#55593c"
+      },
+      "font": "Instrument Sans, system-ui, -apple-system, Segoe UI, sans-serif",
+      "headingFont": "Instrument Serif, Georgia, serif"
     },
-    "font": "Instrument Sans, system-ui, -apple-system, Segoe UI, sans-serif",
-    "headingFont": "Instrument Serif, Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "media": "",
-    "nav": "",
-    "footer": "",
-    "steps": "",
-    "table": "",
-    "faq": "",
-    "statusStrip": "",
-    "form": "",
-    "actions": "",
-    "input": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.35
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "media": "",
+      "nav": "",
+      "footer": "",
+      "steps": "",
+      "table": "",
+      "faq": "",
+      "statusStrip": "",
+      "form": "",
+      "actions": "",
+      "input": ""
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.22,0.61,0.36,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "PTE to IELTS Converter",
-    "lede": "Your score on the other scale, with the official table and the day it was checked."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.35
       },
-      {
-        "type": "group",
-        "variant": "stage 场地",
-        "children": [
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "hero",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "tool",
-                    "capability": "score-converter"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "prose",
-                "source": "how-to-use"
-              },
-              {
-                "type": "steps",
-                "source": "how-to-use"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "media"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "data-sources"
-              },
-              {
-                "type": "statusStrip",
-                "source": "data-sources"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "compare-link"
-              },
-              {
-                "type": "actions",
-                "source": "compare-link"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "emphasis": "quiet"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.22,0.61,0.36,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/ielts-vs-pte-vs-oet-vs-toefl/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "group",
-          "variant": "场地",
-          "children": [
-            {
-              "type": "row",
-              "children": [
-                {
-                  "type": "group",
-                  "span": 8,
-                  "children": [
-                    {
-                      "type": "hero",
-                      "emphasis": "lead"
-                    },
-                    {
-                      "type": "actions",
-                      "source": "at-a-glance"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "at-a-glance"
-                },
-                {
-                  "type": "table",
-                  "source": "at-a-glance",
-                  "mobilePresentation": "cards"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "by-test"
-                },
-                {
-                  "type": "cards",
-                  "source": "by-test"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "how-to-choose"
-                },
-                {
-                  "type": "actions",
-                  "source": "how-to-choose"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "faq",
-          "emphasis": "quiet"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "PTE to IELTS Converter",
+      "lede": "Your score on the other scale, with the official table and the day it was checked."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "group",
-          "variant": "场地",
-          "children": [
-            {
-              "type": "hero",
-              "emphasis": "lead"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-to-write-about"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-we-cannot-help-with"
-                },
-                {
-                  "type": "prose",
-                  "source": "before-you-write"
-                },
-                {
-                  "type": "media"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "group",
-          "variant": "场地",
-          "children": [
-            {
-              "type": "hero",
-              "emphasis": "normal"
-            }
-          ]
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-the-tool-handles"
-            },
-            {
-              "type": "prose",
-              "source": "what-we-collect"
-            },
-            {
-              "type": "prose",
-              "source": "third-party-pages"
-            },
-            {
-              "type": "prose",
-              "source": "contact-and-changes"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "group",
-          "variant": "场地",
-          "children": [
-            {
-              "type": "hero",
-              "emphasis": "normal"
-            }
-          ]
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-this-site-is"
-            },
-            {
-              "type": "prose",
-              "source": "results-are-indicative"
-            },
-            {
-              "type": "prose",
-              "source": "no-warranty"
-            },
-            {
-              "type": "prose",
-              "source": "acceptable-use"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -774,378 +392,732 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/ielts-vs-pte-vs-oet-vs-toefl/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "场地",
+            "children": [
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 8,
+                    "children": [
+                      {
+                        "type": "hero",
+                        "emphasis": "lead"
+                      },
+                      {
+                        "type": "actions",
+                        "source": "at-a-glance"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "at-a-glance"
+                  },
+                  {
+                    "type": "table",
+                    "source": "at-a-glance",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "by-test"
+                  },
+                  {
+                    "type": "cards",
+                    "source": "by-test"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-to-choose"
+                  },
+                  {
+                    "type": "actions",
+                    "source": "how-to-choose"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "场地",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-write-about"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-we-cannot-help-with"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "before-you-write"
+                  },
+                  {
+                    "type": "media"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "场地",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "normal"
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-the-tool-handles"
+              },
+              {
+                "type": "prose",
+                "source": "what-we-collect"
+              },
+              {
+                "type": "prose",
+                "source": "third-party-pages"
+              },
+              {
+                "type": "prose",
+                "source": "contact-and-changes"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "场地",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "normal"
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-this-site-is"
+              },
+              {
+                "type": "prose",
+                "source": "results-are-indicative"
+              },
+              {
+                "type": "prose",
+                "source": "no-warranty"
+              },
+              {
+                "type": "prose",
+                "source": "acceptable-use"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "stage 场地",
+            "children": [
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 8,
+                    "children": [
+                      {
+                        "type": "hero",
+                        "emphasis": "lead"
+                      },
+                      {
+                        "type": "tool",
+                        "capability": "score-converter"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "span": 4,
+                    "children": [
+                      {
+                        "type": "media"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-to-use"
+                  },
+                  {
+                    "type": "steps",
+                    "source": "how-to-use"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "media"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "data-sources"
+                  },
+                  {
+                    "type": "statusStrip",
+                    "source": "data-sources"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "compare-link"
+                  },
+                  {
+                    "type": "actions",
+                    "source": "compare-link"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "score-converter",
-    "title": "English test score converter",
-    "jtbd": "Converts a score entered on one English-test scale (PTE 10-90, IELTS 0-9, TOEFL iBT 0-120, DET 10-160) to its official-concordance equivalent on another scale, showing the source URL and check date.",
-    "inputs": [
-      {
-        "id": "source-test",
-        "kind": "select",
-        "label": "Your score is on",
-        "required": true,
-        "options": [
-          {
-            "value": "pte",
-            "label": "PTE Academic (10-90)"
-          },
-          {
-            "value": "ielts",
-            "label": "IELTS (0-9)"
-          },
-          {
-            "value": "toefl",
-            "label": "TOEFL iBT (0-120)"
-          },
-          {
-            "value": "det",
-            "label": "Duolingo English Test (10-160)"
-          }
-        ]
+    {
+      "id": "score-converter",
+      "title": "English test score converter",
+      "jtbd": "Converts a score entered on one English-test scale (PTE 10-90, IELTS 0-9, TOEFL iBT 0-120, DET 10-160) to its official-concordance equivalent on another scale, showing the source URL and check date.",
+      "inputs": [
+        {
+          "id": "source-test",
+          "kind": "select",
+          "label": "Your score is on",
+          "required": true,
+          "options": [
+            {
+              "value": "pte",
+              "label": "PTE Academic (10-90)"
+            },
+            {
+              "value": "ielts",
+              "label": "IELTS (0-9)"
+            },
+            {
+              "value": "toefl",
+              "label": "TOEFL iBT (0-120)"
+            },
+            {
+              "value": "det",
+              "label": "Duolingo English Test (10-160)"
+            }
+          ]
+        },
+        {
+          "id": "score",
+          "kind": "number",
+          "label": "Your score",
+          "placeholder": "79",
+          "required": true
+        },
+        {
+          "id": "target-test",
+          "kind": "select",
+          "label": "Convert to",
+          "required": true,
+          "options": [
+            {
+              "value": "ielts",
+              "label": "IELTS (0-9)"
+            },
+            {
+              "value": "pte",
+              "label": "PTE Academic (10-90)"
+            },
+            {
+              "value": "toefl",
+              "label": "TOEFL iBT (0-120)"
+            },
+            {
+              "value": "det",
+              "label": "Duolingo English Test (10-160)"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "The equivalent score, the published band it sits in, and the source with its che",
+        "description": "A score slip inside the converter card: the equivalent score in large type, a two-scale ruler marking the band interval the entered score falls in and where the equivalent lands on the target scale, t"
       },
-      {
-        "id": "score",
-        "kind": "number",
-        "label": "Your score",
-        "placeholder": "79",
-        "required": true
-      },
-      {
-        "id": "target-test",
-        "kind": "select",
-        "label": "Convert to",
-        "required": true,
-        "options": [
-          {
-            "value": "ielts",
-            "label": "IELTS (0-9)"
+      "acceptance": [
+        {
+          "id": "pte-to-ielts",
+          "given": {
+            "source-test": "pte",
+            "score": "79",
+            "target-test": "ielts"
           },
-          {
-            "value": "pte",
-            "label": "PTE Academic (10-90)"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "8.0"
+            },
+            {
+              "kind": "contains",
+              "value": "pearsonpte.com"
+            }
+          ]
+        },
+        {
+          "id": "ielts-to-pte",
+          "given": {
+            "source-test": "ielts",
+            "score": "7.0",
+            "target-test": "pte"
           },
-          {
-            "value": "toefl",
-            "label": "TOEFL iBT (0-120)"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "65"
+            },
+            {
+              "kind": "contains",
+              "value": "PTE"
+            }
+          ]
+        },
+        {
+          "id": "toefl-to-ielts",
+          "given": {
+            "source-test": "toefl",
+            "score": "100",
+            "target-test": "ielts"
           },
-          {
-            "value": "det",
-            "label": "Duolingo English Test (10-160)"
-          }
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "7.0"
+            },
+            {
+              "kind": "contains",
+              "value": "pending re-check"
+            }
+          ]
+        },
+        {
+          "id": "det-to-pte",
+          "given": {
+            "source-test": "det",
+            "score": "120",
+            "target-test": "pte"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "65"
+            }
+          ]
+        },
+        {
+          "id": "out-of-range",
+          "given": {
+            "source-test": "pte",
+            "score": "95",
+            "target-test": "ielts"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "between 10 and 90"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The score is converted inside this page from a fixed concordance table; nothing is sent to a server, stored or logged."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Converts a score entered on one English-test scale (PTE 10-90, IELTS 0-9, TOEFL iBT 0-120, DET 10-160) to its official-concordance equivalent on another scale, showing the source URL and check date."
     ],
-    "output": {
-      "label": "The equivalent score, the published band it sits in, and the source with its che",
-      "description": "A score slip inside the converter card: the equivalent score in large type, a two-scale ruler marking the band interval the entered score falls in and where the equivalent lands on the target scale, t"
-    },
-    "acceptance": [
-      {
-        "id": "pte-to-ielts",
-        "given": {
-          "source-test": "pte",
-          "score": "79",
-          "target-test": "ielts"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "8.0"
-          },
-          {
-            "kind": "contains",
-            "value": "pearsonpte.com"
-          }
-        ]
-      },
-      {
-        "id": "ielts-to-pte",
-        "given": {
-          "source-test": "ielts",
-          "score": "7.0",
-          "target-test": "pte"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "65"
-          },
-          {
-            "kind": "contains",
-            "value": "PTE"
-          }
-        ]
-      },
-      {
-        "id": "toefl-to-ielts",
-        "given": {
-          "source-test": "toefl",
-          "score": "100",
-          "target-test": "ielts"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "7.0"
-          },
-          {
-            "kind": "contains",
-            "value": "pending re-check"
-          }
-        ]
-      },
-      {
-        "id": "det-to-pte",
-        "given": {
-          "source-test": "det",
-          "score": "120",
-          "target-test": "pte"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "65"
-          }
-        ]
-      },
-      {
-        "id": "out-of-range",
-        "given": {
-          "source-test": "pte",
-          "score": "95",
-          "target-test": "ielts"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "between 10 and 90"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The score is converted inside this page from a fixed concordance table; nothing is sent to a server, stored or logged."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Converts a score entered on one English-test scale (PTE 10-90, IELTS 0-9, TOEFL iBT 0-120, DET 10-160) to its official-concordance equivalent on another scale, showing the source URL and check date."],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
   "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "7c1c6073cfa43cbc9c28e36a05603fe80df5728fe6e9361b8974d61ce93c26d1",
   "assetPlan": [
-  {
-    "path": "/images/hero-score-report.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "An open laptop, a notebook and a pen on a bright desk",
-    "source": "https://images.pexels.com/photos/7378/startup-photos-7378.jpg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/white-and-black-laptop-computer-7378/",
-    "license": "pexels-license",
-    "attribution": "Startup Stock Photos via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "",
-    "shape": "",
-    "caption": "The desk where the application gets filled in, one score at a time."
-  },
-  {
-    "path": "/images/how-to-use-phone.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "A person holding a phone in one hand, a printed score report on the table beside them",
-    "source": "https://images.pexels.com/photos/8276190/pexels-photo-8276190.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-cellphone-8276190/",
-    "license": "pexels-license",
-    "attribution": "PNW Production via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-to-use",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "",
-    "shape": "",
-    "caption": "The whole job fits a phone: one score in, one equivalent out."
-  },
-  {
-    "path": "/images/data-sources-guide.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "An open printed reference table on a desk with a pen beside it",
-    "source": "https://images.pexels.com/photos/7394021/pexels-photo-7394021.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/anonymous-woman-reading-book-at-table-with-netbook-7394021/",
-    "license": "pexels-license",
-    "attribution": "Max Vakhtbovych via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "data-sources",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "",
-    "shape": "",
-    "caption": "The equivalents are read off published tables, not invented."
-  },
-  {
-    "path": "/images/compare-link-books.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "Several English test preparation books stacked on a desk",
-    "source": "https://images.pexels.com/photos/29242209/pexels-photo-29242209.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/student-writing-test-with-oxford-dictionary-at-desk-29242209/",
-    "license": "pexels-license",
-    "attribution": "This And No Internet 25 via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "compare-link",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "",
-    "shape": "",
-    "caption": "Four tests, four different scales; the comparison page sorts out which one to sit."
-  },
-  {
-    "path": "/images/four-tests-compare.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "Rows of desks in an empty exam room with morning light",
-    "source": "https://images.pexels.com/photos/6683391/pexels-photo-6683391.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/white-paper-on-a-desk-6683391/",
-    "license": "pexels-license",
-    "attribution": "Andy Barbour via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/ielts-vs-pte-vs-oet-vs-toefl/",
-    "sectionId": "by-test",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "",
-    "shape": "",
-    "caption": "Whichever test you sit, the room looks much the same; the scale does not."
-  },
-  {
-    "path": "/images/contact-desk.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "A half-written letter and a pen on a wooden desk",
-    "source": "https://images.pexels.com/photos/36824934/pexels-photo-36824934.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/vintage-envelopes-with-wax-seals-and-writing-tools-36824934/",
-    "license": "pexels-license",
-    "attribution": "Raymond Petrik via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/contact/",
-    "sectionId": "what-to-write-about",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "",
-    "shape": "",
-    "caption": "One plainly written question is enough to get a useful answer."
-  },
-  {
-    "path": "/images/entities/test-pte-academic.svg",
-    "subject": "PTE Academic",
-    "purpose": "",
-    "alt": "PTE Academic",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "test-pte-academic",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/test-ielts.svg",
-    "subject": "IELTS",
-    "purpose": "",
-    "alt": "IELTS",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "test-ielts",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/how-to-use-phone.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "A person holding a phone in one hand, a printed score report on the table beside them",
+      "source": "https://images.pexels.com/photos/8276190/pexels-photo-8276190.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-cellphone-8276190/",
+      "license": "pexels-license",
+      "attribution": "PNW Production via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-to-use",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": "",
+      "caption": "The whole job fits a phone: one score in, one equivalent out."
+    },
+    {
+      "path": "/images/compare-link-books.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "Several English test preparation books stacked on a desk",
+      "source": "https://images.pexels.com/photos/29242209/pexels-photo-29242209.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/student-writing-test-with-oxford-dictionary-at-desk-29242209/",
+      "license": "pexels-license",
+      "attribution": "This And No Internet 25 via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "compare-link",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": "",
+      "caption": "Four tests, four different scales; the comparison page sorts out which one to sit."
+    },
+    {
+      "path": "/images/four-tests-compare.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "Rows of desks in an empty exam room with morning light",
+      "source": "https://images.pexels.com/photos/6683391/pexels-photo-6683391.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/white-paper-on-a-desk-6683391/",
+      "license": "pexels-license",
+      "attribution": "Andy Barbour via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/ielts-vs-pte-vs-oet-vs-toefl/",
+      "sectionId": "by-test",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": "",
+      "caption": "Whichever test you sit, the room looks much the same; the scale does not."
+    },
+    {
+      "path": "/images/contact-desk.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "A half-written letter and a pen on a wooden desk",
+      "source": "https://images.pexels.com/photos/36824934/pexels-photo-36824934.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/vintage-envelopes-with-wax-seals-and-writing-tools-36824934/",
+      "license": "pexels-license",
+      "attribution": "Raymond Petrik via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "what-to-write-about",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": "",
+      "caption": "One plainly written question is enough to get a useful answer."
+    },
+    {
+      "path": "/images/entities/test-pte-academic.svg",
+      "subject": "PTE Academic",
+      "purpose": "",
+      "alt": "PTE Academic",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "test-pte-academic",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/test-ielts.svg",
+      "subject": "IELTS",
+      "purpose": "",
+      "alt": "IELTS",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "test-ielts",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#12333B;--surface:#1B4750;--text:#EDF3EF;--accent:#F2B33D;--secondary:#7FC8C0;--ink:#0E2A31;--slip:#F7F8F3;--slip-alt:#E8ECE3;--slip-muted:#57696E;--muted:#B7C9C4;--field-edge:#6E8388;--radius-card:18px;--radius-field:10px;--container:1160px;--font-display:Instrument Serif,Georgia,serif;--font-body:Instrument Sans,system-ui,-apple-system,Segoe UI,sans-serif;--space-1:8px;--space-2:14px;--space-3:24px;--space-4:44px;--space-5:76px;--ease:cubic-bezier(.22,.61,.36,1)} *{box-sizing:border-box} html{color-scheme:dark;-webkit-text-size-adjust:100%} body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.65} h1,h2{font-family:var(--font-display);font-weight:400;line-height:1.06;letter-spacing:-.01em;margin:0;text-wrap:balance} h1{font-size:clamp(38px,4.4vw,64px)} h2{font-size:clamp(26px,2.4vw,34px);line-height:1.15} h3{font-family:var(--font-body);font-size:20px;font-weight:600;line-height:1.3;margin:0} p{margin:0 0 var(--space-3);text-wrap:pretty} a{color:inherit;text-underline-offset:3px} .container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)} header.site{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:18px} .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;text-decoration:none} .brand svg{width:28px;height:28px;display:block} nav.primary{display:flex;gap:26px} nav.primary a{font-size:15px;text-decoration:none;padding:10px 2px} nav.primary a:hover,nav.primary a[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px} a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px} .stage{padding-block:var(--space-4) var(--space-5)} .stage-grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--space-4);align-items:start} .lede{font-size:19px;line-height:1.5;max-width:46ch} .tool{background:var(--slip);color:var(--ink);border-radius:var(--radius-card);padding:22px;margin-top:var(--space-3)} .tool .row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.7fr) minmax(0,1.15fr);gap:14px} .field{display:flex;flex-direction:column;gap:6px} .field label{font-size:13px;font-weight:600;color:var(--slip-muted)} .field select,.field input{appearance:none;width:100%;height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid var(--field-edge);border-radius:var(--radius-field)} .field select{background-image:linear-gradient(45deg,transparent 49%,var(--slip-muted) 50%),linear-gradient(-45deg,transparent 49%,var(--slip-muted) 50%);background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px} .field select:hover,.field input:hover{border-color:#3F565B} .primary{height:48px;min-width:190px;padding:0 24px;border:0;border-radius:var(--radius-field);background:var(--accent);color:var(--ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:background .16s var(--ease),transform .1s var(--ease)} .primary:hover{background:#FFC45F} .primary:active{background:#D79B27;transform:translateY(1px)} .primary[aria-disabled=true]{background:#D8B96E;color:#4A3B14;cursor:not-allowed} .primary[aria-disabled=true]:hover{background:#D8B96E} .tool-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:16px} .hint{font-size:13px;color:var(--slip-muted);margin:0} .slip{margin-top:20px;border-top:2px solid var(--slip-alt);padding-top:20px} .equiv{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap} .equiv .num{font-family:var(--font-display);font-size:clamp(56px,7vw,88px);line-height:1} .equiv .of{font-size:16px;color:var(--slip-muted)} .ruler{margin:18px 0 10px} .ruler .bar{position:relative;height:10px;border-radius:2px;background:var(--slip-alt)} .ruler .band{position:absolute;top:0;height:10px;background:var(--accent);border-radius:2px} .ruler .pin{position:absolute;top:-6px;width:3px;height:22px;background:var(--ink)} .ruler .scale{display:flex;justify-content:space-between;font-size:12px;color:var(--slip-muted);margin-top:8px} .source{font-size:13px;color:var(--slip-muted);margin:14px 0 0} .source a{color:var(--ink)} .others{font-size:15px;margin:6px 0 0} .linkish{background:none;border:0;padding:10px 0;min-height:44px;font:inherit;font-size:14px;color:var(--ink);text-decoration:underline;cursor:pointer} figure.photo{margin:0} figure.photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--surface)} figure.photo figcaption{font-size:13px;color:var(--muted);margin-top:10px;max-width:34ch} section.band{padding-block:var(--space-5)} .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);align-items:start} .steps{list-style:none;padding:0;margin:0;display:grid;gap:18px;counter-reset:s} .steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px} .steps li::before{counter-increment:s;content:counter(s);font-size:17px;color:var(--secondary);font-variant-numeric:tabular-nums} .status{display:grid;margin-top:24px;border-radius:12px;overflow:hidden;background:var(--surface)} .status div{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;font-size:15px;flex-wrap:wrap} .status span:last-child{color:var(--muted)} .btn-secondary{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--text);border-radius:var(--radius-field);text-decoration:none;font-weight:600} .btn-secondary:hover{background:var(--surface)} footer.site{background:#0D282F;padding-block:var(--space-4);margin-top:var(--space-5)} footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--space-4)} footer.site a{font-size:15px;text-decoration:none;display:inline-block;padding:6px 0} footer.site a:hover{text-decoration:underline} .smallprint{font-size:13px;color:var(--muted);margin-top:var(--space-4);max-width:78ch} @media (max-width:900px){.stage-grid,.split,footer.site .cols{grid-template-columns:minmax(0,1fr)} .tool .row{grid-template-columns:minmax(0,1fr)} figure.photo img{aspect-ratio:16/10}} @media (max-width:560px){nav.primary{gap:16px} .tool{padding:16px} .primary{width:100%}} @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}} [data-state=answered] .slip{animation:slip-in .22s var(--ease) both} @keyframes slip-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "score-converter"
+    "executableCapabilityIds": [
+      "score-converter"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap"],
-  "ogImage": "/images/hero-score-report.png",
+  "ogImage": "/images/four-tests-compare.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "The tool",
-    "links": [
-      {
-        "label": "Converter",
-        "href": "/"
-      },
-      {
-        "label": "Which Test?",
-        "href": "/ielts-vs-pte-vs-oet-vs-toefl/"
-      }
-    ]
-  },
-  {
-    "title": "The site",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      }
-    ]
-  }
-],
+    {
+      "title": "The tool",
+      "links": [
+        {
+          "label": "Converter",
+          "href": "/"
+        },
+        {
+          "label": "Which Test?",
+          "href": "/ielts-vs-pte-vs-oet-vs-toefl/"
+        }
+      ]
+    },
+    {
+      "title": "The site",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
   "footerNote": "An independent site run by its owner, not affiliated with Pearson, IELTS, ETS or Duolingo. Equivalents are indicative - confirm the minimum with the institution you are applying to. Scores are converted in your browser and never stored."
 }

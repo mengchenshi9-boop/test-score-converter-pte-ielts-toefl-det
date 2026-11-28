@@ -1,0 +1,202 @@
+// The comparison page: decide between the four tests quickly and with
+// confidence. Scannable first: the scales table on a slip, each test row
+// linked to its publisher so the checked date has its sources beside it. Then
+// one honest difference per test (one row each, so every item scans), then the
+// deciding order as plain numbered steps, then the questions. The way back to
+// the converter is the opening's primary button.
+
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { Photo } from "./Photo";
+import { renderRich } from "./rich";
+import type { NativeRouteProps } from "./registry";
+
+type Item = { title: string; body: string };
+type TableBlock = {
+  caption?: string;
+  columns: string[];
+  rows: { cells: string[]; sourceUrl?: string }[];
+  lastCheckedAt?: string;
+};
+type Section = {
+  id: string;
+  title?: string;
+  body?: string;
+  items?: Item[];
+  table?: TableBlock;
+};
+
+function CompareSection({ section }: { section: Section }) {
+  if (section.id === "at-a-glance" && section.table) {
+    const table = section.table;
+    return (
+      <section className="band" id={section.id}>
+        <div className="container">
+          <h2>{section.title}</h2>
+          <p>{renderRich(section.body)}</p>
+          <div className="table-card">
+            <table className="data">
+              {table.caption ? (
+                <caption>
+                  {table.caption}
+                  {table.lastCheckedAt ? (
+                    <>
+                      {", "}
+                      <time dateTime={table.lastCheckedAt}>checked {table.lastCheckedAt}</time>
+                    </>
+                  ) : null}
+                </caption>
+              ) : null}
+              <thead>
+                <tr>
+                  {table.columns.map((column) => (
+                    <th key={column} scope="col">
+                      {column}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {table.rows.map((row) => (
+                  <tr key={row.cells.join("|")}>
+                    {row.cells.map((cell, index) => (
+                      <td key={index} data-label={table.columns[index]}>
+                        {index === 0 && row.sourceUrl ? (
+                          <a href={row.sourceUrl} target="_blank" rel="noreferrer">
+                            {cell}
+                          </a>
+                        ) : (
+                          cell
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    );
+  }
+  if (section.id === "by-test") {
+    return (
+      <section className="band" id={section.id}>
+        <div className="container split-73">
+          <div>
+            <h2>{section.title}</h2>
+            <p>{renderRich(section.body)}</p>
+            <ul className="test-cards">
+              {(section.items ?? []).map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{renderRich(item.body)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Photo
+            src="/images/four-tests-compare.png"
+            alt="Rows of empty school desks; the nearest holds a test paper, an answer sheet and a yellow pencil."
+            caption="One exam hall, one seat per candidate: the four tests differ in form, not in rank."
+          />
+        </div>
+      </section>
+    );
+  }
+  if (section.id === "how-to-choose" && section.body) {
+    // The approved copy states the order in one sentence of three steps and
+    // then closes with two notes; render the steps as the sequence it is.
+    const marker = "Work in this order:";
+    const at = section.body.indexOf(marker);
+    const end = section.body.indexOf("Do not pick a test");
+    if (at !== -1 && end > at) {
+      const steps = section.body
+        .slice(at + marker.length, end)
+        .split(";")
+        .map((step) => step.trim())
+        .filter(Boolean);
+      const rest = section.body.slice(end);
+      return (
+        <section className="band" id={section.id}>
+          <div className="container">
+            <div className="doc-col">
+              <h2>{section.title}</h2>
+              <ol className="order-steps">
+                {steps.map((step) => (
+                  <li key={step}>{renderRich(step)}</li>
+                ))}
+              </ol>
+              <p>{renderRich(rest)}</p>
+            </div>
+          </div>
+        </section>
+      );
+    }
+  }
+  return (
+    <section className="band" id={section.id}>
+      <div className="container">
+        <div className="doc-col">
+          <h2>{section.title}</h2>
+          <p>{renderRich(section.body)}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function IeltsVsPteVsOetVsToeflPage({ route, content }: NativeRouteProps) {
+  const sections = content.sections as unknown as Section[];
+  const ctas = content.ctas ?? [];
+  const primary = ctas.find((cta) => cta.primary) ?? null;
+  const quiet = ctas.filter((cta) => !cta.primary);
+  return (
+    <>
+      <SiteHeader path={route.path} />
+      <main id="main">
+        <article>
+        <div className="stage stage-slim">
+          <div className="container">
+            <div className="doc-col">
+              <h1>{content.h1}</h1>
+              <p className="lede">{content.heroText}</p>
+              <div className="section-actions">
+                {primary ? (
+                  <a className="btn-primary" href={primary.href}>
+                    {primary.label}
+                  </a>
+                ) : null}
+                {quiet.map((cta) => (
+                  <a key={cta.href} className="quiet-link" href={cta.href}>
+                    {cta.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {sections.map((section) => (
+          <CompareSection key={section.id} section={section} />
+        ))}
+
+        {content.faq?.length ? (
+          <section className="band" id="faq">
+            <div className="container">
+              <dl className="faq">
+                {content.faq.map((entry) => (
+                  <div key={entry.question}>
+                    <dt>{entry.question}</dt>
+                    <dd>{renderRich(entry.answer)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        ) : null}
+        </article>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
