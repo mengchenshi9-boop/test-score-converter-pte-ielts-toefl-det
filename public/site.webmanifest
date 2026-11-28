@@ -1,0 +1,16 @@
+{
+  "name": "Pte to Ielts Converter",
+  "short_name": "Pte to Ielts Converter",
+  "description": "Convert PTE to IELTS instantly, plus TOEFL and Duolingo DET equivalents. Every result shows its official source and check date. Free, no sign-up needed.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#12333b",
+  "theme_color": "#12333b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

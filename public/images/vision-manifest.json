@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T18:22:24.924Z",
+  "assets": {
+    "/images/compare-link-books.png": {
+      "path": "/images/compare-link-books.png",
+      "width": 1813,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Overhead view of a student writing on a printed worksheet with a blue pen at a white desk; an Oxford Essential Dictionary and test papers lie beside their hands.",
+      "subjectTags": [
+        "books",
+        "dictionary",
+        "worksheet",
+        "student",
+        "study",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T18:22:24.924Z",
+      "sourceEtag": "3d9596334aaeb73b7a780f622d5ce117"
+    },
+    "/images/contact-desk.png": {
+      "path": "/images/contact-desk.png",
+      "width": 1880,
+      "height": 1293,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Black-and-white overhead view of a wooden desk with a dip pen, a small handwritten note, wax-sealed envelopes in an open box, and a wax seal melting tool.",
+      "subjectTags": [
+        "letter",
+        "envelope",
+        "wax-seal",
+        "pen",
+        "desk",
+        "monochrome"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T18:22:24.924Z",
+      "sourceEtag": "896c747cdce7bdb9d1f84a8581a3a2f7"
+    },
+    "/images/data-sources-guide.png": {
+      "path": "/images/data-sources-guide.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Overhead view of a desk with a laptop showing a green screen, an open printed book held by two hands, markers, and a potted plant by a window.",
+      "subjectTags": [
+        "book",
+        "laptop",
+        "hands",
+        "desk",
+        "plant",
+        "study"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T18:22:24.924Z",
+      "sourceEtag": "8e61bd7635490756445895a51e512f3e"
+    },
+    "/images/four-tests-compare.png": {
+      "path": "/images/four-tests-compare.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Rows of empty school desks with green chairs; the nearest desk holds a test paper, an answer sheet, and a yellow pencil, with blurred desks in the background.",
+      "subjectTags": [
+        "exam",
+        "classroom",
+        "desks",
+        "answer-sheet",
+        "pencil",
+        "education"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T18:22:24.924Z",
+      "sourceEtag": "423f143b4168f16c834e8866cbcceac2"
+    },
+    "/images/hero-score-report.png": {
+      "path": "/images/hero-score-report.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A wooden desk in daylight with an open silver laptop showing a dark screen, a beige notebook with an orange spine, and a black pen resting on the notebook.",
+      "subjectTags": [
+        "laptop",
+        "notebook",
+        "pen",
+        "desk",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T18:22:24.924Z",
+      "sourceEtag": "6542c01602177c3eb7f216c53446afd1"
+    },
+    "/images/how-to-use-phone.png": {
+      "path": "/images/how-to-use-phone.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person seen from behind at a wooden table holding a smartphone displaying a list-style app screen; a calculator, books, tablet, notebook, and coffee cup are on the table.",
+      "subjectTags": [
+        "person",
+        "smartphone",
+        "calculator",
+        "desk",
+        "app-screen"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T18:22:24.924Z",
+      "sourceEtag": "e1052df6f5b03f3c46425ed27e0e5382"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-28T18:22:24.924Z"
+  }
+}

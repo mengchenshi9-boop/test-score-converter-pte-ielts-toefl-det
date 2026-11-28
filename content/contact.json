@@ -1,0 +1,51 @@
+{
+  "title": "Contact – Pte to Ielts Converter",
+  "description": "Write to the site's owner about a result that looks wrong, a missing feature, or a privacy question.",
+  "h1": "Contact",
+  "heroText": "This site is run by its owner, who reads every message sent through the form below.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Three kinds of message are useful:",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the score you entered, the direction you converted in, and the equivalent you expected. A link or quote from the official table helps us check it fast."
+        },
+        {
+          "title": "A missing feature",
+          "body": "A test direction, a scale or a comparison you expected the tool to handle. Say what you were trying to do."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you believe was stored. Note that score inputs are not stored at all, so there is usually nothing to delete."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We cannot book tests, send official score reports, request re-marks or appeals, or advise on admissions, visas or immigration. Those go to the test publishers and the institutions themselves. We are not affiliated with Pearson, IELTS, ETS or Duolingo and cannot speak for them."
+    },
+    {
+      "id": "before-you-write",
+      "title": "Before you write",
+      "body": "For how your inputs are handled, see the [privacy policy](/privacy/); for what the results do and do not promise, see the [terms](/terms/). And if you have not tried it yet, the [converter on the home page](/) answers most questions faster than a message will."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Contact",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Pte to Ielts Converter"
+        }
+      }
+    ]
+  }
+}

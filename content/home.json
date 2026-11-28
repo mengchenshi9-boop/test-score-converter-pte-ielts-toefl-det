@@ -1,0 +1,92 @@
+{
+  "title": "PTE to IELTS Converter – Convert PTE, IELTS, TOEFL & DET Scores",
+  "description": "Convert a PTE score to IELTS instantly — or between TOEFL and Duolingo. Each equivalent score shows its official source and check date. Free, no sign-up.",
+  "h1": "PTE to IELTS Converter",
+  "heroText": "Enter a score from any of the four big English proficiency tests — PTE Academic, IELTS, TOEFL iBT or the Duolingo English Test — and this PTE to IELTS converter shows its equivalent on the scale your application asks for. Every result carries the official source behind the number and the date it was checked, so you can put it on a form with confidence. Free, no account needed, and nothing you type leaves your browser.",
+  "ctas": [
+    {
+      "label": "Convert a score now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Compare the four tests",
+      "href": "/ielts-vs-pte-vs-oet-vs-toefl/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-use",
+      "title": "How to use it",
+      "body": "The whole job is a few inputs and one answer.",
+      "steps": [
+        {
+          "title": "Pick your test",
+          "body": "Choose which of the four scales your score is on: PTE Academic, IELTS, TOEFL iBT or the Duolingo English Test."
+        },
+        {
+          "title": "Enter your score",
+          "body": "Type the overall score from your results, in that test's own range."
+        },
+        {
+          "title": "Choose the target scale",
+          "body": "Pick the test your institution asks for, in either direction."
+        },
+        {
+          "title": "Read the equivalent",
+          "body": "You get the equivalent score, the official table it comes from, and the date that table was last checked."
+        }
+      ]
+    },
+    {
+      "id": "data-sources",
+      "title": "Where the numbers come from",
+      "body": "Every conversion is read off the test publishers' own concordance tables — the published comparisons that map one test's scale onto another's. PTE Academic scores run from 10 to 90 and are set by [Pearson's own score guide](https://www.pearsonpte.com/scoreguide); IELTS band scores run from 0 to 9, as [IELTS explains](https://www.ielts.org/). Pearson also publishes what a score means in practice, including how it sits against [CEFR levels](https://www.pearsonpte.com/pte-academic/scoring/understand-your-score/). When the publishers update a table, the check date on your result moves with it. Institutions can set their own minimum scores, so treat every equivalent as indicative and confirm it with the place you are applying to. This site is independent and not affiliated with Pearson, IELTS, ETS or Duolingo — see our [Terms of Use](/terms/)."
+    },
+    {
+      "id": "compare-link",
+      "title": "Not sure which test to take?",
+      "body": "If you are still choosing between them, [compare the four tests side by side](/ielts-vs-pte-vs-oet-vs-toefl/) first, then come back with your score."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is a converted score something I can submit?",
+      "answer": "No. A converted score is a reference reading of the score you already hold, not a new result. If your application needs an official score on the other scale, you sit that test. Use the conversion to check whether your current result clears a required minimum before you pay for another exam."
+    },
+    {
+      "question": "Do I need an account, and do you keep my score?",
+      "answer": "No account, no upload, no sign-up. You enter a number, the conversion happens in your browser, and the number is not stored or sent anywhere. The details are on our [privacy page](/privacy/)."
+    },
+    {
+      "question": "How long are converted scores valid for?",
+      "answer": "Test scores are generally valid for two years from the test date, and individual institutions may apply shorter or longer limits. A converted score never extends that window, so check the date on your original result and confirm the limit with the institution before you apply."
+    },
+    {
+      "question": "Is this an official converter?",
+      "answer": "No. It is an independent tool that reads the publishers' own concordance tables and shows you the source of each number. It is not run or endorsed by Pearson, IELTS, ETS or Duolingo, and the equivalent it gives is a reference, not an official score report."
+    },
+    {
+      "question": "Something looks wrong — can I flag it?",
+      "answer": "Yes. If a result contradicts the official table you are looking at, [write to us](/contact/) with the score you entered, the direction you converted in, and what you expected, and we will check the table."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Pte to Ielts Converter",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Converts English test scores between PTE Academic, IELTS, TOEFL iBT and Duolingo English Test scales, citing the official source table and check date for each result.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

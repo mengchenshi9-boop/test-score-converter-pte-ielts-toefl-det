@@ -1,0 +1,152 @@
+{
+  "title": "IELTS vs PTE vs OET vs TOEFL — TOEFL vs Duolingo",
+  "description": "Compare IELTS, PTE Academic, TOEFL iBT and the Duolingo English Test: scales, what each suits, and how to convert a score you already have.",
+  "h1": "Which English test should you take?",
+  "heroText": "The test you take is usually decided for you: the institution you are applying to names the tests it accepts and the minimum score on each. What you can choose is which of the accepted tests fits your situation best. Here is the short version of how they differ.",
+  "ctas": [
+    {
+      "label": "Convert a score you already have",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/",
+      "primary": false
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "at-a-glance",
+      "title": "The four tests at a glance",
+      "body": "Each test scores on its own scale, which is why a converter exists at all. The scales below are the published ones; TOEFL iBT sits on a 0–120 scale and the Duolingo English Test on a 10–160 scale.",
+      "table": {
+        "caption": "The published scales",
+        "columns": [
+          "Test",
+          "Score scale",
+          "Who publishes it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "PTE Academic",
+              "10–90",
+              "Pearson"
+            ],
+            "status": "working",
+            "recordKey": "test-pte-academic",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.pearsonpte.com/scoreguide"
+          },
+          {
+            "cells": [
+              "IELTS",
+              "0–9 band scores",
+              "British Council, IDP and Cambridge"
+            ],
+            "status": "working",
+            "recordKey": "test-ielts",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.ielts.org/"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "by-test",
+      "title": "What each test suits",
+      "body": "The honest differences that usually decide it:",
+      "items": [
+        {
+          "title": "PTE Academic",
+          "body": "Fully computer-based and machine-scored, on a 10–90 scale. Often chosen by applicants who want results quickly and prefer speaking into a microphone to a face-to-face examiner."
+        },
+        {
+          "title": "IELTS",
+          "body": "Band scores from 0 to 9, with a paper or computer option. Jointly owned by the British Council, IDP and Cambridge. Its speaking test is a live conversation."
+        },
+        {
+          "title": "TOEFL iBT",
+          "body": "Scored on a 0–120 scale and a long-standing standard for United States universities. Entirely computer-based, with recorded speaking responses."
+        },
+        {
+          "title": "Duolingo English Test",
+          "body": "Scored from 10 to 160 and taken online from home, which keeps the cost and logistics down. Acceptance is broader than it used to be, but always check the institution's list first."
+        }
+      ]
+    },
+    {
+      "id": "how-to-choose",
+      "title": "How to decide",
+      "body": "Work in this order: check which tests your institution accepts and what minimum it sets on each; among the accepted ones, pick the format that plays to your strengths — speaking to a person versus a microphone, home versus test centre; then prepare once and sit that test. Do not pick a test on rumour about difficulty: no ranking holds across every candidate. Once you have a result on one scale and your application asks for another, [convert it on the home page](/). Questions the comparison above does not answer go to [our contact page](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do universities accept all four tests?",
+      "answer": "All four are widely accepted, but acceptance is decided institution by institution: each university or visa authority publishes the tests it takes and the minimum score on each. Check that list before you book, because a test your school does not accept cannot be fixed by a conversion."
+    },
+    {
+      "question": "Which test is the easiest?",
+      "answer": "There is no honest universal answer. Each test rewards different strengths: some candidates find a recorded or machine-scored speaking task easier than a live interview, others the reverse. Choose by format and by what your institution accepts, not by hearsay."
+    },
+    {
+      "question": "I already have a score. How do I compare it with another test's scale?",
+      "answer": "Convert it. The converter on our home page maps a score between PTE Academic, IELTS, TOEFL iBT and the Duolingo English Test and shows the official source behind each number."
+    },
+    {
+      "question": "Can I use two scores from different tests in one application?",
+      "answer": "Usually not — most institutions ask for one result from an accepted test. If you sat two tests, they will normally consider the one you nominate. Ask the institution directly; its answer overrides any general rule."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Which English test should you take?",
+        "about": [
+          "IELTS",
+          "PTE Academic",
+          "TOEFL iBT",
+          "Duolingo English Test"
+        ],
+        "author": {
+          "@type": "Organization",
+          "name": "Pte to Ielts Converter"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Pte to Ielts Converter"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Which Test?",
+            "item": "https://site.example/ielts-vs-pte-vs-oet-vs-toefl/"
+          }
+        ]
+      }
+    ]
+  }
+}

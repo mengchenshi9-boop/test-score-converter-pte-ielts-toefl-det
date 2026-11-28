@@ -1,0 +1,42 @@
+{
+  "title": "Terms of Use – Pte to Ielts Converter",
+  "description": "Independent score-conversion tool; no affiliation with Pearson, IELTS, ETS or Duolingo; results are indicative only.",
+  "h1": "Terms of use",
+  "heroText": "Plain terms for a free tool. By using the site you accept them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-this-site-is",
+      "title": "What this site is",
+      "body": "Pte to Ielts Converter is an independent site run by its owner. It is not affiliated with, endorsed by, or acting for Pearson, IELTS, ETS or Duolingo. The test names and the concordance tables are referenced, in the normal descriptive way, to answer a question the publishers' own material makes possible; all rights in those names and tables stay with their owners."
+    },
+    {
+      "id": "results-are-indicative",
+      "title": "Results are indicative",
+      "body": "Conversions are read from the publishers' published tables and shown with their source and check date. They are a reference for your own planning, not an official score report, and institutions set their own minimums and validity rules. Always confirm the figure you submit with the institution."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The site is provided as is, free of charge. We work to keep the tables current and correctly attributed, and we correct errors readers report, but we do not guarantee that every figure is complete, current or fit for your purpose, and we are not liable for decisions made on the basis of a result."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Using the site",
+      "body": "You may use and share results freely. Please do not attempt to disrupt the site or present it as an official service of any test publisher. Questions go through the [contact form](/contact/); the data side is covered in our [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Terms of use",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Pte to Ielts Converter"
+        }
+      }
+    ]
+  }
+}

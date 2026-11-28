@@ -1,0 +1,42 @@
+{
+  "title": "Privacy Policy – Pte to Ielts Converter",
+  "description": "What this site handles: score numbers processed in your browser and not stored, no accounts, no tracking cookies.",
+  "h1": "Privacy policy",
+  "heroText": "This site is a score converter with no accounts, no uploads and no payments, so there is very little to protect.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-the-tool-handles",
+      "title": "What the tool handles",
+      "body": "The only thing you give the tool is a score number and the tests involved. The conversion is done in your browser; the number is not stored on our servers and not sent to third parties."
+    },
+    {
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "We do not use tracking cookies or device storage. We keep aggregate, anonymous counts of visits so we know which pages are useful; these counts contain no score and no identifying information."
+    },
+    {
+      "id": "third-party-pages",
+      "title": "Links out",
+      "body": "Results link to official publisher pages such as Pearson's and IELTS's. Those sites have their own privacy practices, which apply once you follow the link."
+    },
+    {
+      "id": "contact-and-changes",
+      "title": "Questions and changes",
+      "body": "If you have a privacy question or a deletion request, [write to us](/contact/) — though for the reasons above there is normally nothing stored to delete. If this policy changes, the new version appears on this page. The data rules sit beside our [terms of use](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Privacy policy",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Pte to Ielts Converter"
+        }
+      }
+    ]
+  }
+}
