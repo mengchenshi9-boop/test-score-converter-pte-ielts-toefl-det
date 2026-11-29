@@ -1,0 +1,133 @@
+{
+  "title": "How English Test Score Conversions Work – Method & Sources",
+  "description": "How each conversion is read off the publishers' own tables, why answers land on band boundaries, and every source with its check date.",
+  "h1": "How English test score conversions work",
+  "heroText": "Every equivalent this site gives is read off a test publisher's own concordance table — no formula of our own, no interpolation. Here is the whole method, what it cannot tell you, and every source with the date it was last checked.",
+  "ctas": [
+    {
+      "label": "Open the converter",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the full tables",
+      "href": "/bands/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "published-tables",
+      "title": "The rule: every number is read off a published table",
+      "body": "Publishers publish concordance tables precisely so scores can be compared across tests. This site reads them and adds nothing: two reads do the whole job, and both go through the IELTS band.",
+      "steps": [
+        {
+          "title": "Find the published band",
+          "body": "Your score sits in a range the publisher publishes. Pearson's July 2025 table, for example, puts IELTS 7.0 at PTE 63–70, so a PTE 67 is band 7.0."
+        },
+        {
+          "title": "Read the other table at the same band",
+          "body": "The target test's row for that band gives the equivalent range — Duolingo's chart puts band 7.0 at DET 130–135."
+        },
+        {
+          "title": "Report the band's low end",
+          "body": "The converter answers with the low end of the published range: the number you can safely check a minimum requirement against."
+        }
+      ]
+    },
+    {
+      "id": "why-bands",
+      "title": "Why answers land on band boundaries",
+      "body": "The tests score at different granularities — IELTS in half bands, PTE Academic in whole points, the Duolingo English Test in fives, and TOEFL iBT in whole points on its printed scale. A conversion can only be as fine as its table: the honest answer is a band's range, not a decimal that pretends to be exact. When your input sits between the steps a real score takes, the converter snaps it to the nearest real step and says so on the slip."
+    },
+    {
+      "id": "limits",
+      "title": "What a conversion cannot tell you",
+      "items": [
+        {
+          "title": "It is not a score you can submit",
+          "body": "A converted score is a reference reading of the result you already hold. If an application needs an official score on the other scale, only sitting that test produces one."
+        },
+        {
+          "title": "It does not know the institution's minimum",
+          "body": "Each university or visa authority sets its own minimum on each test it accepts. Their list decides; a conversion cannot lift a score above it."
+        },
+        {
+          "title": "It is coarse by design",
+          "body": "Band ranges are wide: PTE 63 and PTE 70 are both band 7.0. That is the table's honesty, not the tool's error."
+        },
+        {
+          "title": "It can age",
+          "body": "Publishers update their tables — Pearson's July 2025 study replaced the 2021 one. Every result on this site shows the date its table was last checked."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "Sources, and when they were last checked",
+      "body": "Every table on this site is read from the publisher's own page. All four were re-read on 2026-11-29.",
+      "items": [
+        {
+          "title": "Pearson — PTE Academic",
+          "body": "Concordance study summary, July 2025 (PDF): the overall table this site's PTE rows come from. [pearsonpte.com](https://www.pearsonpte.com/content/dam/ELL/pte/pearsonpte/pdfs/Concordance-study-summary-pte-academic-july-2025.pdf)"
+        },
+        {
+          "title": "Duolingo — Duolingo English Test",
+          "body": "Overall score comparison chart, read row by row. [englishtest.duolingo.com](https://englishtest.duolingo.com/test_takers/scores)"
+        },
+        {
+          "title": "ETS — TOEFL iBT",
+          "body": "The score scale update page and its linked research report (Table B1 gives IELTS bands against the 1–6 scale). [ets.org](https://www.ets.org/toefl/institutions/ibt/score-scale-update.html)"
+        },
+        {
+          "title": "IELTS — band scale",
+          "body": "How band scores run from 0 to 9, published by the test's owners. [ielts.org](https://ielts.org/)"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this how the official bodies convert scores themselves?",
+      "answer": "The publishers publish concordance tables so that scores can be compared; reading them at band level is what they are for. This site adds nothing of its own — which is also why some scores are refused: where a table has no row, this site says so instead of estimating."
+    },
+    {
+      "question": "Why does the converter refuse some scores?",
+      "answer": "Because the current published tables have no row there. ETS's own mapping table ties the 0–120 scores 44–57 to banded score 3, and ETS's current comparisons give banded score 3 no IELTS row. The 0–120 concordance that once mapped 46–59 to 5.5 was retired together with the scale in January 2026, so this site does not read it onto today's scores."
+    },
+    {
+      "question": "Why do other sites show different numbers?",
+      "answer": "Mostly because they copy older tables. The 2021 Pearson concordance, still widely reproduced, put IELTS 7.0 at PTE 65–72; the July 2025 study puts it at 63–70 — so a PTE 63 that sat in band 6.5 on the old table (58–64) reads 7.0 now. Check the date on any conversion you rely on."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "How English Test Score Conversions Work – Method & Sources",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Pte to Ielts Converter"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "How conversions work",
+            "item": "https://site.example/how-conversions-work/"
+          }
+        ]
+      }
+    ]
+  }
+}

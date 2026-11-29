@@ -7,7 +7,25 @@ import { chromium, webkit } from "playwright";
 
 const BASE = (process.env.SHIPSITE_URL || "http://localhost:4173").replace(/\/+$/, "");
 const ENGINE = process.env.SHIPSITE_BROWSER || "chromium";
-const ROUTES = ["/", "/ielts-vs-pte-vs-oet-vs-toefl/", "/privacy/", "/terms/", "/contact/"];
+const ROUTES = [
+  "/",
+  "/ielts-vs-pte-vs-oet-vs-toefl/",
+  "/privacy/",
+  "/terms/",
+  "/contact/",
+  "/bands/",
+  "/how-conversions-work/",
+  "/duolingo-english-test-ielts-equivalent/",
+  "/toefl-to-ielts-conversion/",
+];
+// A published row each new page must show — read live from lib/scores, so a
+// tables page that drifts from the converter's engine fails here.
+const MUST_SHOW = {
+  "/bands/": "150–155",
+  "/duolingo-english-test-ielts-equivalent/": "120–125",
+  "/toefl-to-ielts-conversion/": "No published IELTS row",
+  "/how-conversions-work/": "Pearson",
+};
 
 const controls = [];
 const overflow = [];
@@ -72,6 +90,11 @@ for (const route of ROUTES) {
   const broken = await page.evaluate(() => [...document.querySelectorAll("img")].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.getAttribute("src") || i.src));
   assert(broken.length === 0, "every finished image renders", broken.length ? route + " broken: " + broken.join(", ") : route + " all imgs have naturalWidth");
   assert(res && res.ok(), "route " + route, "status " + (res ? res.status() : "none"));
+  if (MUST_SHOW[route]) {
+    const body = await page.evaluate(() => document.body.innerText);
+    const has = body.includes(MUST_SHOW[route]);
+    assert(has, "route " + route + " carries its published rows", has ? MUST_SHOW[route] + " present" : MUST_SHOW[route] + " missing");
+  }
 }
 
 // The five acceptance moments of the converter.

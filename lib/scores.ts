@@ -74,7 +74,7 @@ export const SCALES: Record<TestId, TestScale> = {
     publisher: "Pearson plc",
     sourceUrl:
       "https://www.pearsonpte.com/content/dam/ELL/pte/pearsonpte/pdfs/Concordance-study-summary-pte-academic-july-2025.pdf",
-    sourceLinkLabel: "Pearson concordance, July 2025 (PDF)",
+    sourceLinkLabel: "pearsonpte.com, July 2025 (PDF)",
     recheck: false,
   },
   ielts: {

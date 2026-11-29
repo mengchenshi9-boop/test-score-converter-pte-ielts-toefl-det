@@ -56,8 +56,9 @@ const primary = {
   slipRecheckTagMany: "{names} tables pending re-check",
   slipRecheckNote:
     "Couldn't re-verify this one against the original this round. Treat it as indicative and confirm with your university.",
-  slipPrivacy: "Runs in your browser. Nothing is sent or stored.",
+  slipPrivacy: "Runs in your browser. Your score is never sent or stored.",
   slipStandby: "Type a score above and your equivalent appears here.",
+  slipWorking: "Reading the published tables…",
 
   // Score converter — error states
   errFormat: "Type the score as a number, like 79.",

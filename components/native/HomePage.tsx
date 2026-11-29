@@ -83,14 +83,18 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
           </div>
         </div>
         <figure className="band-photo">
-          <img
-            src="/images/four-tests-compare.png"
-            alt="Rows of empty exam-hall desks with green chairs; the nearest desk holds a test paper, an answer sheet and a yellow pencil"
-            width={1880}
-            height={1253}
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            <source type="image/avif" srcSet="/images/derived/four-tests-compare.w480.avif 480w, /images/derived/four-tests-compare.w960.avif 960w, /images/derived/four-tests-compare.w1440.avif 1440w" sizes="100vw" />
+            <source type="image/webp" srcSet="/images/derived/four-tests-compare.w480.webp 480w, /images/derived/four-tests-compare.w960.webp 960w, /images/derived/four-tests-compare.w1440.webp 1440w" sizes="100vw" />
+            <img
+              src="/images/four-tests-compare.png"
+              alt="Rows of empty exam-hall desks with green chairs; the nearest desk holds a test paper, an answer sheet and a yellow pencil"
+              width={1880}
+              height={1253}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <figcaption>
             <div className="container">
               <p>
@@ -173,13 +177,17 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 <p className="lede">{renderRich(content.heroText)}{" "}</p>
               </div>
               <figure className="stage-fig">
-          <img
-            src="/images/hero-score-report.png"
-            alt="A pen resting on an open notebook beside an open laptop on a wooden desk"
-            width={1880}
-            height={1253}
-            fetchPriority="high"
-          />
+          <picture>
+            <source type="image/avif" srcSet="/images/derived/hero-score-report.w480.avif 480w, /images/derived/hero-score-report.w960.avif 960w, /images/derived/hero-score-report.w1440.avif 1440w" sizes="(min-width: 900px) 440px, 100vw" />
+            <source type="image/webp" srcSet="/images/derived/hero-score-report.w480.webp 480w, /images/derived/hero-score-report.w960.webp 960w, /images/derived/hero-score-report.w1440.webp 1440w" sizes="(min-width: 900px) 440px, 100vw" />
+            <img
+              src="/images/hero-score-report.png"
+              alt="A pen resting on an open notebook beside an open laptop on a wooden desk"
+              width={1880}
+              height={1253}
+              fetchPriority="high"
+            />
+          </picture>
           <figcaption>
             Notebook and pen for the application form, the converter open on the
             laptop — the desk this page is built for.

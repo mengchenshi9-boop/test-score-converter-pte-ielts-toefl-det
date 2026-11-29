@@ -42,7 +42,7 @@
     {
       "id": "data-sources",
       "title": "Where the numbers come from",
-      "body": "Every conversion is read off the test publishers' own concordance tables — the published comparisons that map one test's scale onto another's.\n\nInstitutions set their own minimum scores, so treat every equivalent as indicative and confirm it with the place you are applying to. When the publishers update a table, the check date shown with every result moves with it.\n\nThis site is independent and not affiliated with Pearson, IELTS, ETS or Duolingo — see our [Terms of Use](/terms/).",
+      "body": "Every conversion is read off the test publishers' own concordance tables — the published comparisons that map one test's scale onto another's.\n\nInstitutions set their own minimum scores, so treat every equivalent as indicative and confirm it with the place you are applying to. When the publishers update a table, the check date shown with every result moves with it.",
       "items": [
         {
           "label": "PTE Academic",
@@ -75,7 +75,7 @@
     },
     {
       "question": "Do I need an account, and do you keep my score?",
-      "answer": "No account, no upload, no sign-up. You enter a number and the conversion runs in your browser — your raw score is never sent or stored. We do keep an anonymous tally of conversions (which two tests, which band), which is how the tables stay current; the details are on our [privacy page](/privacy/)."
+      "answer": "No account, no upload, no sign-up. You enter a number and the conversion runs in your browser — your raw score is never sent or stored. We do keep an anonymous tally of conversions (which two tests and which band — never the score itself); the details are on our [privacy page](/privacy/)."
     },
     {
       "question": "How long are converted scores valid for?",

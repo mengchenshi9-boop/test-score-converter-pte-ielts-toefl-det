@@ -211,6 +211,13 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   // Once they have typed, every answer — result or rejection — is terminal.
   const [scoreTouched, setScoreTouched] = useState(false);
   const [busy, setBusy] = useState(false);
+  // The press leaves a visible trace: while the answer it produced stands,
+  // the button keeps its pressed outline (cleared when any input changes).
+  const [pressed, setPressed] = useState(false);
+
+  useEffect(() => {
+    setPressed(false);
+  }, [score, sourceTest, targetTest]);
   const busyTimer = useRef<number | null>(null);
   const scoreRef = useRef<HTMLInputElement>(null);
 
@@ -241,6 +248,7 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
     // The result lands in the same tick; the button answers the press with a
     // short working label so a click is never invisible (owner note 2026-11-29).
     setBusy(true);
+    setPressed(true);
     if (busyTimer.current !== null) window.clearTimeout(busyTimer.current);
     busyTimer.current = window.setTimeout(() => setBusy(false), 550);
     // The site's own events: one task_start and, when it lands, one
@@ -347,8 +355,10 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
         <button
           type="submit"
           className="primary"
+          data-tool-primary=""
           data-jtbd-action="convert-score"
           data-busy={busy || undefined}
+          data-done={pressed || undefined}
           aria-busy={busy}
           aria-disabled={!typed}
           onClick={(event) => {
@@ -364,7 +374,11 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
         <p className="hint">{t.slipPrivacy}</p>
       </div>
       <div data-tool-output aria-live="polite">
-        {answer === null ? (
+        {busy ? (
+          <p className="hint" role="status">
+            {t.slipWorking}
+          </p>
+        ) : answer === null ? (
           nudged && !typed ? (
             <p className="err" role="status">
               {t.errEmpty}

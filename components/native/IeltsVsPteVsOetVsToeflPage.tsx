@@ -32,7 +32,7 @@ function CompareSection({ section }: { section: Section }) {
       <section className="band" id={section.id}>
         <div className="container">
           <h2>{section.title}{" "}</h2>
-          <p>{renderRich(section.body)}{" "}</p>
+          <p className="section-intro">{renderRich(section.body)}{" "}</p>
           <div className="table-card">
             <table className="data">
               {table.caption ? (
@@ -136,7 +136,7 @@ function CompareSection({ section }: { section: Section }) {
       return (
         <section className="band" id={section.id}>
           <div className="container">
-            <div className="doc-col">
+            <div className="doc-col doc-left">
               <h2>{section.title}{" "}</h2>
               <ol className="order-steps">
                 {steps.map((step) => (
@@ -174,7 +174,7 @@ export default function IeltsVsPteVsOetVsToeflPage({ content, config }: NativeRo
         <article>
         <div className="stage stage-slim">
           <div className="container">
-            <div className="doc-col">
+            <div className="doc-col doc-left">
               <h1>{content.h1}{" "}</h1>
               <p className="lede">{renderRich(content.heroText)}{" "}</p>
               <div className="section-actions">
