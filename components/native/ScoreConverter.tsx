@@ -24,8 +24,16 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/track";
 
 // Every input opens filled with the first acceptance sample's values, so the
-// opening example runs on the first click of the button.
-const OPENING = { source: "pte", score: "79", target: "ielts" } as const;
+// opening example runs on the first click of the button. A page can pass its
+// own opening (the TOEFL→IELTS direction page presets that direction); the
+// home keeps this one.
+export interface ConverterOpening {
+  source: TestId;
+  score: string;
+  target: TestId;
+}
+
+const OPENING: ConverterOpening = { source: "pte", score: "79", target: "ielts" };
 
 function fmtValue(value: number, decimals: number): string {
   return decimals > 0 ? value.toFixed(1) : String(Math.round(value));
@@ -180,10 +188,17 @@ function FailView({ f, t }: { f: ConversionFail; t: UiStrings }) {
   );
 }
 
-export default function ScoreConverter({ t }: { t: UiStrings }) {
-  const [sourceTest, setSourceTest] = useState<TestId>(OPENING.source);
-  const [score, setScore] = useState<string>(OPENING.score);
-  const [targetTest, setTargetTest] = useState<TestId>(OPENING.target);
+export default function ScoreConverter({
+  t,
+  opening,
+}: {
+  t: UiStrings;
+  opening?: Partial<ConverterOpening>;
+}) {
+  const open: ConverterOpening = { ...OPENING, ...opening };
+  const [sourceTest, setSourceTest] = useState<TestId>(open.source);
+  const [score, setScore] = useState<string>(open.score);
+  const [targetTest, setTargetTest] = useState<TestId>(open.target);
   // The slip always answers the inputs on screen: the opening defaults are
   // converted before the first paint (pure published data, the same answer on
   // server and client), and every later change recomputes in place — whatever
@@ -191,8 +206,8 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   // shown. Only an empty score field has no answer; the slip stands down then.
   type Answer = { r: Conversion; source: TestId; score: string; target: TestId };
   const [answer, setAnswer] = useState<Answer | null>(() => {
-    const r = convert(OPENING.source, OPENING.score, OPENING.target);
-    return { r, source: OPENING.source, score: OPENING.score, target: OPENING.target };
+    const r = convert(open.source, open.score, open.target);
+    return { r, source: open.source, score: open.score, target: open.target };
   });
   const [nudged, setNudged] = useState(false);
   // Whether the visitor has typed a score of their own. While the field still

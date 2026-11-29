@@ -1,0 +1,77 @@
+{
+  "title": "TOEFL to IELTS Conversion – Score Table & Converter",
+  "description": "Convert a TOEFL iBT score to its IELTS band instantly, with a sourced TOEFL–IELTS table (ETS / ielts.org, verified dates) and the 2026 scale change explained.",
+  "h1": "Convert Your TOEFL iBT Score to IELTS",
+  "heroText": "Enter your TOEFL iBT score below and get the IELTS band equivalent instantly — no account, nothing uploaded. Every result states which official table it came from, so you can put the number on your application with confidence.",
+  "ctas": [
+    {
+      "label": "Switch direction or test",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Compare all four tests",
+      "href": "/ielts-vs-pte-vs-oet-vs-toefl/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "converter",
+      "title": "The conversion",
+      "body": "The converter below is preset for one direction: TOEFL iBT in, IELTS band out. Type your TOEFL score and the band appears immediately, together with the official source behind it. If you need a different direction — IELTS to TOEFL, or any of the other tests — [the full converter on the home page](/) does all of them in one click."
+    },
+    {
+      "id": "table",
+      "title": "TOEFL iBT ↔ IELTS score table",
+      "body": "Prefer to scan the whole scale? These are the published concordance ranges, reproduced exactly as the official tables give them — no interpolated in-between values. Each range carries its source; IELTS band definitions are published at ielts.org and the comparison itself at ets.org."
+    },
+    {
+      "id": "scale-change",
+      "title": "The 2026 scale change",
+      "body": "ETS moved TOEFL iBT from the old 0–120 scale to a 1–6 scale (in half-point steps) from January 2026. Every table row on this page uses the old 0–120 scale, because that is the scale the published TOEFL–IELTS comparison is built on. During the transition ETS still prints the comparable 0–120 value on score reports, so that is the number to enter in the converter above. If your report shows only a 1–6 score, use its printed 0–120 equivalent rather than trying to convert the 1–6 figure directly — no official TOEFL-to-IELTS comparison exists on the new scale yet."
+    },
+    {
+      "id": "caveat",
+      "title": "The honest caveat",
+      "body": "Neither test owner publishes an official one-to-one conversion between TOEFL iBT and IELTS: the two tests are marked differently, and no authority declares a TOEFL score \"equal\" to an IELTS band. What this page shows is the concordance reference — the score comparison table that institutions and researchers use when they need to interpret one test's result against the other's scale. It is the best available mapping, not a certified equivalence, and an institution that asks for a specific IELTS band is entitled to require the IELTS test itself."
+    },
+    {
+      "id": "methodology",
+      "title": "Where each row comes from",
+      "body": "Every row in the table above is taken from ETS's published TOEFL iBT–IELTS score comparison, with IELTS band definitions checked against ielts.org. When we verify a row, we open the official page, read the range exactly as published, and record the URL and the date we read it; those dates appear alongside each row above. We reproduce the official ranges verbatim and deliberately do not invent intermediate values, split ranges into finer steps, or extend the table where the official one stops — a range like 94–101 stays a range, because no source supports anything more precise. When a table row is no longer visible on the official page, or a published range changes, we re-verify the whole table and update the rows and their verification dates together. The converter uses this same verified dataset, so the band it shows for your score and the band the table shows are always the same number from the same source."
+    },
+    {
+      "id": "uses",
+      "title": "Where this conversion is used",
+      "body": "The same table serves three common situations:",
+      "items": [
+        {
+          "title": "University admissions",
+          "body": "Many universities list minimum scores on several tests. If your offer letter names an IELTS band and you hold a TOEFL iBT score, the table tells you whether your score reaches the equivalent band — but the university's own admissions office makes the final call on which test it accepts."
+        },
+        {
+          "title": "Visa applications",
+          "body": "Immigration authorities usually name the test they accept and the exact score required on it. A conversion can tell you where you stand before you apply, but it does not substitute for the required test: check the authority's list of accepted tests first."
+        },
+        {
+          "title": "Professional registration",
+          "body": "Nursing, medical and other professional bodies set their own English requirements. Some accept a concordance interpretation between tests; some do not. Use the table to gauge your position, then confirm the rule with the registering body."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why do other websites show slightly different TOEFL–IELTS tables?",
+      "answer": "Because there is no single official conversion, some sites interpolate extra values or republish older comparisons without saying so. This page reproduces one published table verbatim, labels every row with its source, and dates each verification so you can see exactly what you are looking at."
+    },
+    {
+      "question": "Does the converter keep my score?",
+      "answer": "No. The conversion runs in your browser, and nothing you type is sent to a server or stored. There is no account, and no score report needs to be uploaded."
+    },
+    {
+      "question": "My converted band falls just below my institution's requirement. Should I retake a test?",
+      "answer": "That is a question for the institution, not for a converter. Some admissions offices accept the nearest band or judge an application as a whole; others apply the minimum strictly. Ask them directly before booking another test — their answer decides whether a retake is necessary."
+    }
+  ]
+}

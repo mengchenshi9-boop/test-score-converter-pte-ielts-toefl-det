@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import IeltsVsPteVsOetVsToeflPage from "./IeltsVsPteVsOetVsToeflPage";
+import ToeflToIeltsConversionPage from "./ToeflToIeltsConversionPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 
@@ -24,6 +25,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
   "/ielts-vs-pte-vs-oet-vs-toefl/": IeltsVsPteVsOetVsToeflPage,
+  "/toefl-to-ielts-conversion/": ToeflToIeltsConversionPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
 };
