@@ -988,7 +988,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "65"
+              "value": "63"
             },
             {
               "kind": "contains",
@@ -1010,7 +1010,7 @@
             },
             {
               "kind": "contains",
-              "value": "pending re-check"
+              "value": "pre-2026"
             }
           ]
         },
@@ -1024,7 +1024,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "65"
+              "value": "55"
             }
           ]
         },
