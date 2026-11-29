@@ -155,17 +155,6 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/toefl-to-ielts-conversion/",
-      "contentKey": "toefl-to-ielts-conversion",
-      "role": "tool_adjacent",
-      "title": "TOEFL to IELTS Conversion – Score Table & Converter",
-      "description": "Convert a TOEFL iBT score to its IELTS band instantly, with a sourced TOEFL–IELTS table (ETS / ielts.org, verified dates) and the 2026 scale change explained.",
-      "index": true,
-      "navLabel": "TOEFL to IELTS",
-      "lastModified": "2026-11-29",
-      "canonical": "/toefl-to-ielts-conversion/"
     }
   ],
   "nav": [
@@ -176,10 +165,6 @@
     {
       "label": "Which Test?",
       "href": "/ielts-vs-pte-vs-oet-vs-toefl/"
-    },
-    {
-      "label": "TOEFL to IELTS",
-      "href": "/toefl-to-ielts-conversion/"
     }
   ],
   "navGroups": [],
@@ -923,7 +908,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "58"
+              "value": "65"
             }
           ]
         },
@@ -1112,10 +1097,6 @@
         {
           "label": "Which Test?",
           "href": "/ielts-vs-pte-vs-oet-vs-toefl/"
-        },
-        {
-          "label": "TOEFL to IELTS",
-          "href": "/toefl-to-ielts-conversion/"
         }
       ]
     },
