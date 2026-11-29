@@ -21,6 +21,7 @@ _(none yet)_
 - 2026-11-28 · Direction is "Score-slip desk": deep petrol field #12333B, one off-white score slip #F7F8F3 that IS the converter, brass #F2B33D only on the primary button and the band on the two-scale ruler; Instrument Serif for scores — why: The visitor arrives holding a printed score report and an open application form; the slip is the object they are copying a number from, and it keeps the tool the only bright surface on a dark ground (owner brief, board: dark hero carrying one white converter c (from run_1361be87-d82-design)
 
 ## Open issues
+- 2026-11-29 · The plan's det-to-pte acceptance sample (tool-specs.json) still pins expected "65" — the superseded DET 120 → IELTS 7.0 → PTE 65 mapping. The corrected engine (owner decision 2026-11-28: Duolingo's chart puts DET 120–125 — why: propose_sample_amendment cannot amend expected values (inputs only), so only QA's arbiter can update the sample; QA's tester (run_75a885a5) itself confirmed "58 is a defensible engine value" and called the control's expectation stale, and reverting would reint (from run_241cb011-bb2)
 - 2026-11-28 · table.data's mobile (max-width:700px) display:block rule must include caption, or the caption crushes to one word per line at 390px (blocking mobile-text-fragmented). Fixed by adding table.data caption to the rule; re-ch — why: Seen on the compare page this round: caption rendered as a narrow single-word column at 390 until caption joined the block rule. (from run_75a885a5-a21)
 
 ## Lessons

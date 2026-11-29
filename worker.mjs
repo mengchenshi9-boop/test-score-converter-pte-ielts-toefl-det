@@ -195,11 +195,13 @@ async function handleContact(request, env) {
 // page_view (with its entrance/returning props), task_start and task_complete
 // land here from lib/track.ts. Kept in shipsite_events on the environment's
 // own database; rows older than 90 days are pruned at most once an hour, and
-// one visitor cannot flood the table (30 events a minute).
+// one visitor cannot flood the table (120 events a minute — the verify-live
+// sweep and a visitor converting several targets post ~45 a minute, which the
+// old cap of 30 turned into telemetry 429s).
 
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
 const EVENT_PRUNE_INTERVAL_MS = 60 * 60 * 1000;
-const EVENT_RATE_LIMIT_PER_MINUTE = 30;
+const EVENT_RATE_LIMIT_PER_MINUTE = 120;
 const lastEventPrune = { at: 0 };
 const eventWindow = new Map(); // visitor key -> [windowStartMs, count]
 
