@@ -137,6 +137,21 @@ export type ToolSpec = {
   privacyNote: string;
 };
 
+/** The owner's analytics tags, kept current by Shipsite from the owner's
+ *  settings. Each key present is one vendor tag; components/site/AnalyticsTags
+ *  loads them on the production build only, reading the ids from here so an
+ *  id change needs no code change. */
+export type AnalyticsTagsConfig = {
+  /** Google Analytics 4 measurement id ("G-…"). */
+  ga4?: string;
+  /** Microsoft Clarity project id. */
+  clarity?: string;
+  /** Cloudflare Web Analytics token. */
+  cloudflare?: string;
+  /** Plausible: the script URL and the site domain it reports. */
+  plausible?: { src?: string; domain?: string };
+};
+
 export type SiteConfig = {
   title: string;
   description: string;
@@ -199,6 +214,7 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  analyticsTags?: AnalyticsTagsConfig;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;

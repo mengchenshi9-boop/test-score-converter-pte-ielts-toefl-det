@@ -1118,5 +1118,8 @@
       ]
     }
   ],
-  "footerNote": "An independent site run by its owner, not affiliated with Pearson, IELTS, ETS or Duolingo. Equivalents are indicative - confirm the minimum with the institution you are applying to. Scores are converted in your browser and never stored."
+  "footerNote": "An independent site run by its owner, not affiliated with Pearson, IELTS, ETS or Duolingo. Equivalents are indicative - confirm the minimum with the institution you are applying to. Scores are converted in your browser and never stored.",
+  "analyticsTags": {
+    "ga4": "G-4CTJXSRN6C"
+  }
 }
