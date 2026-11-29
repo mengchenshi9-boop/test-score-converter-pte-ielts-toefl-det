@@ -247,6 +247,8 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
     setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
     // The result lands in the same tick; the button answers the press with a
     // short working label so a click is never invisible (owner note 2026-11-29).
+    // The label is feedback only: the slip keeps the answer on screen through
+    // the whole busy window — feedback never delays or hides the result.
     setBusy(true);
     setPressed(true);
     if (busyTimer.current !== null) window.clearTimeout(busyTimer.current);
@@ -374,12 +376,18 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
         <p className="hint">{t.slipPrivacy}</p>
       </div>
       <div data-tool-output aria-live="polite">
-        {busy ? (
-          <p className="hint" role="status">
-            {t.slipWorking}
-          </p>
-        ) : answer === null ? (
-          nudged && !typed ? (
+        {/* The answer is never masked: once convert() has produced a result or
+            its own rejection, it renders on the slip immediately — through the
+            busy window too. busy is only the button's press feedback and must
+            never delay or hide the instant result (owner note 2026-11-29: 别
+            延迟即时结果). The working hint exists only while there is no
+            answer yet. */}
+        {answer === null ? (
+          busy ? (
+            <p className="hint" role="status">
+              {t.slipWorking}
+            </p>
+          ) : nudged && !typed ? (
             <p className="err" role="status">
               {t.errEmpty}
             </p>
