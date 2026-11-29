@@ -81,7 +81,14 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
         <span className="of">{formatMessage(t.slipEquivalent, { name: r.target.name })}</span>
       </div>
       <p className="band-line">
-        {r.source.id === "ielts"
+        {r.sourceBand.bands
+          ? formatMessage(t.slipSourceBandOpen, {
+              score: fmtValue(r.sourceValue, r.source.decimals),
+              name: r.source.name,
+              low: fmtValue(r.sourceBand.low, r.source.decimals),
+              high: fmtValue(r.sourceBand.high, r.source.decimals),
+            })
+          : r.source.id === "ielts"
           ? formatMessage(t.slipSourceBandIelts, {
               score: fmtValue(r.sourceValue, r.source.decimals),
               name: r.source.name,
@@ -154,7 +161,9 @@ function FailView({ f, t }: { f: ConversionFail; t: UiStrings }) {
       ? t.errFormat
       : f.reason === "range"
         ? formatMessage(t.errRange, { name: f.name, min: f.min, max: f.max })
-        : formatMessage(t.errBelowTable, { name: f.name, floor: f.floor });
+        : f.reason === "gap"
+          ? formatMessage(t.errGap, { low: f.min, high: f.max })
+          : formatMessage(t.errBelowTable, { name: f.name, floor: f.floor });
   return (
     <div className="slip">
       <p className="err" role="alert">
@@ -201,6 +210,8 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   // the visitor has not chosen that number, so the slip waits for their input.
   // Once they have typed, every answer — result or rejection — is terminal.
   const [scoreTouched, setScoreTouched] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const busyTimer = useRef<number | null>(null);
   const scoreRef = useRef<HTMLInputElement>(null);
 
   const typed = score.trim().length > 0;
@@ -227,10 +238,21 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
     setNudged(false);
     const r = convert(sourceTest, score, targetTest);
     setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
+    // The result lands in the same tick; the button answers the press with a
+    // short working label so a click is never invisible (owner note 2026-11-29).
+    setBusy(true);
+    if (busyTimer.current !== null) window.clearTimeout(busyTimer.current);
+    busyTimer.current = window.setTimeout(() => setBusy(false), 550);
     // The site's own events: one task_start and, when it lands, one
-    // task_complete per conversion.
-    track("task_start");
-    if (r.ok) track("task_complete");
+    // task_complete per conversion. The props carry the direction and the
+    // band of the result — never the raw score (the privacy page says so).
+    track("task_start", { from: sourceTest, to: targetTest });
+    if (r.ok)
+      track("task_complete", {
+        from: sourceTest,
+        to: targetTest,
+        band: String(r.display ?? r.value),
+      });
   }
 
   // After the first paint the answer follows the inputs: type a score and the
@@ -326,6 +348,8 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
           type="submit"
           className="primary"
           data-jtbd-action="convert-score"
+          data-busy={busy || undefined}
+          aria-busy={busy}
           aria-disabled={!typed}
           onClick={(event) => {
             if (!typed) {
@@ -335,7 +359,7 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
             }
           }}
         >
-          {typed ? t.convertReady : t.convertPending}
+          {busy ? t.convertWorking : typed ? t.convertReady : t.convertPending}
         </button>
         <p className="hint">{t.slipPrivacy}</p>
       </div>
@@ -345,7 +369,9 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
             <p className="err" role="status">
               {t.errEmpty}
             </p>
-          ) : null
+          ) : (
+            <p className="hint">{t.slipStandby}</p>
+          )
         ) : answer.r.ok ? (
           <SlipView r={answer.r} t={t} />
         ) : (

@@ -149,6 +149,12 @@ async function ensureTables(env) {
     env.DB.prepare("CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT, occurred_at TEXT NOT NULL)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events (occurred_at)"),
   ]);
+  // Retention is a promise the privacy page makes to visitors: contact rows
+  // are kept 12 months, event rows 90 days (the events prune runs hourly).
+  await env.DB
+    .prepare("DELETE FROM shipsite_contact_messages WHERE created_at < ?1")
+    .bind(new Date(Date.now() - 365 * 86400000).toISOString())
+    .run();
   tablesEnsured = true;
 }
 

@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy – Pte to Ielts Converter",
-  "description": "What this site handles: score numbers processed in your browser and not stored, no accounts, no tracking cookies.",
+  "description": "What this site handles: scores converted in your browser, an anonymous conversion tally, a contact form. No accounts, no uploads, no tracking cookies.",
   "h1": "Privacy policy",
   "heroText": "This site is a score converter with no accounts, no uploads and no payments, so there is very little to protect.",
   "ctas": [],
@@ -8,12 +8,12 @@
     {
       "id": "what-the-tool-handles",
       "title": "What the tool handles",
-      "body": "The only thing you give the tool is a score number and the tests involved. The conversion is done in your browser; the number is not stored on our servers and not sent to third parties."
+      "body": "The only thing you give the tool is a score number and the tests involved. The conversion itself runs in your browser: your raw score is not stored on our servers and not sent to third parties. When you press Convert, the site records an anonymous tally entry — the two tests involved and the band of the result, never your raw score — so we can see which tables are being used and keep them current. Tally entries are deleted after 90 days."
     },
     {
       "id": "what-we-collect",
       "title": "What we collect",
-      "body": "We do not use tracking cookies or device storage. We keep aggregate, anonymous counts of visits so we know which pages are useful; these counts contain no score and no identifying information."
+      "body": "We do not use tracking cookies or device storage. We keep aggregate, anonymous counts of visits and conversions so we know which pages and tables are useful; these counts contain no raw score and no identifying information, and are deleted after 90 days. If you write to us through the contact form, we store your message and the email you give so we can reply — they are kept for up to 12 months and then deleted."
     },
     {
       "id": "third-party-pages",

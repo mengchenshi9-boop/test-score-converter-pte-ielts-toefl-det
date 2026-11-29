@@ -77,6 +77,7 @@ export default function ContactForm({ t }: { t: UiStrings }) {
         <label htmlFor="cf-message">{t.formMessageLabel}</label>
         <textarea id="cf-message" name="message" rows={6} placeholder={t.formMessagePlaceholder} />
       </div>
+      <p className="form-note">{t.formRetention}</p>
       <button className="primary" type="submit">
         {phase === "sending" ? t.formSending : t.formSend}
       </button>

@@ -38,13 +38,17 @@ const primary = {
   // Score converter — the slip
   slipTitle: "Your equivalent",
   slipEquivalent: "{name} equivalent",
-  slipSourceBand: "Your {score} on {name} sits in the published band {band} ({low}–{high}).",
+  slipSourceBand: "Published band {band} covers {low}–{high} on {name}.",
   // IELTS publishes half bands only — the ±0.25 interval is this engine's
   // internal pivot, never an official published range, so its sentence says so.
   slipSourceBandIelts: "Your {score} on {name} is reported as a half band: {band}.",
+  // Duolingo's chart puts every IELTS band below 4.0 in one "0–4" row — the
+  // sentence says so instead of quoting a band the chart never split.
+  slipSourceBandOpen:
+    "Your {score} on {name} sits in the chart's 0–4 row ({low}–{high}), below IELTS band 4.0.",
   slipToeflLegacy:
     "TOEFL iBT equivalents use the pre-2026 0–120 scale: ETS moved the test to 1–6 on 21 January 2026 and reports the comparable 0–120 value on score reports during a two-year transition.",
-  slipRulerCaption: "{name} · {min}–{max}",
+  slipRulerCaption: "{name}",
   slipSourceLabel: "Source",
   slipChecked: "checked {date}",
   slipRounded: "Rounded to the nearest published step.",
@@ -52,13 +56,16 @@ const primary = {
   slipRecheckTagMany: "{names} tables pending re-check",
   slipRecheckNote:
     "Couldn't re-verify this one against the original this round. Treat it as indicative and confirm with your university.",
-  slipPrivacy: "Runs in your browser: your score never leaves this page.",
+  slipPrivacy: "Runs in your browser. Nothing is sent or stored.",
+  slipStandby: "Type a score above and your equivalent appears here.",
 
   // Score converter — error states
   errFormat: "Type the score as a number, like 79.",
   errRange: "Enter a score between {min} and {max} — the range {name} reports.",
   errBelowTable:
     "{name} scores below {floor} have no published equivalent: the comparison table starts there. Ask your university which scores they accept.",
+  errGap:
+    "This score sits in ETS's band 3 ({low}–{high}), which the 2026 IELTS comparison leaves without an equivalent: ETS's own table has no IELTS row there. The nearest published rows are IELTS 5.0 (scores below {low}) and IELTS 5.5 (scores above {high}).",
 
   // Contact form
   formNameLabel: "Your name",
@@ -72,6 +79,8 @@ const primary = {
   formSent: "Message received. Thank you; we reply within two working days.",
   formMissing: "Add your email and a short message first.",
   formError: "That didn't go through. Check your connection and try again.",
+  formRetention:
+    "Your message and email are kept for up to 12 months so we can reply, then deleted. Score inputs are never stored.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

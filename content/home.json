@@ -2,7 +2,7 @@
   "title": "PTE to IELTS Converter – Convert PTE, IELTS, TOEFL & DET Scores",
   "description": "Convert a PTE score to IELTS instantly — or between TOEFL and Duolingo. Each equivalent score shows its official source and check date. Free, no sign-up.",
   "h1": "PTE to IELTS Converter",
-  "heroText": "Enter a score from any of the four big English proficiency tests — PTE Academic, IELTS, TOEFL iBT or the Duolingo English Test — and this PTE to IELTS converter shows its equivalent on the scale your application asks for. Every result carries the official source behind the number and the date it was checked, so you can put it on a form with confidence. Free, no account needed, and nothing you type leaves your browser.",
+  "heroText": "Enter a score from PTE Academic, IELTS, TOEFL iBT or the Duolingo English Test and read its equivalent on the scale your application asks for — with the official table and check date behind every number.",
   "ctas": [
     {
       "label": "Convert a score now",
@@ -42,11 +42,11 @@
     {
       "id": "data-sources",
       "title": "Where the numbers come from",
-      "body": "Every conversion is read off the test publishers' own concordance tables — the published comparisons that map one test's scale onto another's. Institutions set their own minimum scores, so treat every equivalent as indicative and confirm it with the place you are applying to. When the publishers update a table, the check date shown with every result moves with it.\n\nThis site is independent and not affiliated with Pearson, IELTS, ETS or Duolingo — see our [Terms of Use](/terms/).",
+      "body": "Every conversion is read off the test publishers' own concordance tables — the published comparisons that map one test's scale onto another's.\n\nInstitutions set their own minimum scores, so treat every equivalent as indicative and confirm it with the place you are applying to. When the publishers update a table, the check date shown with every result moves with it.\n\nThis site is independent and not affiliated with Pearson, IELTS, ETS or Duolingo — see our [Terms of Use](/terms/).",
       "items": [
         {
           "label": "PTE Academic",
-          "body": "Scores run from 10 to 90, set by [Pearson's own score guide](https://www.pearsonpte.com/scoreguide). Pearson also publishes how a score sits against [CEFR levels](https://www.pearsonpte.com/pte-academic/scoring/understand-your-score/)."
+          "body": "Overall 10–90, set by [Pearson's own score guide](https://www.pearsonpte.com/scoreguide). Conversions here follow [Pearson's July 2025 concordance](https://www.pearsonpte.com/content/dam/ELL/pte/pearsonpte/pdfs/Concordance-study-summary-pte-academic-july-2025.pdf), whose overall table starts at PTE 24."
         },
         {
           "label": "IELTS",
@@ -54,11 +54,11 @@
         },
         {
           "label": "TOEFL iBT",
-          "body": "ETS moved TOEFL iBT to a 1–6 scale on 21 January 2026; this site converts on the comparable 0–120 values still printed on score reports during ETS's two-year transition, and labels them as the pre-2026 scale ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)). Its concordance table is queued for a fresh re-check."
+          "body": "ETS moved TOEFL iBT to a 1–6 scale on 21 January 2026 ([ETS's score scale update](https://www.ets.org/toefl/institutions/ibt/score-scale-update.html)). This site converts the comparable 0–120 values still printed on score reports during ETS's two-year transition, and labels them pre-2026."
         },
         {
           "label": "Duolingo English Test",
-          "body": "Scores run from 10 to 160, read off [Duolingo's own score comparison chart](https://englishtest.duolingo.com/test_takers/scores)."
+          "body": "Scores run from 10 to 160, read off [Duolingo's own comparison chart](https://englishtest.duolingo.com/test_takers/scores)."
         }
       ]
     },
@@ -75,7 +75,7 @@
     },
     {
       "question": "Do I need an account, and do you keep my score?",
-      "answer": "No account, no upload, no sign-up. You enter a number, the conversion happens in your browser, and the number is not stored or sent anywhere. The details are on our [privacy page](/privacy/)."
+      "answer": "No account, no upload, no sign-up. You enter a number and the conversion runs in your browser — your raw score is never sent or stored. We do keep an anonymous tally of conversions (which two tests, which band), which is how the tables stay current; the details are on our [privacy page](/privacy/)."
     },
     {
       "question": "How long are converted scores valid for?",

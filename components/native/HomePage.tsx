@@ -10,7 +10,7 @@ import { Photo } from "./Photo";
 import { renderRich } from "./rich";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SCALES, TEST_ORDER } from "@/lib/scores";
-import { ConcordanceExcerpt, ScoreReportFigure } from "./ScoreFigures";
+import { ConcordanceExcerpt } from "./ScoreFigures";
 import type { ReactNode } from "react";
 import type { NativeRouteProps } from "./registry";
 
@@ -71,17 +71,36 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
           <div>
             <h2>{section.title}{" "}</h2>
             {sourceParas(section, 0).slice(0, 1)}
-            <ul className="source-list" aria-label="The source table behind each test">
+            <div className="src-items">
               {(section.items ?? []).map((item) => (
-                <li key={item.label}>
-                  <strong>{item.label}{" "}</strong>
-                  <span>{renderRich(item.body)}{" "}</span>
-                </li>
+                <div key={item.label} className="src-item">
+                  <h3>{item.label}{" "}</h3>
+                  <p>{renderRich(item.body)}{" "}</p>
+                </div>
               ))}
-            </ul>
+            </div>
             {sourceParas(section, 1)}
           </div>
         </div>
+        <figure className="band-photo">
+          <img
+            src="/images/four-tests-compare.png"
+            alt="Rows of empty exam-hall desks with green chairs; the nearest desk holds a test paper, an answer sheet and a yellow pencil"
+            width={1880}
+            height={1253}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <div className="container">
+              <p>
+                Pearson, the IELTS partners, ETS and Duolingo publish the tables
+                this converter reads — written for scores earned in rooms like
+                these.
+              </p>
+            </div>
+          </figcaption>
+        </figure>
       </section>
     );
   }
@@ -153,7 +172,19 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 <ScoreConverter t={t} />{" "}
                 <p className="lede">{renderRich(content.heroText)}{" "}</p>
               </div>
-              <ScoreReportFigure />
+              <figure className="stage-fig">
+          <img
+            src="/images/hero-score-report.png"
+            alt="A pen resting on an open notebook beside an open laptop on a wooden desk"
+            width={1880}
+            height={1253}
+            fetchPriority="high"
+          />
+          <figcaption>
+            Notebook and pen for the application form, the converter open on the
+            laptop — the desk this page is built for.
+          </figcaption>
+        </figure>
             </div>
           </div>
         </div>
