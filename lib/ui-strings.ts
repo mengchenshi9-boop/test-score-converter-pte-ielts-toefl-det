@@ -48,6 +48,10 @@ const primary = {
   slipSourceLabel: "Source",
   slipChecked: "checked {date}",
   slipRounded: "Rounded to the nearest published step.",
+  // The TOEFL→IELTS page's full concordance table (its data is lib/scores).
+  toeflTableColToefl: "TOEFL iBT total",
+  toeflTableColIelts: "IELTS band",
+  toeflTableColChecked: "Checked",
   slipRecheckTagOne: "{name} table pending re-check",
   slipRecheckTagMany: "{names} tables pending re-check",
   slipRecheckNote:

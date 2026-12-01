@@ -265,8 +265,8 @@ dl.faq dd { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 
 
 /* The converter's slip. */
 .stage-main .lede { max-width: 58ch; }
-.slip-title { font-size: 13px; font-weight: 600; color: var(--slip-muted); margin: 0; }
-.band-line { font-size: 15px; color: var(--slip-muted); margin: 8px 0 0; }
+.slip-title { font-size: 13px; font-weight: 600; color: var(--slip-muted, #57696E); margin: 0; }
+.band-line { font-size: 15px; color: var(--slip-muted, #57696E); margin: 8px 0 0; }
 .ruler-cap { font-size: 13px; color: var(--slip-muted); margin: 0 0 6px; }
 .ruler + .ruler { margin-top: 16px; }
 .recheck { margin-top: 16px; }
@@ -284,9 +284,12 @@ dl.faq dd { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 
 .recheck-note { font-size: 13px; color: var(--slip-muted); margin: 8px 0 0; }
 .err { color: #8f2f2c; font-weight: 600; font-size: 16px; margin: 0; }
 
-/* The slip's arrival. */
-[data-state="success"] .slip { animation: slip-in 0.22s var(--ease) both; }
-[data-state="error"] .slip { animation: slip-in 0.22s var(--ease) both; }
+/* The slip's arrival. The fade marks a conversion the visitor ran (hasRun
+   sets data-live): the page's own pre-answered opening must never animate on
+   first paint — a probe or screenshot inside the 220 ms fade reads every slip
+   text at part alpha and fails contrast (seen as fg #9ea9a9 on the slip). */
+[data-live="true"][data-state="success"] .slip { animation: slip-in 0.22s var(--ease) both; }
+[data-live="true"][data-state="error"] .slip { animation: slip-in 0.22s var(--ease) both; }
 
 /* --- Reading measure, footer gaps, photo balance (measured fixes) ---------- */
 /* ch caps overshoot in Instrument Sans: a 76ch cap still ran ~97 characters a

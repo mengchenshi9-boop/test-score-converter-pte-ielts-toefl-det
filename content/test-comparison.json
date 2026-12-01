@@ -118,7 +118,7 @@
     },
     {
       "question": "I already have a score. How do I compare it with another test's scale?",
-      "answer": "Convert it. The converter on our home page maps a score between PTE Academic, IELTS, TOEFL iBT and the Duolingo English Test and shows the official source behind each number."
+      "answer": "Convert it. The converter on our home page maps a score between PTE Academic, IELTS, TOEFL iBT and the Duolingo English Test and shows the official source behind each number. If the score you hold is a TOEFL iBT total, the [TOEFL to IELTS converter](/toefl-to-ielts-conversion/) answers that one direction, with the full concordance table beside it."
     },
     {
       "question": "Can I use two scores from different tests in one application?",

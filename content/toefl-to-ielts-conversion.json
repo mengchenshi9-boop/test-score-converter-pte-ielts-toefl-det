@@ -1,0 +1,127 @@
+{
+  "title": "Convert TOEFL Score to IELTS – Table & Converter",
+  "description": "Convert your TOEFL iBT score to an IELTS band instantly, free. Every number is sourced to the official concordance table with its verification date.",
+  "h1": "Convert Your TOEFL Score to IELTS",
+  "heroText": "Your application wants an IELTS band and your score report says TOEFL iBT. Enter your 0–120 total in the converter below and get the equivalent band in one step — no sign-up, no upload, and every number it returns is traced to ETS's published comparison table with the date we verified it.",
+  "ctas": [
+    {
+      "label": "How the four tests compare",
+      "href": "/ielts-vs-pte-vs-oet-vs-toefl/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The converter",
+      "body": "The converter is set to the TOEFL iBT → IELTS direction for this page. Type your TOEFL iBT overall score and the band appears on the same screen, together with the official source it comes from and the date that source was last verified. Everything runs in your browser: no account, no score-report upload, nothing sent anywhere."
+    },
+    {
+      "id": "how-to-use",
+      "title": "Three steps",
+      "body": "That is the whole job:",
+      "items": [
+        {
+          "title": "1. Check the direction",
+          "body": "The converter is preset to TOEFL iBT → IELTS on this page, so no switch is needed. If you ever need another direction, the home page converter handles all four tests both ways."
+        },
+        {
+          "title": "2. Enter your TOEFL iBT overall score",
+          "body": "Use the 0–120 total printed on your score report, not a section score."
+        },
+        {
+          "title": "3. Read, copy or share the result",
+          "body": "The equivalent IELTS band appears with its official source URL and verification date. Copy it for your records or share the sourced result directly."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "A worked example",
+      "body": "Take a real score from our verified dataset — a TOEFL iBT total of 100. Here is what the converter returns for it:",
+      "items": [
+        {
+          "title": "TOEFL iBT 100 → IELTS 7.0",
+          "body": "The score 100 falls in the 94–101 row of ETS's comparison table, which maps to band 7.0. The result panel shows that row's source — [ETS's TOEFL score comparison page](https://www.ets.org/toefl/score-users/ibt/compare-scores.html) — and the date we verified it, so you can check the number yourself before you write it on anything."
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "title": "Full TOEFL iBT to IELTS concordance table",
+      "body": "Every row below is the complete published mapping from a TOEFL iBT total to an IELTS band. Each row carries its official source and the date we last verified it; we re-check the table periodically and update the date when we do."
+    },
+    {
+      "id": "methodology",
+      "title": "Where the numbers come from",
+      "body": "We do not model or estimate conversions. Every mapping in the table comes from a comparison table published by a test owner — for this page, ETS's TOEFL iBT score comparison table. When we add a row to our dataset we record the official URL it came from and the date we read it, and we re-verify the table on a schedule, refreshing the date whenever the source changes. If an official table ever contradicts a number here, the table wins and the page is corrected. If you want the wider context — how the scales of IELTS, PTE Academic, TOEFL iBT and the Duolingo English Test differ — the [four-test comparison](/ielts-vs-pte-vs-oet-vs-toefl/) sets it out, and the [home page](/) links to the score-band pages behind every range in the table."
+    },
+    {
+      "id": "caveats",
+      "title": "What a conversion can and cannot do",
+      "body": "A concordance is a mapping between ranges on two different scales, not a prediction of what you would score on the other test — the tests measure with different tasks, and no table can promise the same result twice. Three limits matter in practice:",
+      "items": [
+        {
+          "title": "Institutions may still want the original test",
+          "body": "Many universities and visa authorities accept a converted number on a form; some will only accept a score report from the test they named. A conversion here helps you understand where you stand and fill in equivalents where they are allowed — it does not replace sitting the test an institution requires."
+        },
+        {
+          "title": "The institution's own policy overrides the table",
+          "body": "Where an institution publishes its own TOEFL–IELTS equivalence for admissions, use theirs. Its requirements govern your application; any general table is secondary."
+        },
+        {
+          "title": "We are not affiliated with any test owner",
+          "body": "This site is an independent free tool. It is not affiliated with, endorsed by, or connected to ETS, the British Council, IDP, Cambridge or Pearson, and it makes no claim to speak for any test owner."
+        }
+      ]
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Convert your score now",
+      "body": "You have seen where every number comes from — now get yours. Scroll to [the converter](#converter) at the top of the page, enter your TOEFL iBT total, and convert it to an IELTS band with its source in one step. For other directions — PTE, IELTS or Duolingo English Test, in either direction — the [home page](/) converter covers all four tests, and from there you can reach the score-band pages for each range."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Convert Your TOEFL Score to IELTS",
+        "about": ["TOEFL iBT", "IELTS", "score conversion", "concordance table"],
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-01",
+        "author": { "@type": "Organization", "name": "Pte to Ielts Converter" },
+        "publisher": { "@type": "Organization", "name": "Pte to Ielts Converter" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://site.example/" },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "TOEFL to IELTS",
+            "item": "https://site.example/toefl-to-ielts-conversion/"
+          }
+        ]
+      }
+    ]
+  },
+  "faq": [
+    {
+      "question": "Is the TOEFL to IELTS conversion official?",
+      "answer": "The mapping comes from an official source: ETS publishes a comparison table matching TOEFL iBT totals to IELTS bands, and this page uses exactly that table. What no one publishes is a joint certificate — the test owners do not jointly guarantee any conversion, and each institution sets its own policy on which numbers it accepts. That is why every result shows its source and verification date rather than presenting the band as an unquestionable fact."
+    },
+    {
+      "question": "Which score should I enter on an application form?",
+      "answer": "The score for the test the form asks about. If the form asks for TOEFL, enter your TOEFL iBT total; if it genuinely asks for an IELTS-equivalent where you only hold TOEFL, the converted band with its source is what the converter gives you. When in doubt, ask the institution — its answer overrides any general table, as the caveats above explain."
+    },
+    {
+      "question": "How long is a TOEFL iBT score valid?",
+      "answer": "ETS keeps TOEFL iBT scores valid for two years from the test date. After that, institutions will not accept the score regardless of what it converts to, so check your score report's date before relying on a conversion."
+    },
+    {
+      "question": "Does this work for the new TOEFL 1–6 scale?",
+      "answer": "This converter works on the 0–120 total, which score reports continue to print during ETS's transition to the new 1–6 scale. If your report shows only a 1–6 score, use the comparable 0–120 value printed alongside it, or read how the scale change works on our four-test comparison page."
+    }
+  ]
+}
