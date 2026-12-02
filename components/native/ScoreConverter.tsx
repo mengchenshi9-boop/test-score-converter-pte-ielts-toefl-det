@@ -21,7 +21,7 @@ import {
   type TestId,
 } from "@/lib/scores";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { track } from "@/lib/track";
+import { track, type EventProps } from "@/lib/track";
 
 // Every input opens filled with the first acceptance sample's values, so the
 // opening example runs on the first click of the button.
@@ -35,6 +35,86 @@ function percent(value: number, min: number, max: number): number {
   const span = max - min;
   const pct = ((value - min) / span) * 100;
   return Math.min(100, Math.max(0, pct));
+}
+
+// The plan's tool-event props (prd.md §5): which two scales, which direction —
+// never the score itself, never the answer text, no visitor identity.
+function directionProps(source: TestId, target: TestId): EventProps {
+  return { from_test: source, to_test: target, direction: `${source}_${target}` };
+}
+
+// A legal score: a number on the source scale's own published range. The plan
+// fires task_start at the moment the visitor's typing or editing lands on one.
+function isLegalScore(raw: string, test: TestId): boolean {
+  const value = Number(raw);
+  return (
+    raw.trim() !== "" &&
+    Number.isFinite(value) &&
+    value >= SCALES[test].min &&
+    value <= SCALES[test].max
+  );
+}
+
+// The engine's own rejection, as the funnel's short reason code.
+function refusalReason(f: ConversionFail): string {
+  return f.reason === "format" ? "format" : f.reason === "range" ? "out_of_range" : "below_table";
+}
+
+// The slip's band sentence, shared by the slip and the copied result text.
+function bandSentenceFor(r: ConversionOk, t: UiStrings): string {
+  return r.source.id === "ielts"
+    ? formatMessage(t.slipSourceBandIelts, {
+        score: fmtValue(r.sourceValue, r.source.decimals),
+        name: r.source.name,
+        band: r.pivotBand.toFixed(1),
+      })
+    : formatMessage(t.slipSourceBand, {
+        score: fmtValue(r.sourceValue, r.source.decimals),
+        name: r.source.name,
+        band: r.pivotBand.toFixed(1),
+        low: fmtValue(r.sourceBand.low, r.source.decimals),
+        high: fmtValue(r.sourceBand.high, r.source.decimals),
+      });
+}
+
+// The sourced result as plain text — what 「Copy result」 puts on the
+// clipboard. This tool's product is the sourced answer, so the plan counts
+// copying it as the export.
+function resultText(r: ConversionOk, t: UiStrings): string {
+  return [
+    formatMessage(t.slipCopyLine, {
+      from: r.source.name,
+      score: fmtValue(r.sourceValue, r.source.decimals),
+      to: r.target.name,
+      equivalent: r.display,
+    }),
+    bandSentenceFor(r, t),
+    `${t.slipSourceLabel}: ${r.sources.map((source) => source.label).join(" · ")} · ${formatMessage(t.slipChecked, { date: CHECKED_ON })}`,
+  ].join("\n");
+}
+
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Clipboard API unavailable or refused: the textarea fallback keeps the
+    // export working on older browsers too.
+    try {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
 }
 
 function RulerScale({
@@ -71,8 +151,19 @@ function RulerScale({
   );
 }
 
-function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
+function SlipView({
+  r,
+  t,
+  attemptId,
+  onExport,
+}: {
+  r: ConversionOk;
+  t: UiStrings;
+  attemptId: string | null;
+  onExport: () => void;
+}) {
   const rechecked = recheckedScales(r);
+  const bandSentence = bandSentenceFor(r, t);
   return (
     <div className="slip">
       <p className="slip-title">{t.slipTitle}</p>
@@ -80,21 +171,7 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
         <span className="num">{r.display}</span>
         <span className="of">{formatMessage(t.slipEquivalent, { name: r.target.name })}</span>
       </div>
-      <p className="band-line">
-        {r.source.id === "ielts"
-          ? formatMessage(t.slipSourceBandIelts, {
-              score: fmtValue(r.sourceValue, r.source.decimals),
-              name: r.source.name,
-              band: r.pivotBand.toFixed(1),
-            })
-          : formatMessage(t.slipSourceBand, {
-              score: fmtValue(r.sourceValue, r.source.decimals),
-              name: r.source.name,
-              band: r.pivotBand.toFixed(1),
-              low: fmtValue(r.sourceBand.low, r.source.decimals),
-              high: fmtValue(r.sourceBand.high, r.source.decimals),
-            })}
-      </p>
+      <p className="band-line">{bandSentence}</p>
       <div className="rulers" style={{ marginTop: 18 }}>
         <RulerScale
           caption={formatMessage(t.slipRulerCaption, { name: r.source.name, min: r.source.min, max: r.source.max })}
@@ -132,6 +209,7 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
         {" · "}
         {formatMessage(t.slipChecked, { date: CHECKED_ON })}
       </p>
+      <CopyResultButton r={r} t={t} attemptId={attemptId} onExport={onExport} />
       {rechecked.length > 0 ? (
         <div className="recheck">
           <span className="flag">
@@ -180,6 +258,52 @@ function FailView({ f, t }: { f: ConversionFail; t: UiStrings }) {
   );
 }
 
+// 「Copy result」: the plan's success-state export. Pressing it copies the
+// sourced result text, reports the export event through the one helper, and
+// flips the button's own label to 「Copied」 so the press has a visible
+// success state (P26).
+function CopyResultButton({
+  r,
+  t,
+  attemptId,
+  onExport,
+}: {
+  r: ConversionOk;
+  t: UiStrings;
+  attemptId: string | null;
+  onExport: () => void;
+}) {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    },
+    [],
+  );
+  return (
+    <button
+      type="button"
+      className="copy-result"
+      data-tool-action="copy-result"
+      onClick={() => {
+        void copyText(resultText(r, t)).then((ok) => {
+          if (!ok) return;
+          const props: EventProps = { direction: `${r.source.id}_${r.target.id}` };
+          if (attemptId) props.attempt_id = attemptId;
+          track("export", props);
+          onExport();
+          setCopied(true);
+          if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+          timerRef.current = window.setTimeout(() => setCopied(false), 2400);
+        });
+      }}
+    >
+      {copied ? t.copied : t.copyResult}
+    </button>
+  );
+}
+
 export default function ScoreConverter({ t }: { t: UiStrings }) {
   const [sourceTest, setSourceTest] = useState<TestId>(OPENING.source);
   const [score, setScore] = useState<string>(OPENING.score);
@@ -189,10 +313,10 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   // server and client), and every later change recomputes in place — whatever
   // convert() returns, a result or its own rejection, is the terminal state
   // shown. Only an empty score field has no answer; the slip stands down then.
-  type Answer = { r: Conversion; source: TestId; score: string; target: TestId };
+  type Answer = { r: Conversion; source: TestId; score: string; target: TestId; attemptId: string | null };
   const [answer, setAnswer] = useState<Answer | null>(() => {
     const r = convert(OPENING.source, OPENING.score, OPENING.target);
-    return { r, source: OPENING.source, score: OPENING.score, target: OPENING.target };
+    return { r, source: OPENING.source, score: OPENING.score, target: OPENING.target, attemptId: null };
   });
   const [nudged, setNudged] = useState(false);
   // Whether the visitor has typed a score of their own. While the field still
@@ -203,19 +327,107 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   const [scoreTouched, setScoreTouched] = useState(false);
   const scoreRef = useRef<HTMLInputElement>(null);
 
+  // The plan's tool events (prd.md §5), fired through lib/track's one helper
+  // at the moment each happens. One visitor-produced conversion is one
+  // attempt: an in-memory id (no cookie, no device store) groups its
+  // task_start from the task_complete or task_error it lands on. The page's
+  // own opening example fires nothing, and no prop ever carries the score.
+  const attemptRef = useRef<{ id: string; startedAt: number; completed: boolean; errored: boolean } | null>(null);
+  const startsRef = useRef(0);
+  const mountedRef = useRef(false);
+  // tool_job (owner-accounts.md, "Events"): once per finished attempt, told at
+  // the visitor's first action after its result or failure — what they did
+  // next, how the job ended and how long it took. It carries no score and
+  // nothing else the visitor gave.
+  const jobRef = useRef<{
+    outcome: "ok" | "error" | "stopped";
+    reason?: string;
+    ms: number;
+    reported: boolean;
+  } | null>(null);
+
+  function reportJob(next: "download" | "adjust" | "retry" | "another" | "leave") {
+    const job = jobRef.current;
+    if (!job || job.reported) return;
+    job.reported = true;
+    const props: EventProps = { next, outcome: job.outcome, lane: "device" };
+    if (job.outcome === "error" && job.reason) props.reason = job.reason;
+    if (job.outcome !== "stopped") props.ms = job.ms;
+    track("tool_job", props);
+  }
+
+  function startAttempt(source: TestId, target: TestId) {
+    const bytes = new Uint8Array(4);
+    crypto.getRandomValues(bytes);
+    const attempt = {
+      id: Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join(""),
+      startedAt: Date.now(),
+      completed: false,
+      errored: false,
+    };
+    attemptRef.current = attempt;
+    startsRef.current += 1;
+    const props = directionProps(source, target);
+    props.attempt_id = attempt.id;
+    // The page load's first start fires plainly; starting again on the same
+    // page (a new score or a new direction) is marked as a retry.
+    if (startsRef.current > 1) props.retry = true;
+    track("task_start", props);
+  }
+
+  // task_complete: the sourced equivalent is on screen for this attempt
+  // (has_source is always true — a refusal is not a completion).
+  function completeAttempt(source: TestId, target: TestId) {
+    const attempt = attemptRef.current;
+    if (!attempt || attempt.completed) return;
+    attempt.completed = true;
+    const props = directionProps(source, target);
+    props.has_source = true;
+    props.attempt_id = attempt.id;
+    track("task_complete", props);
+    // The attempt's job is done: its follow-up action reports it.
+    jobRef.current = { outcome: "ok", ms: Date.now() - attempt.startedAt, reported: false };
+  }
+
+  // task_error: the attempt landed on the engine's own rejection, once.
+  function refuseAttempt(source: TestId, target: TestId, reason: string) {
+    const attempt = attemptRef.current;
+    if (!attempt || attempt.completed || attempt.errored) return;
+    attempt.errored = true;
+    const props = directionProps(source, target);
+    props.reason = reason;
+    props.attempt_id = attempt.id;
+    track("task_error", props);
+    // A failed job is still a job: its follow-up action reports the same
+    // short reason code task_error carried.
+    jobRef.current = { outcome: "error", reason, ms: Date.now() - attempt.startedAt, reported: false };
+  }
+
   const typed = score.trim().length > 0;
   const state: "idle" | "success" | "error" =
     answer === null ? "idle" : answer.r.ok ? "success" : "error";
 
   // The two scales are always different: picking the one already in the
   // other slot swaps them, so no dead "PTE → PTE" choice ever sits there.
+  // A direction change on a legal score is the visitor starting that
+  // conversion, so it opens the attempt the same way typing does.
   function chooseSource(next: TestId) {
-    if (next === targetTest) setTargetTest(next === "ielts" ? "pte" : "ielts");
+    // A setting change is the finished job's first follow-up action.
+    reportJob("adjust");
+    const swapped: TestId = next === "ielts" ? "pte" : "ielts";
+    const target = next === targetTest ? swapped : targetTest;
+    if (next === targetTest) setTargetTest(swapped);
     setSourceTest(next);
+    if (isLegalScore(score, next)) startAttempt(next, target);
   }
   function chooseTarget(next: TestId) {
-    if (next === sourceTest) setSourceTest(next === "ielts" ? "pte" : "ielts");
+    // A setting change is the finished job's first follow-up action.
+    reportJob("adjust");
+    const swapped: TestId = next === "ielts" ? "pte" : "ielts";
+    const source = next === sourceTest ? swapped : sourceTest;
+    if (next === sourceTest) setSourceTest(swapped);
     setTargetTest(next);
+    if (isLegalScore(score, source)) startAttempt(source, next);
   }
 
   function run() {
@@ -225,12 +437,17 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
       return;
     }
     setNudged(false);
+    // A press with the inputs unchanged since the answer on screen is the
+    // finished job's first follow-up action: the same input run again.
+    reportJob("retry");
     const r = convert(sourceTest, score, targetTest);
-    setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
-    // The site's own events: one task_start and, when it lands, one
-    // task_complete per conversion.
-    track("task_start");
-    if (r.ok) track("task_complete");
+    // The input handlers open the attempt the moment the visitor lands on a
+    // legal score; the press opens one too if none is live (a safety net),
+    // then the answer now on screen closes it: completion, or the refusal.
+    if (!attemptRef.current && isLegalScore(score, sourceTest)) startAttempt(sourceTest, targetTest);
+    setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest, attemptId: attemptRef.current?.id ?? null });
+    if (r.ok) completeAttempt(sourceTest, targetTest);
+    else refuseAttempt(sourceTest, targetTest, refusalReason(r));
   }
 
   // After the first paint the answer follows the inputs: type a score and the
@@ -241,6 +458,10 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   // the field still holds the page's own opening number, a scale move
   // recomputes only into a still-good answer — see scoreTouched above.
   useEffect(() => {
+    // The first run recomputes the page's own opening example: events fire
+    // for what a visitor does, never on page load.
+    const firstRun = !mountedRef.current;
+    mountedRef.current = true;
     if (score.trim().length === 0) {
       setAnswer(null);
       return;
@@ -250,9 +471,36 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
       setAnswer(null);
       return;
     }
-    setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
+    setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest, attemptId: attemptRef.current?.id ?? null });
+    // After the first run this effect follows a visitor action whose handler
+    // opened the attempt, so this is where that attempt lands: the sourced
+    // equivalent completes it, the engine's rejection fails it once.
+    if (!firstRun) {
+      if (r.ok) completeAttempt(sourceTest, targetTest);
+      else refuseAttempt(sourceTest, targetTest, refusalReason(r));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sourceTest, score, targetTest, scoreTouched]);
+
+  // Leaving before any follow-up action ends the job as 「leave」 (sent with
+  // sendBeacon from pagehide); an attempt still open with no result or
+  // refusal at all is 「stopped」.
+  useEffect(() => {
+    const onHide = () => {
+      const job = jobRef.current;
+      if (job && !job.reported) {
+        reportJob("leave");
+        return;
+      }
+      const attempt = attemptRef.current;
+      if (attempt && !attempt.completed && !attempt.errored) {
+        track("tool_job", { next: "leave", outcome: "stopped", lane: "device" });
+      }
+    };
+    window.addEventListener("pagehide", onHide);
+    return () => window.removeEventListener("pagehide", onHide);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <form
@@ -298,8 +546,14 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
             aria-label={t.scoreAria}
             value={score}
             onChange={(event) => {
+              // Typing other input after a finished attempt is that job's
+              // first follow-up action: report it, then open the new attempt.
+              reportJob("another");
               setScoreTouched(true);
               setScore(event.target.value);
+              // task_start: the visitor just typed or edited into a legal
+              // score — the plan's start moment, not the button press.
+              if (isLegalScore(event.target.value, sourceTest)) startAttempt(sourceTest, targetTest);
             }}
           />
         </div>
@@ -347,7 +601,7 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
             </p>
           ) : null
         ) : answer.r.ok ? (
-          <SlipView r={answer.r} t={t} />
+          <SlipView r={answer.r} t={t} attemptId={answer.attemptId} onExport={() => reportJob("download")} />
         ) : (
           <FailView f={answer.r} t={t} />
         )}

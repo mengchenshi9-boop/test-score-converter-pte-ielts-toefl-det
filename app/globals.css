@@ -410,3 +410,29 @@ li a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
   .papers { grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: stretch; }
   .paper-form { transform: rotate(0.8deg); }
 }
+
+/* 「Copy result」: the slip's own export — a quiet secondary on the slip,
+   not a second primary. Same height language as the fields, with hover and
+   pressed feedback so the press has visible states (P26). */
+.copy-result {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0 18px;
+  background: #ffffff;
+  border: 1.5px solid var(--field-edge);
+  border-radius: var(--radius-field);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s var(--ease), border-color 0.16s var(--ease), transform 0.1s var(--ease);
+}
+.copy-result:hover {
+  background: var(--slip-alt);
+}
+.copy-result:active {
+  transform: translateY(1px);
+}
