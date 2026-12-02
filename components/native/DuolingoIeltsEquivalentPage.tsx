@@ -28,6 +28,7 @@ function DetScaleFigure() {
       </div>
       <div className="scale-ends" aria-hidden="true">
         <span>10</span>
+        {" "}
         <span>160</span>
       </div>
       <figcaption>

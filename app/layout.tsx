@@ -19,9 +19,24 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Self-hosted fonts: preload the faces every page paints with so they land
+  // before first paint — without this the swap-in reflows the whole page
+  // (measured CLS 0.52 on the table-heavy pages). React hoists these <link>s
+  // into <head>; crossOrigin matches the font fetch's CORS mode so the
+  // preload is the one fetch, not two.
+  const preloads = [
+    "/fonts/instrument-sans-latin-400.woff2",
+    "/fonts/instrument-sans-latin-500.woff2",
+    "/fonts/instrument-sans-latin-600.woff2",
+    "/fonts/instrument-sans-latin-700.woff2",
+    "/fonts/instrument-serif-latin-400.woff2",
+  ];
   return (
     <>
       <AnalyticsTags />
+      {preloads.map((href) => (
+        <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+      ))}
       {children}
     </>
   );
