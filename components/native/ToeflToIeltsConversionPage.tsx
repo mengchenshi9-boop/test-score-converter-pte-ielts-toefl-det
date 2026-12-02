@@ -5,12 +5,13 @@
 
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import ScoreConverter from "./ScoreConverter";
+import { Photo } from "./Photo";
 import { renderRich } from "./rich";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { BANDS, CHECKED_ON, SCALES } from "@/lib/scores";
 import type { NativeRouteProps } from "./registry";
 
-type Item = { title: string; body: string };
+type Item = { title: string; body: string; lead?: string };
 type Section = { id: string; title?: string; body?: string; items?: Item[] };
 
 // The page's opening direction is the worked example the copy walks through
@@ -91,8 +92,13 @@ function ToeflSection({ section, t }: { section: Section; t: UiStrings }) {
             <ol className="steps">
               {section.items.map((item) => (
                 <li key={item.title}>
-                  <strong>{item.title}{" "}</strong>
-                  <p>{renderRich(item.body)}{" "}</p>
+                  {/* The li's content sits in one wrapper div so the step's
+                      title and body stack inside the li's own width — bare
+                      children became two grid columns, one 28px wide. */}
+                  <div>
+                    <strong>{item.title}{" "}</strong>
+                    <p>{renderRich(item.body)}{" "}</p>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -101,22 +107,83 @@ function ToeflSection({ section, t }: { section: Section; t: UiStrings }) {
       </section>
     );
   }
-  if (section.id === "caveats" && section.items?.length) {
-    // One honest limit per panel, the way the comparison page answers
-    // "what each test suits".
+  if (section.id === "example" && section.items?.length) {
+    // The worked example renders as the row it lands in: the same .data table
+    // shape as the full concordance, drawn live from lib/scores' verified
+    // dataset (TOEFL iBT 100 → IELTS 7.0), with the copy's note beneath it.
+    const row = BANDS.toefl.find((r) => Math.abs(r.band - 7) < 0.01);
     return (
       <section className="band" id={section.id}>
         <div className="container">
-          <h2>{section.title}{" "}</h2>
-          <p>{renderRich(section.body)}{" "}</p>
-          <ul className="test-cards">
-            {section.items.map((item) => (
-              <li key={item.title}>
-                <h3>{item.title}{" "}</h3>
-                <p>{renderRich(item.body)}{" "}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="doc-col">
+            <h2>{section.title}{" "}</h2>
+            <p>{renderRich(section.body)}{" "}</p>
+          </div>
+          <div className="table-card">
+            <table className="data">
+              <thead>
+                <tr>
+                  <th scope="col">{t.toeflTableColToefl}{" "}</th>
+                  <th scope="col">{t.toeflTableColIelts}{" "}</th>
+                  <th scope="col">{t.toeflTableColChecked}{" "}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {row ? (
+                  <tr>
+                    <th scope="row" data-label={t.toeflTableColToefl}>
+                      <a href={TOEFL_COMPARISON_URL} target="_blank" rel="noreferrer">
+                        {row.low}–{row.high}{" "}
+                      </a>
+                    </th>
+                    <td data-label={t.toeflTableColIelts}>{row.band.toFixed(1)}{" "}</td>
+                    <td data-label={t.toeflTableColChecked}>
+                      <time dateTime={CHECKED_ON}>{CHECKED_ON}</time>{" "}
+                    </td>
+                  </tr>
+                ) : null}
+              </tbody>
+            </table>
+          </div>
+          {section.items.map((item) => (
+            <div className="doc-col example-note" key={item.title}>
+              <p>
+                <strong>{item.title}{" "}</strong>
+              </p>
+              <p>{renderRich(item.body)}{" "}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
+  if (section.id === "caveats" && section.items?.length) {
+    // One honest limit per panel, the way the comparison page answers
+    // "what each test suits"; a photo gives the section its own anchor
+    // beside the cards, and each card leads with its one-line answer.
+    return (
+      <section className="band" id={section.id}>
+        <div className="container split-73">
+          <div>
+            <div className="doc-col">
+              <h2>{section.title}{" "}</h2>
+              <p>{renderRich(section.body)}{" "}</p>
+            </div>
+            <ul className="test-cards">
+              {section.items.map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}{" "}</h3>
+                  {"lead" in item && item.lead ? <p className="card-lead">{item.lead}{" "}</p> : null}
+                  <p>{renderRich(item.body)}{" "}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Photo
+            src="/images/toefl-forms.jpg"
+            alt="Printed forms and a pen on a desk: the application waiting for a band score."
+            caption="Photo: kenteegardin (CC BY-SA 2.0). The form asks its question on paper; the slip answers it above."
+          />
         </div>
       </section>
     );
@@ -126,7 +193,11 @@ function ToeflSection({ section, t }: { section: Section; t: UiStrings }) {
       <div className="container">
         <div className="doc-col">
           <h2>{section.title}{" "}</h2>
-          {section.body ? <p>{renderRich(section.body)}{" "}</p> : null}
+          {section.body
+            ? (section.body ?? "").split("\n\n").map((para, index) => (
+                <p key={index}>{renderRich(para)}{" "}</p>
+              ))
+            : null}
           {(section.items ?? []).map((item) => (
             <div key={item.title}>
               <p>
@@ -145,6 +216,7 @@ export default function ToeflToIeltsConversionPage({ content, config }: NativeRo
   const t = uiStringsFor(config.language || "en");
   const sections = content.sections as unknown as Section[];
   const ctas = content.ctas ?? [];
+  const backToTool = sections.find((section) => section.id === "back-to-tool");
   return (
     <>
       <SiteHeader config={config} />
@@ -174,9 +246,11 @@ export default function ToeflToIeltsConversionPage({ content, config }: NativeRo
             </div>
           </div>
 
-          {sections.map((section) => (
-            <ToeflSection key={section.id} section={section} t={t} />
-          ))}
+          {sections
+            .filter((section) => section.id !== "back-to-tool")
+            .map((section) => (
+              <ToeflSection key={section.id} section={section} t={t} />
+            ))}
 
           {content.faq?.length ? (
             <section className="band" id="faq">
@@ -189,6 +263,20 @@ export default function ToeflToIeltsConversionPage({ content, config }: NativeRo
                     </div>
                   ))}
                 </dl>
+              </div>
+            </section>
+          ) : null}
+
+          {backToTool ? (
+            <section className="band tone-deep band-close" id={backToTool.id}>
+              <div className="container doc-col">
+                <h2>{backToTool.title}{" "}</h2>
+                <p>{renderRich(backToTool.body)}{" "}</p>
+                <div className="section-actions">
+                  <a className="btn-primary" href="#converter">
+                    {t.convertReady}
+                  </a>
+                </div>
               </div>
             </section>
           ) : null}

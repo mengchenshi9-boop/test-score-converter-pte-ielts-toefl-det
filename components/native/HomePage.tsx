@@ -32,7 +32,19 @@ function sourceParas(section: Section, start: number): ReactNode[] {
     .map((para, index) => <p key={`${start}-${index}`}>{renderRich(para)}{" "}</p>);
 }
 
-function HomeSection({ section, actions }: { section: Section; actions?: ReactNode }) {
+type WideImage = { src: string; alt: string; caption: string };
+
+function HomeSection({
+  section,
+  actions,
+  wide,
+  t,
+}: {
+  section: Section;
+  actions?: ReactNode;
+  wide?: WideImage;
+  t: ReturnType<typeof uiStringsFor>;
+}) {
   if (section.id === "how-to-use") {
     return (
       <section className="band" id={section.id}>
@@ -66,19 +78,38 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
       <section className="band tone-deep" id={section.id}>
         <div className="container split-58">
           <div className="src-col">
+            <ScoreReportFigure />
             <ConcordanceExcerpt />
           </div>
           <div>
             <h2>{section.title}{" "}</h2>
             {sourceParas(section, 0).slice(0, 1)}
-            <ul className="source-list" aria-label="The source table behind each test">
-              {(section.items ?? []).map((item) => (
-                <li key={item.label}>
-                  <strong>{item.label}{" "}</strong>
-                  <span>{renderRich(item.body)}{" "}</span>
-                </li>
-              ))}
-            </ul>
+            <table className="data source-table">
+              <thead>
+                <tr>
+                  <th scope="col">{t.sourceColTest}{" "}</th>
+                  <th scope="col">{t.sourceColScale}{" "}</th>
+                  <th scope="col">{t.sourceColSource}{" "}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(section.items ?? []).map((item) => {
+                  const scaleId = TEST_ORDER.find((x) => SCALES[x].name === item.label);
+                  const scale = scaleId
+                    ? `${SCALES[scaleId].min}–${SCALES[scaleId].max}${
+                        SCALES[scaleId].scaleTag ? ` (${SCALES[scaleId].scaleTag})` : ""
+                      }`
+                    : "—";
+                  return (
+                    <tr key={item.label}>
+                      <th scope="row" data-label={t.sourceColTest}>{item.label}{" "}</th>
+                      <td data-label={t.sourceColScale}>{scale}{" "}</td>
+                      <td data-label={t.sourceColSource}>{renderRich(item.body)}{" "}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
             {sourceParas(section, 1)}
           </div>
         </div>
@@ -87,9 +118,17 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
   }
   if (section.id === "compare-link") {
     // The exit to the comparison page, with the four scales at a glance so the
-    // column carries real content beside its photo.
+    // column carries real content beside its photo; the wide photo band sits
+    // just above it.
     return (
-      <section className="band" id={section.id}>
+      <>
+        {wide ? (
+          <figure className="band band-wide">
+            <img src={wide.src} alt={wide.alt} loading="lazy" decoding="async" />
+            <figcaption>{wide.caption}{" "}</figcaption>
+          </figure>
+        ) : null}
+        <section className="band" id={section.id}>
         <div className="container split-73">
           <div>
             <h2>{section.title}{" "}</h2>
@@ -115,6 +154,7 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
           />
         </div>
       </section>
+      </>
     );
   }
   // Any further prose section: text with its actions.
@@ -141,6 +181,12 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const ctas = content.ctas ?? [];
   const primary = ctas.find((cta) => cta.primary) ?? null;
   const secondary = ctas.filter((cta) => !cta.primary);
+  const extras = content as unknown as {
+    wideImage?: WideImage;
+    closing?: { body: string; label: string };
+  };
+  const wideImage = extras.wideImage;
+  const closing = extras.closing;
   return (
     <>
       <SiteHeader config={config} />
@@ -153,7 +199,14 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 <ScoreConverter t={t} />{" "}
                 <p className="lede">{renderRich(content.heroText)}{" "}</p>
               </div>
-              <ScoreReportFigure />
+              <div className="stage-photo">
+                <Photo
+                  eager
+                  src="/images/compare-choose.jpg"
+                  alt="A spiral notebook of handwritten study notes with a pen resting on it, on a wooden desk."
+                  caption="Photo: English106 (CC BY 2.0). The score you hold and the form that asks for another scale, worked out on one desk."
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -164,6 +217,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <HomeSection
             key={section.id}
             section={section}
+            t={t}
+            wide={section.id === "compare-link" ? wideImage : undefined}
             actions={
               section.id === "compare-link" ? (
                 <div className="section-actions">
@@ -194,6 +249,19 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   </div>
                 ))}
               </dl>
+            </div>
+          </section>
+        ) : null}
+
+        {closing ? (
+          <section className="band tone-deep band-close" id="closing">
+            <div className="container doc-col">
+              <p className="close-line">{renderRich(closing.body)}{" "}</p>
+              <div className="section-actions">
+                <a className="btn-primary" href="#converter">
+                  {closing.label}
+                </a>
+              </div>
             </div>
           </section>
         ) : null}

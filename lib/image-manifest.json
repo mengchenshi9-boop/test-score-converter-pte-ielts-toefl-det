@@ -1,4 +1,30 @@
 {
+  "/images/compare-choose.jpg": {
+    "width": 1024,
+    "height": 768,
+    "variants": [
+      {
+        "src": "/images/derived/compare-choose.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/compare-choose.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/compare-choose.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/compare-choose.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/compare-link-books.png": {
     "width": 1813,
     "height": 1300,
@@ -107,6 +133,32 @@
       }
     ]
   },
+  "/images/hero-desk.jpg": {
+    "width": 1023,
+    "height": 750,
+    "variants": [
+      {
+        "src": "/images/derived/hero-desk.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/hero-desk.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/hero-desk.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/hero-desk.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/how-to-use-phone.png": {
     "width": 1880,
     "height": 1253,
@@ -139,6 +191,58 @@
       {
         "src": "/images/derived/how-to-use-phone.w1440.webp",
         "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/tables-papers.jpg": {
+    "width": 1024,
+    "height": 768,
+    "variants": [
+      {
+        "src": "/images/derived/tables-papers.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/tables-papers.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/tables-papers.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/tables-papers.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/toefl-forms.jpg": {
+    "width": 1023,
+    "height": 705,
+    "variants": [
+      {
+        "src": "/images/derived/toefl-forms.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/toefl-forms.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/toefl-forms.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/toefl-forms.w960.webp",
+        "width": 960,
         "format": "webp"
       }
     ]

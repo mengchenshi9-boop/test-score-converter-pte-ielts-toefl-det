@@ -10,7 +10,7 @@ import { Photo } from "./Photo";
 import { renderRich } from "./rich";
 import type { NativeRouteProps } from "./registry";
 
-type Item = { title: string; body: string };
+type Item = { title: string; body: string; lead?: string };
 type TableBlock = {
   caption?: string;
   columns: string[];
@@ -31,8 +31,10 @@ function CompareSection({ section }: { section: Section }) {
     return (
       <section className="band" id={section.id}>
         <div className="container">
-          <h2>{section.title}{" "}</h2>
-          <p>{renderRich(section.body)}{" "}</p>
+          <div className="doc-col">
+            <h2>{section.title}{" "}</h2>
+            <p>{renderRich(section.body)}{" "}</p>
+          </div>
           <div className="table-card">
             <table className="data">
               {table.caption ? (
@@ -105,6 +107,7 @@ function CompareSection({ section }: { section: Section }) {
               {(section.items ?? []).map((item) => (
                 <li key={item.title}>
                   <h3>{item.title}{" "}</h3>
+                  {"lead" in item && item.lead ? <p className="card-lead">{item.lead}{" "}</p> : null}
                   <p>{renderRich(item.body)}{" "}</p>
                 </li>
               ))}
@@ -135,7 +138,7 @@ function CompareSection({ section }: { section: Section }) {
       const rest = section.body.slice(end);
       return (
         <section className="band" id={section.id}>
-          <div className="container">
+          <div className="container split-73">
             <div className="doc-col">
               <h2>{section.title}{" "}</h2>
               <ol className="order-steps">
@@ -145,6 +148,11 @@ function CompareSection({ section }: { section: Section }) {
               </ol>
               <p>{renderRich(rest)}{" "}</p>
             </div>
+            <Photo
+              src="/images/compare-choose.jpg"
+              alt="A notebook of handwritten study notes and a pen on a desk: the choice worked out step by step."
+              caption="Photo: English106 (CC BY 2.0). The decision, worked out in order."
+            />
           </div>
         </section>
       );

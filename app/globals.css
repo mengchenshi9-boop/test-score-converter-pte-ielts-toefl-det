@@ -136,8 +136,8 @@
   cursor: pointer;
   transition: background 0.16s var(--ease), transform 0.1s var(--ease);
 }
-.btn-primary:hover { background: #e2a41e; }
-.btn-primary:active { background: #c88c10; transform: translateY(1px); }
+.btn-primary:hover { background: #d89410; }
+.btn-primary:active { background: #b57e0a; transform: translateY(1px); }
 
 .quiet-link {
   display: inline-flex;
@@ -179,7 +179,7 @@
 /* Reading column for legal and comparison prose. It starts on the site's one
    content edge (every block on every page reads from that edge); its width,
    not a centred box, sets the measure. */
-.doc-col { max-width: 65ch; }
+.doc-col { max-width: 660px; margin-inline: auto; }
 .stage-slim { padding-block: var(--space-4) var(--space-2); }
 .doc-body { padding-block: var(--space-3) var(--space-5); }
 .doc-body section { margin-top: var(--space-4); }
@@ -413,3 +413,77 @@ li a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
   .papers { grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: stretch; }
   .paper-form { transform: rotate(0.8deg); }
 }
+
+/* Balanced line breaks: titles and leads wrap between phrases instead of
+   hanging a lone short last line; prose keeps its ragged edge honest. */
+h1, h2, h3, .lede { text-wrap: balance; }
+p, li, figcaption, dd { text-wrap: pretty; }
+
+/* Steps: the ordered lists read as stacked title+body rows. The base list
+   grid turned route-6's bare strong+p children into two squeezed columns
+   (one 28px wide); each li keeps its full width instead. */
+ol.steps { display: block; }
+ol.steps > li { display: block; }
+
+/* The converter's working state (no frozen wait): the primary button shows
+   the busy look, a status line names the step, and hover/press answer the
+   pointer. Rest fill #F2B33D; hover deepens it, press deepens further. */
+.tool .primary { position: relative; }
+.tool .primary:hover { background: #D89410; }
+.tool .primary:active { background: #B57E0A; transform: translateY(1px); }
+.tool .primary[data-busy] { background: #C8870F; cursor: progress; }
+.busy-spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-right: 8px;
+  border: 2px solid rgba(18, 51, 59, 0.35);
+  border-top-color: #12333B;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.tool-status { margin: 10px 0 0; font-size: 14px; color: #54666E; }
+
+/* The slip's wait card: the marker where the result will appear — muted,
+   clearly not a result, never brighter than the primary button. */
+.slip-wait { border: 1.5px dashed #AEBDC4; background: #FFFFFF; padding: 18px 20px; }
+.slip-wait .hint { margin: 0; }
+
+/* Slip and table-card prose keep a reading measure; their cards span the
+   content width but their sentences shouldn't. */
+.slip .band-line, .slip .hint, .slip .recheck-note, .table-card .recheck-note { max-width: 62ch; }
+
+/* The stage photo: the right column is a real photo column now — it fills
+   the stage's height, the straight-cut photo of the approved drawing. */
+.stage-grid { align-items: stretch; }
+.stage-photo { display: flex; }
+.stage-photo figure.photo { display: flex; flex-direction: column; margin: 0; width: 100%; }
+.stage-photo figure.photo img { flex: 1 1 auto; min-height: 260px; width: 100%; object-fit: cover; }
+
+/* One full-bleed strip photo on the home page. */
+.band-wide { padding: 0; }
+.band-wide img {
+  display: block;
+  width: 100vw;
+  max-width: none;
+  height: min(46vh, 420px);
+  object-fit: cover;
+  margin-inline: calc(50% - 50vw);
+}
+.band-wide figcaption { padding: 10px clamp(16px, 4vw, 32px); text-align: center; }
+
+/* The sources table (the old two-cell list, now scannable columns). */
+.source-table { width: 100%; }
+.source-table td:last-child { max-width: 30em; }
+
+/* Card lead line: the one-line answer above each card's detail. */
+.card-lead { font-weight: 600; margin: 6px 0 0; }
+
+/* The worked example's note sits under its row table. */
+.example-note { margin-top: 18px; }
+
+/* Closing band: the page ends by returning to the tool. */
+.band-close .close-line { font-size: 19px; }

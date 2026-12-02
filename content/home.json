@@ -42,7 +42,7 @@
     {
       "id": "data-sources",
       "title": "Where the numbers come from",
-      "body": "Every conversion is read off the test publishers' own concordance tables — the published comparisons that map one test's scale onto another's. Institutions set their own minimum scores, so treat every equivalent as indicative and confirm it with the place you are applying to. When the publishers update a table, the check date shown with every result moves with it.\n\nThis site is independent and not affiliated with Pearson, IELTS, ETS or Duolingo — see our [Terms of Use](/terms/).",
+      "body": "Every conversion is read off the test publishers' own concordance tables — the published comparisons that map one test's scale onto another's. The table below shows each test's range and the published source behind it.\n\nInstitutions set their own minimum scores, so treat every equivalent as indicative and confirm it with the place you are applying to.\n\nWhen the publishers update a table, the check date shown with every result moves with it.\n\nThis site is independent and not affiliated with Pearson, IELTS, ETS or Duolingo — see our [Terms of Use](/terms/).",
       "items": [
         {
           "label": "PTE Academic",
@@ -90,6 +90,15 @@
       "answer": "Yes. If a result contradicts the official table you are looking at, [write to us](/contact/) with the score you entered, the direction you converted in, and what you expected, and we will check the table."
     }
   ],
+  "wideImage": {
+    "src": "/images/contact-desk.png",
+    "alt": "Black-and-white overhead view of a wooden desk with a dip pen, a handwritten note and sealed envelopes.",
+    "caption": "The site's own desk set: every conversion is a note copied from one paper to another."
+  },
+  "closing": {
+    "body": "A score on your desk and a form asking for another scale? Convert it now: the answer carries its official source and its check date.",
+    "label": "Convert score"
+  },
   "schema": {
     "@context": "https://schema.org",
     "@graph": [

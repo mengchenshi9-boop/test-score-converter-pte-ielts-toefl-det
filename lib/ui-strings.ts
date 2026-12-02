@@ -34,6 +34,10 @@ const primary = {
   convertReady: "Convert score",
   convertWorking: "Reading the tables…",
   errEmpty: "Type the score you want to convert first.",
+  slipAwait: "Enter your score and its equivalent appears here, with its source and check date.",
+  sourceColTest: "Test",
+  sourceColScale: "Scale",
+  sourceColSource: "Published source",
 
   // Score converter — the slip
   slipTitle: "Your equivalent",

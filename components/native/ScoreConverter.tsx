@@ -200,6 +200,7 @@ export default function ScoreConverter({ t, opening }: { t: UiStrings; opening?:
   });
   const [nudged, setNudged] = useState(false);
   const [hasRun, setHasRun] = useState(false);
+  const [busy, setBusy] = useState(false);
   // Whether the visitor has typed a score of their own. While the field still
   // holds the number the page opened with, a scale move that turns it into an
   // out-of-range answer stands the slip down instead of showing the rejection:
@@ -229,14 +230,21 @@ export default function ScoreConverter({ t, opening }: { t: UiStrings; opening?:
       scoreRef.current?.focus();
       return;
     }
+    if (busy) return;
     setNudged(false);
     setHasRun(true);
-    const r = convert(sourceTest, score, targetTest);
-    setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
+    setBusy(true);
     // The site's own events: one task_start and, when it lands, one
     // task_complete per conversion.
     track("task_start");
-    if (r.ok) track("task_complete");
+    // The published tables are read instantly; the working state stays on
+    // screen long enough to be read, and then the slip answers in place.
+    window.setTimeout(() => {
+      const r = convert(sourceTest, score, targetTest);
+      setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
+      setBusy(false);
+      if (r.ok) track("task_complete");
+    }, 450);
   }
 
   // After the first paint the answer follows the inputs: type a score and the
@@ -333,26 +341,44 @@ export default function ScoreConverter({ t, opening }: { t: UiStrings; opening?:
           type="submit"
           className="primary"
           data-jtbd-action="convert-score"
-          aria-disabled={!typed}
+          data-busy={busy || undefined}
+          aria-busy={busy || undefined}
+          aria-disabled={!typed || busy ? true : undefined}
           onClick={(event) => {
-            if (!typed) {
+            if (!typed || busy) {
               event.preventDefault();
-              setNudged(true);
-              scoreRef.current?.focus();
+              if (!typed) {
+                setNudged(true);
+                scoreRef.current?.focus();
+              }
             }
           }}
         >
-          {typed ? t.convertReady : t.convertPending}
+          {busy ? (
+            <>
+              <span className="busy-spinner" aria-hidden="true" />
+              {t.convertWorking}
+            </>
+          ) : typed ? (
+            t.convertReady
+          ) : (
+            t.convertPending
+          )}
         </button>
+        {busy ? (
+          <p className="tool-status" role="status">
+            {t.convertWorking}
+          </p>
+        ) : null}
         <p className="hint">{t.slipPrivacy}</p>
       </div>
       <div data-tool-output aria-live="polite">
         {answer === null ? (
-          nudged && !typed ? (
-            <p className="err" role="status">
-              {t.errEmpty}
+          <div className="slip slip-wait" data-wait="true">
+            <p className={nudged && !typed ? "err" : "hint"} role="status">
+              {nudged && !typed ? t.errEmpty : t.slipAwait}
             </p>
-          ) : null
+          </div>
         ) : answer.r.ok ? (
           <SlipView r={answer.r} t={t} />
         ) : (
