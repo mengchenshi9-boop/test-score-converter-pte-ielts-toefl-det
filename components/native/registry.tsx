@@ -9,6 +9,10 @@ import ContactPage from "./ContactPage";
 import IeltsVsPteVsOetVsToeflPage from "./IeltsVsPteVsOetVsToeflPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
+import BandsPage from "./BandsPage";
+import HowConversionsWorkPage from "./HowConversionsWorkPage";
+import DuolingoIeltsEquivalentPage from "./DuolingoIeltsEquivalentPage";
+import ToeflToIeltsConversionPage from "./ToeflToIeltsConversionPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -20,11 +24,18 @@ export type NativeRouteProps = {
   config: SiteConfig;
 };
 
-export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
+const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
   "/ielts-vs-pte-vs-oet-vs-toefl/": IeltsVsPteVsOetVsToeflPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
+  "/bands/": BandsPage,
+  "/how-conversions-work/": HowConversionsWorkPage,
+  "/duolingo-english-test-ielts-equivalent/": DuolingoIeltsEquivalentPage,
+  "/toefl-to-ielts-conversion/": ToeflToIeltsConversionPage,
 };
 
+export default nativeRoutes;
+
+export { nativeRoutes };

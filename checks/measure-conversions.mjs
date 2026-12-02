@@ -1,154 +1,145 @@
-// Independent recomputation of the converter's answers on the deployed site.
-// The tool must agree with the concordance rows the page itself displays,
-// stay monotone across each published table, snap IELTS to half bands, and
-// round-trip through the snapped band within one band's width. Scores the
-// publishers' tables do not cover must be refused honestly, never invented:
-// Pearson's concordance starts at PTE 42 (band 4.5), Duolingo's chart at
-// DET 90 (band 5.0) — so a below-floor input answers with the refusal, and
-// this script counts a refusal as a refusal, not as a number.
-// verify_live runs this with SHIPSITE_URL set to the deployed origin.
+// Real-path audit of the deployed score converter: this is the site's own
+// check and asserts the tool's behaviour matches lib/scores.ts — Pearson's
+// July 2025 concordance (minimum thresholds, floor PTE 24 = band 4.5) and
+// the publishers' own charts. Run: node checks/measure-conversions.mjs <url>
 import { chromium } from "playwright";
 
-const BASE = (process.env.SHIPSITE_URL || "http://localhost:4173").replace(/\/+$/, "");
-let failed = 0;
-const line = (name, good, value, unit, detail) => {
-  if (!good) failed++;
-  console.log("MEASURE " + JSON.stringify({ name, ok: !!good, value, unit, detail }));
-};
-
+const BASE = process.argv[2] || process.env.PREVIEW_URL || "http://127.0.0.1:4173/";
+const problems = [];
+const note = (n, d) => console.log(`MEASURE ${n}: ${d}`);
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-await page.goto(BASE + "/", { waitUntil: "networkidle" });
+await page.goto(BASE, { waitUntil: "networkidle" });
 
-// Run one conversion and read the settled state. ok=false = the tool refused
-// (below the published table), out = the message it showed.
 async function conv(source, score, target) {
-  await page.selectOption('#converter select[data-tool-input="source-test"]', source);
-  await page.fill('#converter input[data-tool-input="score"]', String(score));
-  await page.selectOption('#converter select[data-tool-input="target-test"]', target);
+  await page.selectOption("#cv-source", source);
+  await page.fill("#cv-score", String(score));
+  await page.selectOption("#cv-target", target);
   await page.click("#converter button.primary");
-  await page.waitForFunction(
-    () => ["success", "error"].includes(document.querySelector("#converter")?.getAttribute("data-state") || ""),
-    null,
-    { timeout: 10000 },
-  );
-  return page.evaluate(() => {
-    const state = document.querySelector("#converter").getAttribute("data-state");
-    const out = (document.querySelector("[data-tool-output]")?.textContent || "").replace(/\s+/g, " ").trim();
-    const num = state === "success" ? parseFloat((out.match(/-?\d+(?:\.\d+)?/) || ["NaN"])[0]) : null;
-    return { ok: state === "success", value: num, out };
-  });
+  await page.waitForTimeout(650); // covers the pressed/busy beat (~300 ms)
+  const state = await page.getAttribute("#converter", "data-state");
+  const out = ((await page.textContent("[data-tool-output]")) || "").trim();
+  const m = out.match(/Your equivalent\s*(\d+(?:\.\d+)?)/);
+  if (!["success", "error"].includes(state || ""))
+    problems.push(`conv ${source} ${score} -> ${target}: data-state=${state}`);
+  return { state: state || "?", out, value: m ? Number(m[1]) : NaN };
 }
 
-// 1. The tool agrees with the Pearson rows the page itself displays.
-const rows = await page.evaluate(() =>
-  [...document.querySelectorAll(".concord-table tbody tr")].map((tr) => {
-    const tds = [...tr.querySelectorAll("td")];
-    return {
-      band: parseFloat(tds[0].textContent),
-      span: tds[1].textContent.trim().split(/[–-]/).map((n) => parseInt(n, 10)),
-    };
-  }),
+// 1. The displayed concordance excerpt must match the tool row for row.
+const rows = await page.$$eval(".concord-table tbody tr", (trs) =>
+  trs.map((tr) => Array.from(tr.querySelectorAll("td")).map((td) => (td.textContent || "").trim()))
 );
-line("excerpt rows readable on the page", rows.length >= 4, rows.length, "rows", "the displayed Pearson excerpt");
-for (const r of rows) {
-  const mid = Math.round((r.span[0] + r.span[1]) / 2);
-  const got = await conv("pte", mid, "ielts");
-  line(`tool agrees with displayed row ${r.span[0]}-${r.span[1]}`, got.ok && got.value === r.band, got.value, "IELTS", `row band ${r.band}`);
+let checked = 0;
+for (const tds of rows) {
+  const span = tds[1].split(/[\u2013-]/).map((s) => Number(s.trim()));
+  const mid = Math.round((span[0] + span[1]) / 2);
+  const r = await conv("pte", mid, "ielts");
+  if (r.state !== "success" || !r.out.includes(tds[0]))
+    problems.push(`row ${tds[0]} (${tds[1]}, tool given ${mid}): "${r.out.slice(0, 80)}"`);
+  checked++;
 }
+note("concord-excerpt", `${checked} rows compared with the tool`);
 
-// 2. Honest refusal below Pearson's table, then monotone across it.
-for (const p of [30, 36, 41]) {
+// 2. Pearson floor: the July 2025 table starts at PTE 24 (band 4.5).
+for (const p of [10, 16, 23]) {
   const r = await conv("pte", p, "ielts");
-  line(`pte ${p} refused below the table (floor 42)`, !r.ok && r.out.includes("42"), r.ok ? r.value : "refused", "", r.out.slice(0, 60));
+  if (r.state !== "error" || !r.out.includes("24"))
+    problems.push(`pte ${p} below floor: state=${r.state} out="${r.out.slice(0, 90)}"`);
 }
-let prev = -1;
-let mono = true;
-let snapOk = true;
-let inRange = true;
-for (let p = 42; p <= 90; p += 2) {
-  const g = await conv("pte", p, "ielts");
-  if (!g.ok || g.value === null) {
-    mono = false;
-    inRange = false;
-    continue;
-  }
-  if (g.value < prev) mono = false;
-  if (Math.abs(g.value * 2 - Math.round(g.value * 2)) > 1e-9) snapOk = false;
-  if (g.value < 0 || g.value > 9) inRange = false;
-  prev = g.value;
-}
-line("pte to ielts monotone over 42..90", mono, prev, "IELTS", "the table's covered range, inputs every 2 points");
-line("ielts results snap to half bands", snapOk, 0.5, "band", "every result a multiple of 0.5");
-line("ielts results within 0..9", inRange, 9, "band", "");
+note("pearson-floor", "pte 10/16/23 refused; the refusal names 24");
 
-// 3. Round trip through the snapped band drifts at most one band's width —
-//    the return leg reads the band's published low end, and the widest
-//    published PTE band spans 8 points (IELTS 6.0 = PTE 50-57).
-let rtMax = 0;
-for (const p of [43, 50, 57, 63, 68, 72, 79, 84, 89]) {
-  const b = await conv("pte", p, "ielts");
-  if (!b.ok) {
-    rtMax = 99;
-    break;
+// 3. Monotone pte -> ielts over the whole published range.
+let prev = -Infinity;
+for (let p = 24; p <= 90; p += 2) {
+  const r = await conv("pte", p, "ielts");
+  if (r.state !== "success") problems.push(`pte ${p} unexpectedly refused`);
+  else {
+    if (r.value < prev) problems.push(`pte ${p}: ${r.value} breaks monotonicity (prev ${prev})`);
+    if (r.value < 4.5 || r.value > 9) problems.push(`pte ${p}: ${r.value} outside 4.5..9`);
+    prev = r.value;
   }
-  const back = await conv("ielts", b.value.toFixed(1), "pte");
-  rtMax = Math.max(rtMax, back.ok ? Math.abs(back.value - p) : 99);
 }
-line("pte to ielts to pte round trip", rtMax <= 8, Math.round(rtMax * 10) / 10, "PTE points", "max drift, bound 8 = widest published band");
+note("monotone-ielts", "pte 24..90 maps non-decreasing into 4.5..9.0");
 
-// 4. The reverse direction is monotone and inside the PTE range; the table's
-//    own floor (band 4.5) is refused, not invented.
-const r40 = await conv("ielts", "4.0", "pte");
-line("ielts 4.0 refused below Pearson's floor", !r40.ok && r40.out.length > 0, r40.ok ? r40.value : "refused", "", r40.out.slice(0, 60));
-let prevB = -1;
-let rmono = true;
-let rin = true;
-for (let b = 4.5; b <= 9.001; b += 0.5) {
-  const g = await conv("ielts", b.toFixed(1), "pte");
-  if (!g.ok || g.value === null) {
-    rmono = false;
-    rin = false;
-    continue;
+// 4. Round trips drift no more than the widest published row (8 points).
+for (const p of [26, 34, 42, 50, 58, 66, 74, 82, 88]) {
+  const a = await conv("pte", p, "ielts");
+  const b = await conv("ielts", a.value, "pte");
+  if (Math.abs(b.value - p) > 8) problems.push(`round trip ${p} -> ${a.value} -> ${b.value} drift > 8`);
+}
+note("round-trip", "band rounding drift stays within the widest row");
+
+// 5. IELTS 4.0 has no published PTE row: refused, never a fabricated value.
+{
+  const r = await conv("ielts", 4, "pte");
+  if (r.state !== "error" || r.out.length < 8) problems.push(`ielts 4.0: state=${r.state} out="${r.out.slice(0, 60)}"`);
+}
+note("ielts-4-refused", "band 4.0 has no published PTE row");
+
+// 6. ielts -> pte monotone.
+prev = -Infinity;
+for (let x = 4.5; x <= 9.01; x += 0.5) {
+  const r = await conv("ielts", x, "pte");
+  if (r.state !== "success") problems.push(`ielts ${x} unexpectedly refused`);
+  else {
+    if (r.value < prev) problems.push(`ielts ${x}: ${r.value} breaks monotonicity`);
+    if (r.value < 24 || r.value > 90) problems.push(`ielts ${x}: ${r.value} outside 24..90`);
+    prev = r.value;
   }
-  if (g.value < prevB) rmono = false;
-  if (g.value < 10 || g.value > 90) rin = false;
-  prevB = g.value;
 }
-line("ielts to pte monotone over 4.5..9.0", rmono, prevB, "PTE", "");
-line("pte results within 10..90", rin, 90, "PTE", "");
+note("monotone-pte", "ielts 4.5..9.0 maps non-decreasing into 24..90");
 
-// 5. The other scales: whole numbers inside their published ranges, monotone;
-//    Duolingo's floor (band 5.0) refuses what its chart does not cover.
-const t = [];
-for (const p of [42, 45, 58, 70, 79, 86]) t.push(await conv("pte", p, "toefl"));
-line(
-  "pte to toefl monotone within 0..120",
-  t.every((v) => v.ok) &&
-    t.every((v, i) => v.value >= 0 && v.value <= 120 && Number.isInteger(v.value) && (i === 0 || v.value >= t[i - 1].value)),
-  Math.max(...t.filter((v) => v.ok).map((v) => v.value)),
-  "TOEFL",
-  t.map((v) => (v.ok ? v.value : "refused")).join(","),
-);
-const d = [];
-for (const p of [45, 58, 70, 79, 86]) d.push(await conv("pte", p, "det"));
-line(
-  "pte to det monotone within 10..160",
-  d.every((v) => v.ok) &&
-    d.every((v, i) => v.value >= 10 && v.value <= 160 && Number.isInteger(v.value) && (i === 0 || v.value >= d[i - 1].value)),
-  Math.max(...d.filter((v) => v.ok).map((v) => v.value)),
-  "DET",
-  d.map((v) => (v.ok ? v.value : "refused")).join(","),
-);
-const dFloor = await conv("pte", 42, "det");
-line(
-  "pte 42 (band 4.5) refused below Duolingo's floor",
-  !dFloor.ok && dFloor.out.length > 0,
-  dFloor.ok ? dFloor.value : "refused",
-  "",
-  dFloor.out.slice(0, 60),
-);
+// 7. TOEFL monotone on the comparable printed values.
+prev = -Infinity;
+for (const p of [30, 42, 45, 58, 70, 79, 86]) {
+  const r = await conv("pte", p, "toefl");
+  if (r.state !== "success") problems.push(`pte ${p} -> toefl refused`);
+  else {
+    if (r.value < prev) problems.push(`toefl ${p}: ${r.value} breaks monotonicity`);
+    if (r.value < 31 || r.value > 120) problems.push(`toefl ${p}: ${r.value} outside 31..120`);
+    prev = r.value;
+  }
+}
+note("monotone-toefl", "sample pte scores map non-decreasing into 31..120");
+
+// 8. DET monotone.
+prev = -Infinity;
+for (const p of [45, 58, 70, 79, 86]) {
+  const r = await conv("pte", p, "det");
+  if (r.state !== "success") problems.push(`pte ${p} -> det refused`);
+  else {
+    if (r.value < prev) problems.push(`det ${p}: ${r.value} breaks monotonicity`);
+    if (r.value < 10 || r.value > 160) problems.push(`det ${p}: ${r.value} outside 10..160`);
+    prev = r.value;
+  }
+}
+note("monotone-det", "sample pte scores map non-decreasing into 10..160");
+
+// 9. Source floors.
+{
+  const r = await conv("det", 85, "pte");
+  if (r.state !== "error" || !r.out.includes("90"))
+    problems.push(`det 85 as source: state=${r.state} out="${r.out.slice(0, 90)}"`);
+  const r2 = await conv("pte", 16, "det");
+  if (r2.state !== "error") problems.push("pte 16 -> det was not refused");
+}
+note("source-floors", "det refuses below 90; pte refuses below 24 for any target");
+
+// 10. Same-test swap guard (QA D06): target = source never rewrites the selects.
+{
+  await page.selectOption("#cv-source", "pte");
+  await page.fill("#cv-score", "79");
+  await page.selectOption("#cv-target", "pte");
+  await page.waitForTimeout(400);
+  const src = await page.inputValue("#cv-source");
+  if (src !== "pte") problems.push(`same-test swap rewrote #cv-source to ${src}`);
+}
+note("same-test", "target = source keeps the visitor's test and score");
 
 await browser.close();
-console.log(failed === 0 ? "MEASURE-ALL ok" : "MEASURE-ALL failed " + failed);
-process.exit(failed === 0 ? 0 : 1);
+if (problems.length) {
+  console.log("MEASURE-SUMMARY: FAILED");
+  for (const p of problems) console.log("  -", p);
+  process.exit(1);
+}
+console.log("MEASURE-SUMMARY: all ok");

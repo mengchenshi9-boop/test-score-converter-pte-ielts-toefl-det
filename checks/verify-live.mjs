@@ -7,7 +7,7 @@ import { chromium, webkit } from "playwright";
 
 const BASE = (process.env.SHIPSITE_URL || "http://localhost:4173").replace(/\/+$/, "");
 const ENGINE = process.env.SHIPSITE_BROWSER || "chromium";
-const ROUTES = ["/", "/ielts-vs-pte-vs-oet-vs-toefl/", "/privacy/", "/terms/", "/contact/"];
+const ROUTES = ["/", "/ielts-vs-pte-vs-oet-vs-toefl/", "/privacy/", "/terms/", "/contact/", "/toefl-to-ielts-conversion/", "/how-conversions-work/", "/bands/", "/duolingo-english-test-ielts-equivalent/"];
 
 const controls = [];
 const overflow = [];
@@ -47,6 +47,21 @@ function track(page) {
 }
 
 const slipHasNumber = () => /\d/.test(document.querySelector("[data-tool-output]")?.textContent || "");
+
+// Shipped-HTML gate (QA B31, maker decision run_6dfdf2e0): the served HTML
+// itself must ship the converter idle — no fabricated success state, no slip,
+// no prefilled sample — before any browser runs.
+{
+  const shipped = await fetch(BASE + "/").then((r) => r.text());
+  const shippedHits = [
+    [/data-state="success"/, "shipped success state"],
+    [/data-state='success'/, "shipped success state"],
+    [/class="[^"]*\bslip\b/, "shipped result slip"],
+    [/Your 79 on PTE Academic/, "shipped opening sample slip"],
+    [/id="cv-score"[^>]*value="79"/, "prefilled score input"],
+  ].filter(([re]) => re.test(shipped)).map(([, why]) => why);
+  assert(shippedHits.length === 0, "shipped HTML renders the converter idle", shippedHits.join("; ") || "idle: empty score, no slip, no success state");
+}
 async function convertTo(page, source, score, target) {
   await page.selectOption('#converter select[data-tool-input="source-test"]', source);
   await page.fill('#converter input[data-tool-input="score"]', String(score));
@@ -115,20 +130,37 @@ await page.click("#converter button.primary", { force: true });
 const focused = await page.evaluate(() => document.activeElement?.getAttribute("data-tool-input") || "none");
 assert(focused === "score", "empty press answers, points at the input", "focus moved to " + focused);
 
-// Keyboard: Tab from the score field to Convert, Enter runs the prefill.
+// Keyboard: Tab from the score field to Convert, Enter converts the typed score.
 await page.goto(BASE + "/", { waitUntil: "networkidle" });
 await page.focus('#converter input[data-tool-input="score"]');
+await page.keyboard.type("79");
 await page.keyboard.press("Tab"); // to the target scale
 await page.keyboard.press("Tab"); // to Convert
 await page.keyboard.press("Enter");
 await page.waitForFunction(slipHasNumber, null, { timeout: 10000 });
-ok("keyboard conversion", "Tab to Convert, Enter runs the ready prefill");
+ok("keyboard conversion", "Tab to Convert, Enter converts the typed score");
 
 // The result follows a changed target.
 await page.selectOption('#converter select[data-tool-input="target-test"]', "toefl");
 await page.click("#converter button.primary");
 await page.waitForFunction(() => /TOEFL/i.test(document.querySelector("[data-tool-output]")?.textContent || ""), null, { timeout: 10000 });
 ok("result follows target change", "79 now reads onto the TOEFL scale");
+
+// Same-test swap (QA B32): picking target = source keeps the visitor's test
+// and score — the source select is never rewritten, and the identity note
+// says why. The next conversion still reads the entered score on its own
+// scale.
+await convertTo(page, "pte", 79, "ielts");
+await page.selectOption('#converter select[data-tool-input="target-test"]', "pte");
+const kept = await page.evaluate(() => ({
+  source: document.querySelector("#cv-source")?.value || "",
+  score: (document.querySelector('#converter input[data-tool-input="score"]') || {}).value || "",
+  note: (document.querySelector(".same-note")?.textContent || "").replace(/\s+/g, " ").trim(),
+}));
+assert(kept.source === "pte" && kept.score === "79" && /pick a different target scale/.test(kept.note), "same-test target keeps the source, shows the identity note", JSON.stringify(kept));
+await page.selectOption('#converter select[data-tool-input="target-test"]', "ielts");
+await page.click("#converter button.primary");
+await page.waitForFunction(slipHasNumber, null, { timeout: 10000 });
 
 // The whole loop sits inside the first screen after a run.
 const loop = await page.evaluate(() => {
@@ -195,6 +227,7 @@ for (const route of ROUTES) {
 assert(overflow.length === 0, "no overflow at 390", overflow.join("; ") || "every route within 390");
 
 await ppage.goto(BASE + "/", { waitUntil: "networkidle" });
+await ppage.fill('#converter input[data-tool-input="score"]', "79");
 await ppage.click("#converter button.primary");
 await ppage.waitForFunction(() => /8\.0/.test(document.querySelector("[data-tool-output]")?.textContent || ""), null, { timeout: 10000 });
 const ph = await ppage.evaluate(() => {

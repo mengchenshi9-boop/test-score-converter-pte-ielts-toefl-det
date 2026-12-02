@@ -25,7 +25,8 @@ import { track, type EventProps } from "@/lib/track";
 
 // Every input opens filled with the first acceptance sample's values, so the
 // opening example runs on the first click of the button.
-const OPENING = { source: "pte", score: "79", target: "ielts" } as const;
+// SSR ships the converter idle: empty score input, no answer, no slip in the
+// markup (QA B31/B32). The example inputs live in the acceptance samples.
 
 function fmtValue(value: number, decimals: number): string {
   return decimals > 0 ? value.toFixed(1) : String(Math.round(value));
@@ -305,27 +306,27 @@ function CopyResultButton({
 }
 
 export default function ScoreConverter({ t }: { t: UiStrings }) {
-  const [sourceTest, setSourceTest] = useState<TestId>(OPENING.source);
-  const [score, setScore] = useState<string>(OPENING.score);
-  const [targetTest, setTargetTest] = useState<TestId>(OPENING.target);
-  // The slip always answers the inputs on screen: the opening defaults are
-  // converted before the first paint (pure published data, the same answer on
-  // server and client), and every later change recomputes in place — whatever
-  // convert() returns, a result or its own rejection, is the terminal state
-  // shown. Only an empty score field has no answer; the slip stands down then.
+  const [sourceTest, setSourceTest] = useState<TestId>("pte");
+  const [score, setScore] = useState<string>("");
+  const [targetTest, setTargetTest] = useState<TestId>("ielts");
+  // Press-driven: the slip appears only after the visitor presses Convert
+  // score (QA B31/D01). SSR ships the converter idle — empty score input, no
+  // answer, no slip in the server HTML — so a first-time visitor can always
+  // tell what they asked for from what the page put there. The example inputs
+  // live in the acceptance samples, never in the markup.
   type Answer = { r: Conversion; source: TestId; score: string; target: TestId; attemptId: string | null };
-  const [answer, setAnswer] = useState<Answer | null>(() => {
-    const r = convert(OPENING.source, OPENING.score, OPENING.target);
-    return { r, source: OPENING.source, score: OPENING.score, target: OPENING.target, attemptId: null };
-  });
+  const [answer, setAnswer] = useState<Answer | null>(null);
   const [nudged, setNudged] = useState(false);
+  // True for one beat after Convert is pressed, so the press has a visible
+  // processing state before the slip commits (P26; owner B1/B2/B25/B29).
+  const [busy, setBusy] = useState(false);
+  const commitTimer = useRef<number | null>(null);
   // Whether the visitor has typed a score of their own. While the field still
   // holds the number the page opened with, a scale move that turns it into an
   // out-of-range answer stands the slip down instead of showing the rejection:
   // the visitor has not chosen that number, so the slip waits for their input.
   // Once they have typed, every answer — result or rejection — is terminal.
-  const [scoreTouched, setScoreTouched] = useState(false);
-  const scoreRef = useRef<HTMLInputElement>(null);
+    const scoreRef = useRef<HTMLInputElement>(null);
 
   // The plan's tool events (prd.md §5), fired through lib/track's one helper
   // at the moment each happens. One visitor-produced conversion is one
@@ -334,8 +335,7 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   // own opening example fires nothing, and no prop ever carries the score.
   const attemptRef = useRef<{ id: string; startedAt: number; completed: boolean; errored: boolean } | null>(null);
   const startsRef = useRef(0);
-  const mountedRef = useRef(false);
-  // tool_job (owner-accounts.md, "Events"): once per finished attempt, told at
+    // tool_job (owner-accounts.md, "Events"): once per finished attempt, told at
   // the visitor's first action after its result or failure — what they did
   // next, how the job ended and how long it took. It carries no score and
   // nothing else the visitor gave.
@@ -407,30 +407,59 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   const state: "idle" | "success" | "error" =
     answer === null ? "idle" : answer.r.ok ? "success" : "error";
 
-  // The two scales are always different: picking the one already in the
-  // other slot swaps them, so no dead "PTE → PTE" choice ever sits there.
-  // A direction change on a legal score is the visitor starting that
+  // Same scale in both slots is a visitor choice: it never rewrites either
+  // select (QA B32) — the identity note under the row explains, the entered
+  // score stays, and pressing Convert reads an identity answer on the right
+  // scale. A direction change on a legal score is the visitor starting that
   // conversion, so it opens the attempt the same way typing does.
   function chooseSource(next: TestId) {
     // A setting change is the finished job's first follow-up action.
     reportJob("adjust");
-    const swapped: TestId = next === "ielts" ? "pte" : "ielts";
-    const target = next === targetTest ? swapped : targetTest;
-    if (next === targetTest) setTargetTest(swapped);
+    // QA B32: a select never rewrites the other select. Picking the same
+    // scale on both sides keeps both selections and the typed score; the
+    // identity note under the row explains instead.
     setSourceTest(next);
-    if (isLegalScore(score, next)) startAttempt(next, target);
+    if (isLegalScore(score, next)) startAttempt(next, targetTest);
   }
   function chooseTarget(next: TestId) {
     // A setting change is the finished job's first follow-up action.
     reportJob("adjust");
-    const swapped: TestId = next === "ielts" ? "pte" : "ielts";
-    const source = next === sourceTest ? swapped : sourceTest;
-    if (next === sourceTest) setSourceTest(swapped);
+    // QA B32: picking target = source must never rewrite the source select
+    // or discard the entered score. Both selects keep their values; the
+    // identity note under the row explains instead.
     setTargetTest(next);
-    if (isLegalScore(score, source)) startAttempt(source, next);
+    if (isLegalScore(score, sourceTest)) startAttempt(sourceTest, next);
   }
 
+  // Unmount: never leave a pending commit timer behind.
+  useEffect(() => () => {
+    if (commitTimer.current !== null) window.clearTimeout(commitTimer.current);
+  }, []);
+
+  // Pressed -> processing -> result (P26; owner B1/B2/B25/B29): the press
+  // shows a busy button and a status line for one beat, then the slip
+  // commits. The computation is instant; the beat only lets the pressed
+  // state paint, it does not delay the result.
   function run() {
+    if (!score.trim()) {
+      setNudged(true);
+      scoreRef.current?.focus();
+      return;
+    }
+    setNudged(false);
+    if (!attemptRef.current && isLegalScore(score, sourceTest)) {
+      startAttempt(sourceTest, targetTest);
+    }
+    setBusy(true);
+    if (commitTimer.current !== null) window.clearTimeout(commitTimer.current);
+    commitTimer.current = window.setTimeout(() => {
+      commitTimer.current = null;
+      setBusy(false);
+      commit();
+    }, 300);
+  }
+
+  function commit() {
     if (!typed) {
       setNudged(true);
       scoreRef.current?.focus();
@@ -457,30 +486,6 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   // Empty the score and the slip stands down: no input, no answer. And while
   // the field still holds the page's own opening number, a scale move
   // recomputes only into a still-good answer — see scoreTouched above.
-  useEffect(() => {
-    // The first run recomputes the page's own opening example: events fire
-    // for what a visitor does, never on page load.
-    const firstRun = !mountedRef.current;
-    mountedRef.current = true;
-    if (score.trim().length === 0) {
-      setAnswer(null);
-      return;
-    }
-    const r = convert(sourceTest, score, targetTest);
-    if (!r.ok && !scoreTouched) {
-      setAnswer(null);
-      return;
-    }
-    setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest, attemptId: attemptRef.current?.id ?? null });
-    // After the first run this effect follows a visitor action whose handler
-    // opened the attempt, so this is where that attempt lands: the sourced
-    // equivalent completes it, the engine's rejection fails it once.
-    if (!firstRun) {
-      if (r.ok) completeAttempt(sourceTest, targetTest);
-      else refuseAttempt(sourceTest, targetTest, refusalReason(r));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sourceTest, score, targetTest, scoreTouched]);
 
   // Leaving before any follow-up action ends the job as 「leave」 (sent with
   // sendBeacon from pagehide); an attempt still open with no result or
@@ -549,7 +554,6 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
               // Typing other input after a finished attempt is that job's
               // first follow-up action: report it, then open the new attempt.
               reportJob("another");
-              setScoreTouched(true);
               setScore(event.target.value);
               // task_start: the visitor just typed or edited into a legal
               // score — the plan's start moment, not the button press.
@@ -581,6 +585,7 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
           className="primary"
           data-jtbd-action="convert-score"
           aria-disabled={!typed}
+          aria-busy={busy || undefined}
           onClick={(event) => {
             if (!typed) {
               event.preventDefault();
@@ -589,11 +594,22 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
             }
           }}
         >
-          {typed ? t.convertReady : t.convertPending}
+          {busy ? t.convertWorking : typed ? t.convertReady : t.convertPending}
         </button>
         <p className="hint">{t.slipPrivacy}</p>
       </div>
       <div data-tool-output aria-live="polite">
+            {sourceTest === targetTest ? (
+              <p className="same-note" role="status">
+                You already have a {SCALES[sourceTest].name} score — pick a different target scale.
+              </p>
+            ) : null}
+            {busy ? (
+              <p className="working-line" role="status">{t.convertWorking}</p>
+            ) : null}
+            {!busy && !answer ? (
+              <p className="output-note">Your equivalent appears here once you convert.</p>
+            ) : null}
         {answer === null ? (
           nudged && !typed ? (
             <p className="err" role="status">

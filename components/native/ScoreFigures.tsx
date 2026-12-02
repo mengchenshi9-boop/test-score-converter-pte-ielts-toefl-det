@@ -18,25 +18,20 @@ export function ScoreReportFigure() {
       <div className="papers">
         <div className="paper paper-report">
           <p className="paper-head">PTE Academic</p>
-          <p className="paper-sub">Official score report</p>
           <p className="paper-num">79</p>
           <p className="paper-cap">Overall band score</p>
         </div>
         <div className="paper paper-form">
           <p className="paper-head">Application form</p>
-          <div className="paper-row">
-            <span>Test</span>
-            <span>IELTS Academic</span>
-          </div>
-          <div className="paper-row">
-            <span>Overall band</span>
-            <span className="paper-entry">{band}</span>
-          </div>
+          <p className="paper-line">
+            IELTS Academic <span className="paper-entry">{band}</span>
+          </p>
         </div>
       </div>
       <figcaption>
-        A printed PTE Academic score report showing 79, and the equivalent
-        IELTS band {band} written in on the application form beside it.
+        A printed PTE Academic score report showing 79 — the official score —
+        and the equivalent IELTS band {band} written in on the application
+        form beside it.
       </figcaption>
     </figure>
   );
@@ -68,7 +63,7 @@ export function ConcordanceExcerpt() {
         </table>
       </div>
       <figcaption>
-        Source: Pearson plc 2021 concordance report,{" "}
+        Source: Pearson plc concordance report (updated July 2025),{" "}
         <a href={SCALES.pte.sourceUrl} target="_blank" rel="noopener noreferrer">
           {SCALES.pte.sourceLinkLabel}
         </a>

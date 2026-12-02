@@ -1,0 +1,92 @@
+{
+  "title": "TOEFL to IELTS Conversion – Score Table & Instant Converter",
+  "description": "Convert a TOEFL iBT score to its IELTS equivalent — the printed 0–120 value and the new 1–6 scale, read off ETS's published comparisons.",
+  "h1": "TOEFL to IELTS conversion",
+  "heroText": "TOEFL iBT changed scales in January 2026, so the first thing is knowing which number you are holding. Both scales are tabled here — the printed 0–120 value still on score reports, and the current 1–6 scale — read off ETS's own published comparisons.",
+  "ctas": [
+    {
+      "label": "Convert your TOEFL score",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "scale-change",
+      "title": "The scale changed on 21 January 2026",
+      "body": "ETS moved TOEFL iBT from the 0–120 scale to 1–6 in half-point steps. During a two-year transition every score report also prints the comparable 0–120 value ([ETS's score scale update](https://www.ets.org/toefl/institutions/ibt/score-scale-update.html)). This site treats 0–120 as exactly that — a printed comparable value, labelled pre-2026, never a current score."
+    },
+    {
+      "id": "toefl-table",
+      "title": "IELTS equivalents for the printed 0–120 score",
+      "body": "Composed from ETS's two published tables: the 1–6 scale against the printed 0–120 value, and IELTS bands against the 1–6 scale (the linked research report, Table B1). The converter on the home page takes the printed 0–120 value."
+    },
+    {
+      "id": "gaps",
+      "title": "The rows worth knowing",
+      "items": [
+        {
+          "title": "TOEFL 44–57 is refused",
+          "body": "ETS's Table B1 gives no IELTS row for its band 3, so there is no honest equivalent. The converter refuses rather than invent one."
+        },
+        {
+          "title": "114–120 carries three bands",
+          "body": "ETS ties IELTS 8.0, 8.5 and 9.0 to the same printed range. The site answers 8.0 — the lowest band the range can back."
+        },
+        {
+          "title": "95–106 is band 7.0",
+          "body": "On the current scale, a 5 maps to the same band: ETS pairs IELTS 7.0 with a 1–6 score of 5."
+        }
+      ]
+    },
+    {
+      "id": "one-to-six",
+      "title": "If your score is on the new 1–6 scale",
+      "body": "ETS's published table pairs each 1–6 score with an IELTS band. To convert in the tool, enter the printed 0–120 value from your report; read the new scale straight off this table."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which TOEFL score should I convert?",
+      "answer": "Whichever your report prints. If it shows the 0–120 value, use the first table and the converter; if you only hold a 1–6 score, read the second table. Both come from ETS's own published comparisons."
+    },
+    {
+      "question": "Why is a TOEFL 50 refused?",
+      "answer": "Because the current tables have no row there, and the tool refuses rather than answer from a retired one. The old 0–120 concordance mapped nearby scores to IELTS 5.5, but it was retired together with the old scale in January 2026 — reading it onto a 2026 report would borrow authority the scale no longer backs."
+    },
+    {
+      "question": "Is the 0–120 table outdated?",
+      "answer": "It is a labelled legacy view: the 0–120 value is the comparable figure ETS itself still prints on score reports during the two-year transition. It is never presented here as a current score."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "TOEFL to IELTS Conversion – Score Table & Instant Converter",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Pte to Ielts Converter"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "TOEFL to IELTS conversion",
+            "item": "https://site.example/toefl-to-ielts-conversion/"
+          }
+        ]
+      }
+    ]
+  }
+}

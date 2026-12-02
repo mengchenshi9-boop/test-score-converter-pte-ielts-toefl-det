@@ -3,8 +3,9 @@
 // is the composition of two published tables, and the result slip names both
 // publishers and the date the tables were checked.
 //
-// Checked against the publishers' pages on 2026-11-28:
-// - Pearson plc, PTE Academic ↔ IELTS concordance report (2021), pearsonpte.com
+// Checked against the publishers' pages on 2026-11-28 and 2026-12-02:
+// - Pearson plc, PTE Academic ↔ IELTS concordance, updated July 2025 —
+//   published as minimum PTE thresholds per IELTS band, pearsonpte.com
 // - ETS, TOEFL iBT ↔ IELTS score comparison, ets.org — not re-verified against
 //   the original this round; results carry the honest pending-re-check line.
 //   TOEFL iBT left the 0–120 scale on 21 Jan 2026: ETS now scores 1–6 in 0.5
@@ -41,7 +42,7 @@ export interface TestScale {
   recheck: boolean; // true when this table could not be re-verified this round
 }
 
-export const CHECKED_ON = "2026-11-28";
+export const CHECKED_ON = "2026-12-02";
 
 export const SCALES: Record<TestId, TestScale> = {
   pte: {
@@ -51,7 +52,7 @@ export const SCALES: Record<TestId, TestScale> = {
     max: 90,
     decimals: 0,
     granularity: 1,
-    tableStartsAt: 42,
+    tableStartsAt: 24,
     publisher: "Pearson plc",
     sourceUrl: "https://www.pearsonpte.com/",
     sourceLinkLabel: "pearsonpte.com",
@@ -107,18 +108,23 @@ export const TEST_ORDER: TestId[] = ["pte", "ielts", "toefl", "det"];
  * against, the conservative side of the table.
  */
 export const BANDS: Record<TestId, BandRow[]> = {
-  // Pearson plc concordance report (2021), pearsonpte.com
+  // Pearson plc, PTE Academic ↔ IELTS concordance, updated July 2025 —
+  // published as MINIMUM PTE thresholds per IELTS band (a band's high end is
+  // the next band's minimum − 1). pearsonpte.com/pte-academic/scoring and
+  // Pearson's July 2025 concordance study summary PDF. Re-read on 2026-12-02:
+  // 24=4.5, 31=5.0, 39=5.5, 47=6.0, 55=6.5, 63=7.0, 71=7.5, 79=8.0, 86=8.5,
+  // 90=9.0.
   pte: [
-    { band: 9.0, low: 89, high: 90 },
-    { band: 8.5, low: 84, high: 88 },
-    { band: 8.0, low: 78, high: 83 },
-    { band: 7.5, low: 73, high: 77 },
-    { band: 7.0, low: 65, high: 72 },
-    { band: 6.5, low: 58, high: 64 },
-    { band: 6.0, low: 50, high: 57 },
-    { band: 5.5, low: 47, high: 48 },
-    { band: 5.0, low: 43, high: 45 },
-    { band: 4.5, low: 42, high: 43 },
+    { band: 9.0, low: 90, high: 90 },
+    { band: 8.5, low: 86, high: 89 },
+    { band: 8.0, low: 79, high: 85 },
+    { band: 7.5, low: 71, high: 78 },
+    { band: 7.0, low: 63, high: 70 },
+    { band: 6.5, low: 55, high: 62 },
+    { band: 6.0, low: 47, high: 54 },
+    { band: 5.5, low: 39, high: 46 },
+    { band: 5.0, low: 31, high: 38 },
+    { band: 4.5, low: 24, high: 30 },
   ],
   // A pivot by definition; kept so the ruler can draw the band interval.
   ielts: [
