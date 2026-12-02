@@ -213,7 +213,8 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
   table.data, table.data caption, table.data tbody, table.data tr, table.data td, table.data tbody th { display: block; width: 100%; }
   table.data tr { padding: 12px 0; border-bottom: 1px solid var(--slip-alt); }
   table.data tbody tr:last-child { border-bottom: 0; }
-  table.data td, table.data tbody th { border: 0; padding: 3px 0; display: flex; justify-content: space-between; gap: 16px; }
+  table.data td, table.data tbody th { border: 0; padding: 3px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  table.data td > *, table.data tbody th > * { min-width: 0; }
   table.data td::before, table.data tbody th::before { content: attr(data-label); color: var(--slip-muted); font-size: 13px; flex: none; }
 }
 
@@ -476,8 +477,14 @@ ol.steps > li { display: block; }
 .band-wide figcaption { padding: 10px clamp(16px, 4vw, 32px); text-align: center; }
 
 /* The sources table (the old two-cell list, now scannable columns). */
+/* A source cell can carry a long published URL: let it break, in any width. */
+table.data a { overflow-wrap: anywhere; }
+
 .source-table { width: 100%; }
 .source-table td:last-child { max-width: 30em; }
+/* The sources table sits on the deep band: its muted labels use a lighter
+   slate there so they keep 4.5:1 against the dark ground. */
+.source-table thead th, .source-table td::before, .source-table caption { color: #9db3b9; }
 
 /* Card lead line: the one-line answer above each card's detail. */
 .card-lead { font-weight: 600; margin: 6px 0 0; }
