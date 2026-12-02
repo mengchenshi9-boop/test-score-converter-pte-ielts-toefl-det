@@ -208,6 +208,17 @@ export default function ScoreConverter({ t, opening }: { t: UiStrings; opening?:
   // Once they have typed, every answer — result or rejection — is terminal.
   const [scoreTouched, setScoreTouched] = useState(false);
   const scoreRef = useRef<HTMLInputElement>(null);
+  // The site's own funnel: one in-memory attempt_id per attempt, and one
+  // tool_job per job, reported at the visitor's first action after the
+  // result or the failure lands. Properties name the outcome and the next
+  // step — never the visitor's input.
+  const startedRef = useRef(false);
+  const attemptRef = useRef("");
+  const liveFailRef = useRef(false);
+  const jobRef = useRef<{ done: boolean; pending: null | { outcome: "ok" | "error"; ms: number } }>({
+    done: false,
+    pending: null,
+  });
 
   const typed = score.trim().length > 0;
   const state: "idle" | "success" | "error" =
@@ -224,28 +235,76 @@ export default function ScoreConverter({ t, opening }: { t: UiStrings; opening?:
     setTargetTest(next);
   }
 
+  function endJob(outcome: "ok" | "error", ms: number) {
+    jobRef.current = { done: false, pending: { outcome, ms } };
+  }
+  function reportJob(next: string) {
+    const job = jobRef.current;
+    if (job.done || !job.pending) return;
+    jobRef.current = { done: true, pending: job.pending };
+    track("tool_job", { next, outcome: job.pending.outcome, ms: job.pending.ms, lane: "browser" });
+  }
+
   function run() {
     if (!typed) {
       setNudged(true);
       scoreRef.current?.focus();
+      // The press failed before an attempt could start: the score field is
+      // empty. One task_error, and the job ends here too.
+      track("task_error", { reason: "empty" });
+      endJob("error", 0);
       return;
     }
     if (busy) return;
     setNudged(false);
     setHasRun(true);
     setBusy(true);
-    // The site's own events: one task_start and, when it lands, one
-    // task_complete per conversion.
-    track("task_start");
+    liveFailRef.current = false;
+    const attempt = (attemptRef.current = Math.random().toString(16).slice(2, 10));
+    // The site's own events: one task_start per attempt (later starts carry
+    // retry=true) and, when it lands, one task_complete or task_error with
+    // the same attempt_id.
+    if (startedRef.current) track("task_start", { attempt_id: attempt, retry: true });
+    else {
+      startedRef.current = true;
+      track("task_start", { attempt_id: attempt });
+    }
     // The published tables are read instantly; the working state stays on
-    // screen long enough to be read, and then the slip answers in place.
+    // screen long enough to be seen and read (the owner measured the old
+    // silent gap at ~700 ms), and then the slip answers in place.
+    const t0 = Date.now();
     window.setTimeout(() => {
       const r = convert(sourceTest, score, targetTest);
       setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
       setBusy(false);
-      if (r.ok) track("task_complete");
-    }, 450);
+      const ms = Date.now() - t0;
+      if (r.ok) track("task_complete", { attempt_id: attempt, ms });
+      else track("task_error", { attempt_id: attempt, reason: "reason" in r ? String(r.reason) : "rejected" });
+      endJob(r.ok ? "ok" : "error", ms);
+    }, 900);
   }
+
+  // Report tool_job once per job, at the visitor's first action after the
+  // result or the failure: an adjustment in the tool, a retry, or leaving.
+  useEffect(() => {
+    const onAct = (e: Event) => {
+      const el = e.target as HTMLElement | null;
+      if (el && typeof el.closest === "function") {
+        if (el.closest("button.primary")) reportJob("retry");
+        else if (el.closest(".tool")) reportJob("adjust");
+        else reportJob("leave");
+      } else reportJob("leave");
+    };
+    const onHide = () => reportJob("leave");
+    window.addEventListener("pointerdown", onAct, true);
+    window.addEventListener("keydown", onAct, true);
+    window.addEventListener("pagehide", onHide);
+    return () => {
+      window.removeEventListener("pointerdown", onAct, true);
+      window.removeEventListener("keydown", onAct, true);
+      window.removeEventListener("pagehide", onHide);
+    };
+  }, []);
 
   // After the first paint the answer follows the inputs: type a score and the
   // slip recomputes in place — into the engine's own rejection as well, which
@@ -263,6 +322,18 @@ export default function ScoreConverter({ t, opening }: { t: UiStrings; opening?:
     if (!r.ok && !scoreTouched) {
       setAnswer(null);
       return;
+    }
+    if (!r.ok && !liveFailRef.current) {
+      // The visitor typed themselves into the engine's rejection: the core
+      // action failed without a press. One task_error for it, and the job
+      // ends in error here as well.
+      liveFailRef.current = true;
+      const failProps: Record<string, string> = {
+        reason: "reason" in r ? String(r.reason) : "rejected",
+      };
+      if (attemptRef.current) failProps.attempt_id = attemptRef.current;
+      track("task_error", failProps);
+      endJob("error", 0);
     }
     setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -311,6 +382,8 @@ export default function ScoreConverter({ t, opening }: { t: UiStrings; opening?:
             step="any"
             placeholder={t.scorePlaceholder}
             aria-label={t.scoreAria}
+            data-invalid={nudged && !typed ? "true" : undefined}
+            aria-invalid={nudged && !typed ? "true" : undefined}
             value={score}
             onChange={(event) => {
               setScoreTouched(true);

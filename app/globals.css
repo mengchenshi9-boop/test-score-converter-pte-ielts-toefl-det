@@ -430,8 +430,10 @@ ol.steps > li { display: block; }
    the busy look, a status line names the step, and hover/press answer the
    pointer. Rest fill #F2B33D; hover deepens it, press deepens further. */
 .tool .primary { position: relative; }
-.tool .primary:hover { background: #D89410; }
-.tool .primary:active { background: #B57E0A; transform: translateY(1px); }
+/* Hover and press apply at once (no 0.16s ramp): the pointer's effect must
+   be visible the frame it lands. */
+.tool .primary:hover { background: #D89410; transition-duration: 0s; }
+.tool .primary:active { background: #B57E0A; transform: translateY(1px); transition-duration: 0s; }
 .tool .primary[data-busy] { background: #C8870F; cursor: progress; }
 .busy-spinner {
   display: inline-block;
@@ -447,6 +449,11 @@ ol.steps > li { display: block; }
   to { transform: rotate(360deg); }
 }
 .tool-status { margin: 10px 0 0; font-size: 14px; color: #54666E; }
+
+/* The empty-score error state is its own look: a rust outline on the score
+   field, distinct from the browser's brass focus ring, so the two states
+   never read as the same highlight. */
+.tool input[data-invalid="true"] { outline: 2px solid #A24A16; outline-offset: 1px; }
 
 /* The slip's wait card: the marker where the result will appear — muted,
    clearly not a result, never brighter than the primary button. */
