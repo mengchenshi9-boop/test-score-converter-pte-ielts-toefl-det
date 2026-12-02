@@ -89,7 +89,7 @@
   "faq": [
     {
       "question": "Is this how the official bodies convert scores themselves?",
-      "answer": "Why does converting there and back not return my original score? Each answer is the low end of a published range, not a point value: PTE 67 sits in Pearson's 63–70 band 7.0 row, and reading Duolingo's chart at band 7.0 answers DET 130, the bottom of its 130–135 range. Reading back from that low end lands on the low end again, one step down. The round trip stays inside the same published band — the method never claims more precision than the publishers' tables have."
+      "answer": "No — none of the four publishers runs a conversion service. Each publishes one comparison table and stops there, and no authority blesses one reading of it over another. This site reads those published rows whole instead of interpolating inside a band, which is why converting there and back need not return your original number: each leg answers the low end of a published band, so the return trip lands at the bottom of the band you started in."
     },
     {
       "question": "Why does the converter refuse some scores?",
