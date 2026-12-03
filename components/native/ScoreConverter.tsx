@@ -288,15 +288,11 @@ export default function ScoreConverter({
       return;
     }
     setNudged(false);
-    if (samePair) {
-      // Nothing to convert: the guidance line beside the selects is the
-      // answer, and the attempt ends in task_error, never a success slip.
-      setAnswer(null);
-      track("task_start", startedRef.current ? { attempt_id: attemptIdRef.current, retry: true } : { attempt_id: attemptIdRef.current });
-      startedRef.current = true;
-      track("task_error", { attempt_id: attemptIdRef.current, reason: "same_test" });
-      return;
-    }
+    // A same-test press answers like any other press: busy button, then the
+    // slip's own "pick two different tests" error from convert()'s "same"
+    // fail — never a silent return that leaves the result area at its idle
+    // hint (QA tool-state, run_872f: a press that changed nothing on screen
+    // read as dead). Select moves still stand down in the effect above.
     // The site's own events: task_start (retry on later attempts), then
     // task_complete or task_error, and tool_job armed for the next action.
     track("task_start", startedRef.current ? { attempt_id: attemptIdRef.current, retry: true } : { attempt_id: attemptIdRef.current });

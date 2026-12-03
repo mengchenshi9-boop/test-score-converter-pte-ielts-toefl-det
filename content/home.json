@@ -3,7 +3,7 @@
   "description": "Convert a PTE score to IELTS instantly — or between TOEFL and Duolingo. Each equivalent score shows its official source and check date. Free, no sign-up.",
   "h1": "PTE to IELTS Converter",
   "lede": "Convert a PTE Academic, IELTS, TOEFL iBT or Duolingo English Test score to the scale your application asks for — free, no sign-up.",
-  "heroText": "Enter your score in the converter above: every result carries the official source behind the number and the date it was checked, so you can put it on a form with confidence. Free, no account needed, and nothing you type leaves your browser.",
+  "heroText": "Enter your score in the converter above: every result carries the official source behind the number and the date it was checked, so you can put it on a form with confidence. Free, no account needed, and your score never leaves your browser.",
   "ctas": [
     {
       "label": "Convert a score now",
