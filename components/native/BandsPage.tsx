@@ -29,6 +29,12 @@ const TABLES: Record<string, TableSpec> = {
   },
 };
 
+// OET publishes its IELTS benchmarking by whole grade on its results page —
+// a chart, not a per-score table — so the fourth table renders from content
+// through DocSections, with its source link in the section body. Same rows
+// as the comparison page, same source, so the two cannot disagree.
+const STATIC_TABLE_IDS = new Set(["oet-ielts"]);
+
 export default function BandsPage({
   content,
   config,
@@ -38,8 +44,8 @@ export default function BandsPage({
 }) {
   const c = content as PageContent;
   const sections = (c.sections ?? []) as PageSection[];
-  const intro = sections.filter((s) => !TABLES[s.id]);
-  const tableSections = sections.filter((s) => TABLES[s.id]);
+  const intro = sections.filter((s) => !TABLES[s.id] && !STATIC_TABLE_IDS.has(s.id));
+  const tableSections = sections.filter((s) => TABLES[s.id] || STATIC_TABLE_IDS.has(s.id));
   return (
     <>
       <SiteHeader config={config} />
@@ -59,10 +65,12 @@ export default function BandsPage({
               <div className="band-grid">
                 {tableSections.map((s) => {
                   const spec = TABLES[s.id];
-                  return (
+                  return spec ? (
                     <section key={s.id} id={s.id}>
                       <BandTable test={spec.test} caption={spec.caption} note={spec.note} />
                     </section>
+                  ) : (
+                    <DocSections key={s.id} sections={[s]} />
                   );
                 })}
               </div>

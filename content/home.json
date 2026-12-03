@@ -43,7 +43,7 @@
     {
       "id": "data-sources",
       "title": "Where the numbers come from",
-      "body": "Every conversion is read off the test publishers' own concordance tables — the published comparisons that map one test's scale onto another's. Institutions set their own minimum scores, so treat every equivalent as indicative and confirm it with the place you are applying to. When the publishers update a table, the check date shown with every result moves with it.\n\nThis site is independent and not affiliated with Pearson, IELTS, ETS or Duolingo — see our [Terms of Use](/terms/).",
+      "body": "Every equivalent on this site is a read from a published table, not a calculation:\n\n- **Read, not calculated**: each conversion comes off the test publishers' own concordance tables, the published comparisons that map one test's scale onto another's.\n- **Indicative, not admission**: institutions set their own minimum scores; confirm the equivalent with the place you are applying to.\n- **The date moves with the table**: when the publishers update a comparison, the check date shown with every result follows.\n\nThis site is independent and not affiliated with Pearson, IELTS, ETS or Duolingo — see our [Terms of Use](/terms/).",
       "items": [
         {
           "label": "PTE Academic",

@@ -46,7 +46,7 @@ export default function ToeflToIeltsPage({
             </div>
           </div>
           <div className="container doc-body">
-            <div className="doc-col">
+            <div className="doc-col narrow">
               <DocSections
                 sections={sections}
                 tables={{

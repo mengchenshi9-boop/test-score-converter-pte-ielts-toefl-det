@@ -2,7 +2,7 @@
   "title": "Contact – Pte to Ielts Converter",
   "description": "Write to the site's owner about a result that looks wrong, a missing feature, or a privacy question.",
   "h1": "Contact",
-  "heroText": "This site is run by its owner, who reads every message sent through the form below.",
+  "heroText": "This site is run by its owner, who reads every message sent through the form below. Messages are kept in the site's database for up to 12 months and then deleted; the scores you convert are never stored at all.",
   "ctas": [],
   "sections": [
     {

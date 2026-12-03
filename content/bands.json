@@ -1,6 +1,6 @@
 {
   "title": "Score Conversion Tables for PTE, IELTS, TOEFL & DET",
-  "description": "Every published conversion table this site reads: Pearson’s PTE↔IELTS concordance, ETS’s TOEFL iBT comparison and Duolingo’s DET→IELTS chart, each with its source and check date.",
+  "description": "Every published conversion table this site reads: Pearson’s PTE↔IELTS concordance, ETS’s TOEFL iBT comparison, Duolingo’s DET→IELTS chart and OET’s grade benchmarking against IELTS, each with its source and check date.",
   "h1": "Score Conversion Tables for PTE, IELTS, TOEFL & DET",
   "heroText": "All four published comparisons in one place — find your score’s row, read across, and check the source under each table. The tables are generated from the same data the converter uses, so a row here and a slip there cannot disagree.",
   "sections": [
@@ -23,6 +23,25 @@
       "id": "det-ielts",
       "title": "Duolingo English Test → IELTS",
       "body": "Duolingo’s chart starts at DET 60 (band 4.0): below that, the chart publishes no equivalent, so the converter refuses rather than guessing. DET scores are multiples of 5."
+    },
+    {
+      "id": "oet-ielts",
+      "title": "OET grade → IELTS band",
+      "body": "OET does not publish a per-score table — it benchmarks whole grades against IELTS bands. Find your grade, or the grade range your score falls in, and read across. The benchmarking is OET's own: see [OET's results and scoring page](https://oet.com/test/results-and-scoring). For a score between two grade ranges, match the range your score sits in.",
+      "table": {
+        "caption": "OET's official benchmarking against IELTS, by grade (checked 2026-12-03)",
+        "columns": ["OET grade", "OET score range", "IELTS band"],
+        "rows": [
+          { "cells": ["A", "450–500", "8.0–9.0"] },
+          { "cells": ["B", "400–440", "7.5"] },
+          { "cells": ["B", "350–390", "7.0"] },
+          { "cells": ["C+", "300–340", "6.5"] },
+          { "cells": ["C", "250–290", "6.0"] },
+          { "cells": ["C", "200–240", "5.5"] },
+          { "cells": ["D", "100–190", "below 5.5"] },
+          { "cells": ["E", "0–90", "below 5.5"] }
+        ]
+      }
     },
     {
       "id": "use-the-tool",

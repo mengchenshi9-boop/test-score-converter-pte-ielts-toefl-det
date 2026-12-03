@@ -23,7 +23,7 @@ export default function PrivacyPage({ content, config }: NativeRouteProps) {
           </div>
         </div>
         <div className="container doc-body">
-          <div className="doc-col">
+          <div className="doc-col narrow">
             {sections.map((section) => (
               <section key={section.id} id={section.id}>
                 <h2>{section.title}{" "}</h2>

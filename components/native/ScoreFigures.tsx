@@ -24,7 +24,6 @@ export function ScoreReportFigure() {
         <div className="paper paper-form">
           <p className="paper-head">Application form</p>
           <div className="paper-row">
-            <span>IELTS Academic</span>
             <span className="paper-entry">{band}</span>
           </div>
         </div>

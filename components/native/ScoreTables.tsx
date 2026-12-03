@@ -98,27 +98,31 @@ export function DocSections({
           ) : null}
           {s.table ? (
             <figure className="table-card">
-              <table>
-                {s.table.caption ? <caption>{s.table.caption}</caption> : null}
-                <thead>
-                  <tr>
-                    {s.table.columns.map((col) => (
-                      <th key={col} scope="col">
-                        {col}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {s.table.rows.map((r, i) => (
-                    <tr key={i}>
-                      {r.cells.map((cell, j) => (
-                        <td key={j}>{renderRich(cell)}{" "}</td>
+              <div className="table-scroll">
+                <table className="doc-table">
+                  {s.table.caption ? <caption>{s.table.caption}</caption> : null}
+                  <thead>
+                    <tr>
+                      {s.table.columns.map((col) => (
+                        <th key={col} scope="col">
+                          {col}
+                        </th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {s.table.rows.map((r, i) => (
+                      <tr key={i}>
+                        {r.cells.map((cell, j) => (
+                          <td key={j} data-label={s.table?.columns[j]}>
+                            {renderRich(cell)}{" "}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </figure>
           ) : null}
           {s.image ? (

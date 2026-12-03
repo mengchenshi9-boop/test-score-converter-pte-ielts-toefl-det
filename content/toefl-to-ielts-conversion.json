@@ -7,7 +7,7 @@
     {
       "id": "the-table",
       "title": "The published comparison",
-      "body": "ETS pairs each printed TOEFL iBT score range with an IELTS band. The table below is that comparison, and the tool above reads it directly: **TOEFL 100 sits in band 7.0 (95–106)** and **TOEFL 79 sits in band 6.0 (72–85)**."
+      "body": "ETS’s published comparison pairs each printed 0–120 score range with an IELTS band, and every row below is one of those pairs. The tool above reads the same rows your score report prints, so a slip here and a row there come from one chart."
     },
     {
       "id": "worked-example",

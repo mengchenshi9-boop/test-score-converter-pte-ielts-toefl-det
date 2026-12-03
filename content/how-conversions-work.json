@@ -26,7 +26,7 @@
     {
       "id": "why-a-band",
       "title": "Why the conversion pivots on an IELTS band",
-      "body": "Pearson and ETS both publish their comparisons against IELTS bands, and Duolingo publishes its chart the same way. Converting PTE to TOEFL directly would mean fitting a line between two charts no publisher drew, so the site refuses to: each step you take here is a read a publisher published. The trade-off is honest — two reads carry two ranges, so a converted score is a placement, not a point."
+      "body": "IELTS is the pivot because every publisher writes its chart that way: Pearson’s concordance is printed against IELTS bands, ETS’s comparison is, and Duolingo’s chart follows the same shape — so one band can be read on both charts of a conversion. The cost of staying inside published rows is honest: two reads carry two ranges, so a converted score is a placement, not a point, and the slip shows both ranges."
     },
     {
       "id": "sources",
@@ -77,9 +77,9 @@
               "2026-12-03",
               "Duolingo’s published DET → IELTS chart re-checked; conversions start at DET 60 (band 4.0).",
               "englishtest.duolingo.com"
-            }
-          ]
-        },
+            ]
+          }
+        ],
         "lastCheckedAt": "2026-12-03"
       }
     },

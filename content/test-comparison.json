@@ -35,7 +35,7 @@
           {
             "cells": ["OET", "0–500 per sub-test (grades A–E)", "Accepted by 400+ healthcare organisations — regulators, councils and government health departments; the health-sector test, not a general university test."],
             "observedAt": "2026-12-03",
-            "sourceUrl": "https://oet.com/discover/who-recognises-oet"
+            "sourceUrl": "https://oet.com/test/who-recognises-oet"
           },
           {
             "cells": ["TOEFL iBT", "0–120 (pre-2026 scale)", "Accepted by 13,500+ institutions across 160+ countries, with the deepest acceptance history among United States universities."],
@@ -61,7 +61,7 @@
         },
         {
           "title": "OET",
-          "body": "Built for the healthcare sector: the writing and speaking tasks are clinical scenarios, and each sub-test is scored 0–500 in ten-point increments with grades A (450–500) down to E (0–90). Its acceptors are healthcare regulators and councils rather than universities at large, so check your registering body's list before you book ([OET](https://oet.com/test/oet/results-and-scoring))."
+          "body": "Built for the healthcare sector: the writing and speaking tasks are clinical scenarios, and each sub-test is scored 0–500 in ten-point increments with grades A (450–500) down to E (0–90). Its acceptors are healthcare regulators and councils rather than universities at large, so check your registering body's list before you book ([OET](https://oet.com/test/results-and-scoring))."
         },
         {
           "title": "TOEFL iBT",
@@ -72,19 +72,19 @@
     {
       "id": "how-to-convert",
       "title": "How a score converts between them",
-      "body": "Every published comparison runs through the IELTS band scale: Pearson publishes PTE Academic ↔ IELTS (July 2025 update), ETS publishes TOEFL iBT ↔ IELTS, Duolingo publishes its overall chart against IELTS, and OET publishes its own benchmarking table, below. There is no direct official table for the other pairs — PTE ↔ OET, TOEFL ↔ OET, TOEFL ↔ Duolingo — so a conversion there reads across two published tables and carries wider error bars: treat it as indicative and confirm with the institution. The [converter on our home page](/) covers IELTS, PTE Academic, TOEFL iBT and the Duolingo English Test; for OET, match your grade against the table, which OET publishes on its results page ([OET](https://oet.com/test/oet/results-and-scoring)).",
+      "body": "Every published comparison runs through the IELTS band scale: Pearson publishes PTE Academic ↔ IELTS (July 2025 update), ETS publishes TOEFL iBT ↔ IELTS, Duolingo publishes its overall chart against IELTS, and OET publishes its own benchmarking table, below. There is no direct official table for the other pairs — PTE ↔ OET, TOEFL ↔ OET, TOEFL ↔ Duolingo — so a conversion there reads across two published tables and carries wider error bars: treat it as indicative and confirm with the institution. The [converter on our home page](/) covers IELTS, PTE Academic, TOEFL iBT and the Duolingo English Test; for OET, match your grade against the table, which OET publishes on its results page ([OET](https://oet.com/test/results-and-scoring)).",
       "table": {
         "caption": "OET's official benchmarking against IELTS",
         "columns": ["OET grade", "OET score range", "IELTS equivalent"],
         "rows": [
-          { "cells": ["A", "450–500", "8.0–9.0"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" },
-          { "cells": ["B", "400–440", "7.5"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" },
-          { "cells": ["B", "350–390", "7.0"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" },
-          { "cells": ["C+", "300–340", "6.5"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" },
-          { "cells": ["C", "250–290", "6.0"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" },
-          { "cells": ["C", "200–240", "5.5"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" },
-          { "cells": ["D", "100–190", "below 5.5"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" },
-          { "cells": ["E", "0–90", "below 5.5"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" }
+          { "cells": ["A", "450–500", "8.0–9.0"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/results-and-scoring" },
+          { "cells": ["B", "400–440", "7.5"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/results-and-scoring" },
+          { "cells": ["B", "350–390", "7.0"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/results-and-scoring" },
+          { "cells": ["C+", "300–340", "6.5"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/results-and-scoring" },
+          { "cells": ["C", "250–290", "6.0"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/results-and-scoring" },
+          { "cells": ["C", "200–240", "5.5"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/results-and-scoring" },
+          { "cells": ["D", "100–190", "below 5.5"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/results-and-scoring" },
+          { "cells": ["E", "0–90", "below 5.5"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/results-and-scoring" }
         ],
         "lastCheckedAt": "2026-12-03"
       }

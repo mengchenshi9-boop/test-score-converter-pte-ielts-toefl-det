@@ -89,10 +89,17 @@ assert(
   "score field ships empty",
   "no prefilled score",
 );
+const idle = await page.evaluate(() => {
+  const out = document.querySelector("[data-tool-output]");
+  return {
+    slips: out ? out.querySelectorAll(".slip").length : 0,
+    text: (out?.textContent || "").trim(),
+  };
+});
 assert(
-  ((await page.textContent("[data-tool-output]")) || "").trim() === "",
+  idle.slips === 0 && !/\d/.test(idle.text),
   "no slip before the first conversion",
-  "tool output empty at load",
+  `slips=${idle.slips}, output="${idle.text.slice(0, 60)}"`,
 );
 let out = await convertTo(page, "pte", "79", "ielts");
 assert(out.includes("8.0"), "pte 79 to ielts", out.includes("8.0") ? "slip shows 8.0" : "got " + out.slice(0, 70));
@@ -135,8 +142,21 @@ await page.selectOption('#converter select[data-tool-input="source-test"]', "pte
 await page.selectOption('#converter select[data-tool-input="target-test"]', "ielts");
 await page.fill('#converter input[data-tool-input="score"]', "95");
 await page.click("#converter button.primary");
-const errState = await page.evaluate(() => document.querySelector("[data-state]")?.getAttribute("data-state") || "none");
+// The conversion deliberately runs a ~500 ms "Converting…" busy state
+// (owner requests orq_rb8of5s1wc / orq_r1debtgj1n) before it settles,
+// so wait for a terminal state before reading data-state.
+await page.waitForFunction(
+  () => {
+    const s = document.querySelector("#converter")?.getAttribute("data-state") || "";
+    return s === "success" || s === "error";
+  },
+  null,
+  { timeout: 15000 },
+);
+const errState = await page.evaluate(() => document.querySelector("#converter")?.getAttribute("data-state") || "none");
 assert(errState === "error", "pte 95 refused with its range", "data-state=" + errState);
+const errText = ((await page.textContent("[data-tool-output]")) || "");
+assert(/between 10 and 90/.test(errText), "pte 95 refusal names the 10–90 range", errText.slice(0, 80));
 
 // Not ready: emptied score keeps the button's shape and says what is missing.
 await page.fill('#converter input[data-tool-input="score"]', "");

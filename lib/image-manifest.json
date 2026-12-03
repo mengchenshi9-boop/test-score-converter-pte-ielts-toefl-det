@@ -1,7 +1,7 @@
 {
   "/images/banner-exam-hall.jpg": {
-    "width": 3264,
-    "height": 2448,
+    "width": 2200,
+    "height": 1650,
     "variants": [
       {
         "src": "/images/derived/banner-exam-hall.w480.avif",

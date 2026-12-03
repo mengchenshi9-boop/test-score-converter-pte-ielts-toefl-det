@@ -45,7 +45,7 @@ export default function DetToIeltsPage({
             </div>
           </div>
           <div className="container doc-body">
-            <div className="doc-col">
+            <div className="doc-col narrow">
               <DocSections
                 sections={sections}
                 tables={{

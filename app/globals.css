@@ -217,6 +217,32 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
   table.data td::before, table.data tbody th::before { content: attr(data-label); color: var(--slip-muted); font-size: 13px; flex: none; }
 }
 
+/* Content tables rendered from the page copy (DocSections). A table whose
+   columns cannot shrink scrolls inside its own wrapper; on a phone it stacks
+   into labelled rows, the way table.data does on a slip. */
+.table-scroll { overflow-x: auto; }
+table.doc-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.doc-table caption { text-align: left; font-size: 13px; color: var(--slip-muted); padding: 12px 0 10px; }
+table.doc-table caption time { font-variant-numeric: tabular-nums; }
+table.doc-table th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--slip-muted);
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--slip-alt);
+}
+table.doc-table td { padding: 11px 12px; border-bottom: 1px solid var(--slip-alt); vertical-align: top; }
+table.doc-table tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 700px) {
+  table.doc-table thead { display: none; }
+  table.doc-table, table.doc-table caption, table.doc-table tbody, table.doc-table tr, table.doc-table td { display: block; width: 100%; }
+  table.doc-table tr { padding: 10px 0; border-bottom: 1px solid var(--slip-alt); }
+  table.doc-table tbody tr:last-child { border-bottom: 0; }
+  table.doc-table td { border: 0; padding: 3px 0; display: flex; justify-content: space-between; gap: 16px; }
+  table.doc-table td::before { content: attr(data-label); color: var(--slip-muted); font-size: 13px; flex: none; }
+}
+
 /* The four "what each test suits" panels. */
 .test-cards { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .test-cards li { background: var(--surface); border-radius: 14px; padding: 18px 20px; }
@@ -255,6 +281,7 @@ dl.faq dd { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 
 .contact-form .field + .field { margin-top: 14px; }
 .contact-form .primary { width: 100%; margin-top: 18px; }
 .contact-status { min-height: 24px; font-size: 15px; color: var(--slip-muted); margin: 12px 0 0; }
+.form-note { font-size: 14px; color: var(--slip-muted); margin: 10px 0 0; }
 .contact-status.ok { color: #2f6b4f; font-weight: 600; }
 .contact-status.bad { color: #8f2f2c; font-weight: 600; }
 .help-list { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: 14px; }
@@ -505,6 +532,12 @@ h1, h2, h3, .lede { text-wrap: balance; }
 /* The narrow reading column ("How to decide", the legal pages) sits centred
    instead of hugging the left edge. */
 .doc-col { max-width: 72ch; margin-inline: auto; }
+/* Owner line-width request (orq_r1dvt9912z, orq_r1rkssad2r: 45–75 chars per
+   line) and the reading-measure rule: the article body columns of the legal
+   and guide pages ran 92–103 characters at the shared 72ch measure. Their
+   body column takes .narrow; page stages, the compare page and the tool keep
+   the wide measure. */
+.doc-col.narrow { max-width: 50ch; }
 
 /* Comparison page: the four per-test cards scan as a 2x2 grid; the
    one-column override below 900px stands. */

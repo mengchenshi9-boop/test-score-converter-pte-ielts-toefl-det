@@ -75,6 +75,7 @@ const primary = {
   formSend: "Send message",
   formSending: "Sending…",
   formSent: "Message received. Thank you; we reply within two working days.",
+  formRetention: "We keep messages for up to 12 months and then delete them. Score inputs are never stored.",
   formMissing: "Add your email and a short message first.",
   formError: "That didn't go through. Check your connection and try again.",
 } satisfies Record<string, string>;

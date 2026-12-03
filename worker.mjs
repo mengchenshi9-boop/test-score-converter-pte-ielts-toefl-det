@@ -184,6 +184,13 @@ async function handleContact(request, env) {
       .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
       .bind(messageId(), path, JSON.stringify({ name, email, message }), new Date().toISOString())
       .run();
+    // Retention (P28, stated on the contact form and the privacy page): a
+    // message is kept 12 months, then deleted. Pruned on every insert so the
+    // stated period is what the store actually does, not a promise.
+    await env.DB
+      .prepare("DELETE FROM shipsite_contact_messages WHERE created_at < ?")
+      .bind(new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString())
+      .run();
     return jsonResponse({ ok: true });
   } catch (error) {
     console.error("contact-store-failed:", error && typeof error === "object" && "message" in error ? error.message : error);
