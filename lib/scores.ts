@@ -3,19 +3,31 @@
 // is the composition of two published tables, and the result slip names both
 // publishers and the date the tables were checked.
 //
-// Checked against the publishers' pages on 2026-11-28:
-// - Pearson plc, PTE Academic ↔ IELTS concordance report (2021), pearsonpte.com
-// - ETS, TOEFL iBT ↔ IELTS score comparison, ets.org — not re-verified against
-//   the original this round; results carry the honest pending-re-check line.
-//   TOEFL iBT left the 0–120 scale on 21 Jan 2026: ETS now scores 1–6 in 0.5
-//   steps and prints the comparable 0–120 value on score reports for a
-//   two-year transition (ets.org/toefl/score-users/ibt/compare-scores.html),
-//   so 0–120 is kept here as the labelled legacy scale, never as current.
-// - Duolingo, overall score comparison chart,
-//   englishtest.duolingo.com/test_takers/scores — re-read row by row on
-//   2026-11-28: IELTS 8.5–9 = DET 160, 8.0 = 140–150, 7.5 = 135–139,
-//   7.0 = 130–135, 6.5 = 120–125, 6.0 = 105–110, 5.5 = 100–105, 5.0 = 95–99,
-//   4.5 = 85–90, 4.0 = 80–85.
+// All three tables re-verified against the publishers' pages on 2026-12-03:
+// - Pearson plc, PTE Academic ↔ IELTS concordance (July 2025 update),
+//   pearsonpte.com/pte-academic/scoring/ — the published minimum per band:
+//   PTE 24 = IELTS 4.5, 31 = 5.0, 39 = 5.5, 47 = 6.0, 55 = 6.5, 63 = 7.0,
+//   71 = 7.5, 79 = 8.0, 86 = 8.5, 90 = 9.0. The superseded 2021 ranges are
+//   gone; Pearson publishes no minimum at all below IELTS 4.5 / PTE 24.
+// - ETS, TOEFL iBT ↔ IELTS score comparison,
+//   ets.org/toefl/score-users/ibt/compare-scores.html — ETS compares IELTS
+//   bands to the TOEFL total on the current 1–6 scale (9.0, 8.5 and 8.0 all
+//   read TOEFL 6; 7.5 = 5.5; 7.0 = 5; 6.5 = 4.5; 6.0 = 4; 5.5 = 3.5;
+//   5.0 = 2.5; 4.5 = 2; 4.0 = 1.5) and publishes the comparable 0–120 range
+//   of every 1–6 total (6 = 114+, 5.5 = 107+, 5 = 95+, 4.5 = 86+, 4 = 72+,
+//   3.5 = 58+, 3 = 44+, 2.5 = 34+, 2 = 24+, 1.5 = 12+). The 0–120 rows below
+//   compose those two tables, so a 0–120 score always reads through the
+//   current scale. TOEFL iBT left the 0–120 scale on 21 Jan 2026 and reports
+//   the comparable 0–120 value during a two-year transition, so 0–120 stays
+//   the labelled legacy scale, never current. ETS also states it has not
+//   conducted a score concordance study with the Duolingo English Test.
+// - Duolingo, overall score comparison chart, englishtest.duolingo.com/scores
+//   — measured row by row from the rendered chart on 2026-12-03 (22 DET tick
+//   rows, 160 down by 5 to 60, then one 10–55 bucket; each IELTS label spans
+//   whole tick rows): IELTS 8.5–9 = DET 160, 8.0 = 150–155, 7.5 = 140–145,
+//   7.0 = 130–135, 6.5 = 120–125, 6.0 = 105–115, 5.5 = 95–100, 5.0 = 80–90,
+//   4.5 = 65–75, 4.0 = 60, and DET 10–55 is one "below IELTS 4" bucket. Real
+//   DET scores are multiples of 5, so every mapped DET value lands in a row.
 
 export type TestId = "pte" | "ielts" | "toefl" | "det";
 
@@ -41,7 +53,7 @@ export interface TestScale {
   recheck: boolean; // true when this table could not be re-verified this round
 }
 
-export const CHECKED_ON = "2026-11-28";
+export const CHECKED_ON = "2026-12-03";
 
 export const SCALES: Record<TestId, TestScale> = {
   pte: {
@@ -51,9 +63,9 @@ export const SCALES: Record<TestId, TestScale> = {
     max: 90,
     decimals: 0,
     granularity: 1,
-    tableStartsAt: 42,
+    tableStartsAt: 24,
     publisher: "Pearson plc",
-    sourceUrl: "https://www.pearsonpte.com/",
+    sourceUrl: "https://www.pearsonpte.com/pte-academic/scoring/",
     sourceLinkLabel: "pearsonpte.com",
     recheck: false,
   },
@@ -77,12 +89,12 @@ export const SCALES: Record<TestId, TestScale> = {
     max: 120,
     decimals: 0,
     granularity: 1,
-    tableStartsAt: 31,
+    tableStartsAt: 12,
     publisher: "ETS",
-    sourceUrl: "https://www.ets.org/toefl.html",
+    sourceUrl: "https://www.ets.org/toefl/score-users/ibt/compare-scores.html",
     sourceLinkLabel: "ets.org",
     scaleTag: "pre-2026 scale",
-    recheck: true,
+    recheck: false,
   },
   det: {
     id: "det",
@@ -91,11 +103,14 @@ export const SCALES: Record<TestId, TestScale> = {
     max: 160,
     decimals: 0,
     granularity: 5,
-    tableStartsAt: 90,
+    // Duolingo's chart covers DET 10–160, but its rows below band 4 are one
+    // bucket ("below IELTS 4", DET 10–55): no per-score equivalent exists
+    // there, so conversions start at the band-4 row, DET 60.
+    tableStartsAt: 60,
     publisher: "Duolingo",
-    sourceUrl: "https://englishtest.duolingo.com/",
+    sourceUrl: "https://englishtest.duolingo.com/scores",
     sourceLinkLabel: "englishtest.duolingo.com",
-    recheck: true,
+    recheck: false,
   },
 };
 
@@ -107,18 +122,22 @@ export const TEST_ORDER: TestId[] = ["pte", "ielts", "toefl", "det"];
  * against, the conservative side of the table.
  */
 export const BANDS: Record<TestId, BandRow[]> = {
-  // Pearson plc concordance report (2021), pearsonpte.com
+  // Pearson plc PTE Academic ↔ IELTS concordance, July 2025 update — the
+  // published minimum per band (4.5 = 24, 5.0 = 31, 5.5 = 39, 6.0 = 47,
+  // 6.5 = 55, 7.0 = 63, 7.5 = 71, 8.0 = 79, 8.5 = 86, 9.0 = 90). Each row
+  // fills the gap to the next minimum; below PTE 24 Pearson publishes no
+  // minimum at all, so nothing maps there.
   pte: [
-    { band: 9.0, low: 89, high: 90 },
-    { band: 8.5, low: 84, high: 88 },
-    { band: 8.0, low: 78, high: 83 },
-    { band: 7.5, low: 73, high: 77 },
-    { band: 7.0, low: 65, high: 72 },
-    { band: 6.5, low: 58, high: 64 },
-    { band: 6.0, low: 50, high: 57 },
-    { band: 5.5, low: 47, high: 48 },
-    { band: 5.0, low: 43, high: 45 },
-    { band: 4.5, low: 42, high: 43 },
+    { band: 9.0, low: 90, high: 90 },
+    { band: 8.5, low: 86, high: 89 },
+    { band: 8.0, low: 79, high: 85 },
+    { band: 7.5, low: 71, high: 78 },
+    { band: 7.0, low: 63, high: 70 },
+    { band: 6.5, low: 55, high: 62 },
+    { band: 6.0, low: 47, high: 54 },
+    { band: 5.5, low: 39, high: 46 },
+    { band: 5.0, low: 31, high: 38 },
+    { band: 4.5, low: 24, high: 30 },
   ],
   // A pivot by definition; kept so the ruler can draw the band interval.
   ielts: [
@@ -134,40 +153,48 @@ export const BANDS: Record<TestId, BandRow[]> = {
     { band: 4.5, low: 4.25, high: 4.75 },
     { band: 4.0, low: 3.75, high: 4.25 },
   ],
-  // ETS score comparison, ets.org
+  // ETS score comparison, ets.org/toefl/score-users/ibt/compare-scores.html
+  // (read 2026-12-03): IELTS band → TOEFL total on the current 1–6 scale,
+  // then that total's comparable 0–120 range. Where the 1–6 table maps
+  // several IELTS bands to one total (9.0, 8.5 and 8.0 all read TOEFL 6),
+  // the 0–120 rows repeat the range; reading a TOEFL score back through them
+  // takes the lowest band the table allows, the conservative read.
   toefl: [
-    { band: 9.0, low: 118, high: 120 },
-    { band: 8.5, low: 115, high: 117 },
-    { band: 8.0, low: 110, high: 114 },
-    { band: 7.5, low: 102, high: 109 },
-    { band: 7.0, low: 94, high: 101 },
-    { band: 6.5, low: 79, high: 93 },
-    { band: 6.0, low: 60, high: 78 },
-    { band: 5.5, low: 46, high: 59 },
-    { band: 5.0, low: 35, high: 45 },
-    { band: 4.5, low: 32, high: 34 },
-    { band: 4.0, low: 31, high: 31 },
+    { band: 9.0, low: 114, high: 120 },
+    { band: 8.5, low: 114, high: 120 },
+    { band: 8.0, low: 114, high: 120 },
+    { band: 7.5, low: 107, high: 113 },
+    { band: 7.0, low: 95, high: 106 },
+    { band: 6.5, low: 86, high: 94 },
+    { band: 6.0, low: 72, high: 85 },
+    { band: 5.5, low: 58, high: 71 },
+    { band: 5.0, low: 34, high: 43 },
+    { band: 4.5, low: 24, high: 33 },
+    { band: 4.0, low: 12, high: 23 },
   ],
-  // Duolingo overall score comparison chart, englishtest.duolingo.com —
-  // re-read row by row on 2026-11-28. The chart's top label spans IELTS
-  // 8.5–9 at 160; both rows carry it, and a DET 160 source takes the lower
-  // band (8.5), the conservative read.
+  // Duolingo overall score comparison chart, englishtest.duolingo.com/scores
+  // — measured row by row from the rendered chart on 2026-12-03 (each band
+  // label spans whole 5-point DET tick rows). The chart's top label spans
+  // IELTS 8.5–9 at 160; both rows carry it, and a DET 160 source takes the
+  // lower band (8.5), the conservative read. DET 10–55 is the chart's one
+  // "below IELTS 4" bucket: no per-score row exists there, so nothing maps
+  // below DET 60.
   det: [
     { band: 9.0, low: 160, high: 160 },
     { band: 8.5, low: 160, high: 160 },
-    { band: 8.0, low: 140, high: 150 },
-    { band: 7.5, low: 135, high: 139 },
+    { band: 8.0, low: 150, high: 155 },
+    { band: 7.5, low: 140, high: 145 },
     { band: 7.0, low: 130, high: 135 },
     { band: 6.5, low: 120, high: 125 },
-    { band: 6.0, low: 105, high: 110 },
-    { band: 5.5, low: 100, high: 105 },
-    { band: 5.0, low: 95, high: 99 },
-    { band: 4.5, low: 85, high: 90 },
-    { band: 4.0, low: 80, high: 85 },
+    { band: 6.0, low: 105, high: 115 },
+    { band: 5.5, low: 95, high: 100 },
+    { band: 5.0, low: 80, high: 90 },
+    { band: 4.5, low: 65, high: 75 },
+    { band: 4.0, low: 60, high: 60 },
   ],
 };
 
-export type ConversionFailReason = "format" | "range" | "below-table";
+export type ConversionFailReason = "format" | "range" | "below-table" | "same";
 
 export interface ConversionFail {
   ok: false;
@@ -266,6 +293,12 @@ export function convert(sourceId: TestId, rawScore: string, targetId: TestId): C
   const sources = buildSources(source, target);
   const failContext = { sources, from: source.id, to: target.id };
 
+  // The two slots must hold different tests: converting a score onto its own
+  // scale is not a conversion, and silently swapping a slot around (the old
+  // behaviour) read the visitor's score against a test they never chose.
+  if (sourceId === targetId) {
+    return fail("same", source, failContext);
+  }
   const parsed = Number.parseFloat(rawScore.trim().replace(",", "."));
   if (!Number.isFinite(parsed)) {
     return fail("format", source, failContext);
@@ -297,6 +330,12 @@ export function convert(sourceId: TestId, rawScore: string, targetId: TestId): C
     value = pivot;
   } else {
     if (!targetBand) {
+      if (sourceId === "ielts") {
+        // An IELTS source below the target table's first published row: cite
+        // the score's own test and the band that table starts at.
+        const first = Math.min(...BANDS[targetId].map((row) => row.band));
+        return fail("below-table", source, { ...failContext, floor: first });
+      }
       return fail("below-table", target, failContext);
     }
     value = targetBand.low;

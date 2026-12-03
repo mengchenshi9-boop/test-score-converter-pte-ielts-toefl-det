@@ -3,9 +3,11 @@
 // stay monotone across each published table, snap IELTS to half bands, and
 // round-trip through the snapped band within one band's width. Scores the
 // publishers' tables do not cover must be refused honestly, never invented:
-// Pearson's concordance starts at PTE 42 (band 4.5), Duolingo's chart at
-// DET 90 (band 5.0) — so a below-floor input answers with the refusal, and
-// this script counts a refusal as a refusal, not as a number.
+// Pearson's July 2025 concordance starts at PTE 24 (band 4.5), and
+// Duolingo's chart, which covers DET 10–160, has per-score rows only down to
+// DET 60 (IELTS 4.0) — 10–55 is its one "below IELTS 4" bucket — so a
+// below-floor input answers with the refusal, and this script counts a
+// refusal as a refusal, not as a number.
 // verify_live runs this with SHIPSITE_URL set to the deployed origin.
 import { chromium } from "playwright";
 
@@ -57,16 +59,17 @@ for (const r of rows) {
   line(`tool agrees with displayed row ${r.span[0]}-${r.span[1]}`, got.ok && got.value === r.band, got.value, "IELTS", `row band ${r.band}`);
 }
 
-// 2. Honest refusal below Pearson's table, then monotone across it.
-for (const p of [30, 36, 41]) {
+// 2. Honest refusal below Pearson's July 2025 table (PTE 24), then monotone
+//    across it.
+for (const p of [12, 18, 23]) {
   const r = await conv("pte", p, "ielts");
-  line(`pte ${p} refused below the table (floor 42)`, !r.ok && r.out.includes("42"), r.ok ? r.value : "refused", "", r.out.slice(0, 60));
+  line(`pte ${p} refused below the table (floor 24)`, !r.ok && r.out.includes("24"), r.ok ? r.value : "refused", "", r.out.slice(0, 60));
 }
 let prev = -1;
 let mono = true;
 let snapOk = true;
 let inRange = true;
-for (let p = 42; p <= 90; p += 2) {
+for (let p = 24; p <= 90; p += 2) {
   const g = await conv("pte", p, "ielts");
   if (!g.ok || g.value === null) {
     mono = false;
@@ -78,13 +81,13 @@ for (let p = 42; p <= 90; p += 2) {
   if (g.value < 0 || g.value > 9) inRange = false;
   prev = g.value;
 }
-line("pte to ielts monotone over 42..90", mono, prev, "IELTS", "the table's covered range, inputs every 2 points");
+line("pte to ielts monotone over 24..90", mono, prev, "IELTS", "the table's covered range, inputs every 2 points");
 line("ielts results snap to half bands", snapOk, 0.5, "band", "every result a multiple of 0.5");
 line("ielts results within 0..9", inRange, 9, "band", "");
 
 // 3. Round trip through the snapped band drifts at most one band's width —
-//    the return leg reads the band's published low end, and the widest
-//    published PTE band spans 8 points (IELTS 6.0 = PTE 50-57).
+//    the return leg reads the band's published minimum, and the widest
+//    published PTE band spans 8 points (IELTS 8.0 = PTE 79-85).
 let rtMax = 0;
 for (const p of [43, 50, 57, 63, 68, 72, 79, 84, 89]) {
   const b = await conv("pte", p, "ielts");
@@ -119,7 +122,8 @@ line("ielts to pte monotone over 4.5..9.0", rmono, prevB, "PTE", "");
 line("pte results within 10..90", rin, 90, "PTE", "");
 
 // 5. The other scales: whole numbers inside their published ranges, monotone;
-//    Duolingo's floor (band 5.0) refuses what its chart does not cover.
+//    PTE 42 sits in band 5.5, so it converts onto Duolingo's published row
+//    for 5.5 (DET 95-100) — the floor that used to refuse it was wrong.
 const t = [];
 for (const p of [42, 45, 58, 70, 79, 86]) t.push(await conv("pte", p, "toefl"));
 line(
@@ -140,14 +144,33 @@ line(
   "DET",
   d.map((v) => (v.ok ? v.value : "refused")).join(","),
 );
-const dFloor = await conv("pte", 42, "det");
+const d42 = await conv("pte", 42, "det");
 line(
-  "pte 42 (band 4.5) refused below Duolingo's floor",
-  !dFloor.ok && dFloor.out.length > 0,
-  dFloor.ok ? dFloor.value : "refused",
-  "",
-  dFloor.out.slice(0, 60),
+  "pte 42 (band 5.5) converts onto Duolingo's published row (95-100)",
+  d42.ok && d42.value === 95,
+  d42.ok ? d42.value : "refused",
+  "DET",
+  d42.out.slice(0, 60),
 );
+
+// Duolingo's chart buckets DET 10–55 as "below IELTS 4": no per-score rows,
+// so those inputs refuse honestly while 60–160 all map.
+for (const v of [15, 40, 55]) {
+  const r = await conv("det", v, "ielts");
+  line(`det ${v} (below band 4.0) refused`, !r.ok && r.out.length > 0, r.ok ? r.value : "refused", "", r.out.slice(0, 60));
+}
+let prevD = -1;
+let dmono = true;
+for (let v = 60; v <= 160; v += 5) {
+  const g = await conv("det", v, "ielts");
+  if (!g.ok || g.value === null) {
+    dmono = false;
+    continue;
+  }
+  if (g.value < prevD) dmono = false;
+  prevD = g.value;
+}
+line("det to ielts monotone over 60..160", dmono, prevD, "IELTS", "the chart's per-score rows, inputs every 5 points");
 
 await browser.close();
 console.log(failed === 0 ? "MEASURE-ALL ok" : "MEASURE-ALL failed " + failed);

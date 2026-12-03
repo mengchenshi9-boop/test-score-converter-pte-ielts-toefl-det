@@ -1,9 +1,10 @@
 // The comparison page: decide between the four tests quickly and with
-// confidence. Scannable first: the scales table on a slip, each test row
-// linked to its publisher so the checked date has its sources beside it. Then
-// one honest difference per test (one row each, so every item scans), then the
-// deciding order as plain numbered steps, then the questions. The way back to
-// the converter is the opening's primary button.
+// confidence. Scannable first: the scales-and-acceptance table on a slip, each
+// test row linked to its publisher so the checked date has its sources beside
+// it. Then one honest difference per test (one row each, so every item scans),
+// then OET's own benchmarking table — the official OET ↔ IELTS conversion —
+// then the deciding order as plain numbered steps, then the questions. The way
+// back to the converter is the opening's primary button.
 
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { Photo } from "./Photo";
@@ -26,7 +27,10 @@ type Section = {
 };
 
 function CompareSection({ section }: { section: Section }) {
-  if (section.id === "at-a-glance" && section.table) {
+  // Any section that carries a table gets the same slip-styled table card:
+  // the scales-and-acceptance table at the top and OET's benchmarking table
+  // further down.
+  if (section.table) {
     const table = section.table;
     return (
       <section className="band" id={section.id}>

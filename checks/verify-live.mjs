@@ -74,26 +74,57 @@ for (const route of ROUTES) {
   assert(res && res.ok(), "route " + route, "status " + (res ? res.status() : "none"));
 }
 
-// The five acceptance moments of the converter.
+// The five acceptance moments of the converter — and the two owner decisions
+// that bound how it may open and behave (run_f9d91acf-a0e): a fresh page ships
+// the converter idle (empty score, no slip), and picking the same test in both
+// slots never rewrites a select around the visitor.
 await page.goto(BASE + "/", { waitUntil: "networkidle" });
+assert(
+  (await page.getAttribute("#converter", "data-state")) === "idle",
+  "converter ships idle",
+  "data-state at first paint",
+);
+assert(
+  (await page.inputValue("#cv-score")) === "",
+  "score field ships empty",
+  "no prefilled score",
+);
+assert(
+  ((await page.textContent("[data-tool-output]")) || "").trim() === "",
+  "no slip before the first conversion",
+  "tool output empty at load",
+);
 let out = await convertTo(page, "pte", "79", "ielts");
 assert(out.includes("8.0"), "pte 79 to ielts", out.includes("8.0") ? "slip shows 8.0" : "got " + out.slice(0, 70));
 const srcHref = await page.getAttribute('[data-tool-output] a[href*="pearsonpte.com"]', "href").catch(() => null);
 assert(!!srcHref, "result names its official source", String(srcHref).slice(0, 60));
 
 out = await convertTo(page, "ielts", "7", "pte");
-assert(/(^|\D)65(\D|$)/.test(out), "ielts 7 to pte", "slip: " + out.slice(0, 60));
+// Pearson's July 2025 concordance: IELTS 7.0's minimum is PTE 63
+// (pearsonpte.com/pte-academic/scoring/, read 2026-12-03).
+assert(/(^|\D)63(\D|$)/.test(out), "ielts 7 to pte", "slip: " + out.slice(0, 60));
 
 out = await convertTo(page, "toefl", "100", "ielts");
 assert(out.includes("7.0"), "toefl 100 to ielts", "slip: " + out.slice(0, 60));
-assert(/re-?check/i.test(out), "recheck note shows on TOEFL results", "pending re-check visible");
+assert(out.includes("checked 2026-12-03"), "TOEFL result carries the checked date", "checked 2026-12-03 visible");
 
 out = await convertTo(page, "det", "120", "pte");
 // DET 120 sits in the published band 6.5 (120–125) on Duolingo's own
-// comparison chart (owner decision 2026-11-28, after QA found the old
-// 7.0/65 mapping one half-band high); the 6.5 row of the Pearson table
-// the engine cites starts at 58.
-assert(/(^|\D)58(\D|$)/.test(out), "det 120 to pte", "slip: " + out.slice(0, 60));
+// comparison chart (measured row by row 2026-12-03); IELTS 6.5's minimum
+// under Pearson's July 2025 concordance is PTE 55.
+assert(/(^|\D)55(\D|$)/.test(out), "det 120 to pte", "slip: " + out.slice(0, 60));
+
+// Same test in both slots: both selects keep what the visitor picked, the
+// typed score is kept, and the refusal says why (no silent rewrite).
+await page.selectOption('#converter select[data-tool-input="source-test"]', "pte");
+const sameSrc = await page.inputValue('#converter select[data-tool-input="source-test"]');
+const sameTgt = await page.inputValue('#converter select[data-tool-input="target-test"]');
+assert(sameSrc === "pte" && sameTgt === "pte", "same-test keeps both selects", `source ${sameSrc}, target ${sameTgt}`);
+await page.waitForFunction(() => document.querySelector("#converter")?.getAttribute("data-state") === "error", null, { timeout: 10000 });
+const sameOut = (await page.textContent("[data-tool-output]")) || "";
+assert(/different tests/i.test(sameOut), "same-test refused with guidance", "slip: " + sameOut.slice(0, 70));
+const keptScore = await page.inputValue("#cv-score");
+assert(keptScore === "120", "same-test keeps the entered score", `score still ${keptScore}`);
 
 // Out of range: refused with the scale, state says error.
 // (The walk arrived from a DET conversion — put the PTE pair back first.)
@@ -195,6 +226,7 @@ for (const route of ROUTES) {
 assert(overflow.length === 0, "no overflow at 390", overflow.join("; ") || "every route within 390");
 
 await ppage.goto(BASE + "/", { waitUntil: "networkidle" });
+await ppage.fill('#converter input[data-tool-input="score"]', "79");
 await ppage.click("#converter button.primary");
 await ppage.waitForFunction(() => /8\.0/.test(document.querySelector("[data-tool-output]")?.textContent || ""), null, { timeout: 10000 });
 const ph = await ppage.evaluate(() => {

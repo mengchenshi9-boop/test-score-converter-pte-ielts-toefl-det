@@ -1,81 +1,49 @@
 {
-  "title": "IELTS vs PTE vs TOEFL vs Duolingo: Which English Test?",
-  "description": "Compare IELTS, PTE Academic, TOEFL iBT and the Duolingo English Test: scales, what each suits, and how to convert a score you already have.",
+  "title": "IELTS vs PTE vs OET vs TOEFL: Which English Test?",
+  "description": "IELTS, PTE Academic, OET and TOEFL iBT compared: score scales, who accepts each, and how to convert a score you already have.",
   "h1": "Which English test should you take?",
-  "heroText": "The test you take is usually decided for you: the institution you are applying to names the tests it accepts and the minimum score on each. What you can choose is which of the accepted tests fits your situation best. Here is the short version of how they differ.",
+  "heroText": "Four accepted tests, four score scales, one decision. Compare how each test scores and is accepted, then convert a score you already have.",
   "ctas": [
-    {
-      "label": "Convert a score you already have",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "Privacy",
-      "href": "/privacy/",
-      "primary": false
-    },
-    {
-      "label": "Terms",
-      "href": "/terms/",
-      "primary": false
-    }
+    { "label": "Convert a score you already have", "href": "/" },
+    { "label": "Privacy", "href": "/privacy/" },
+    { "label": "Terms", "href": "/terms/" }
   ],
   "sections": [
     {
       "id": "at-a-glance",
       "title": "The four tests at a glance",
-      "body": "Each test scores on its own scale, which is why a converter exists at all. The scales below are the published ones; the Duolingo English Test scores on a 10–160 scale, and TOEFL iBT on the 0–120 scale it used before January 2026 — ETS has since moved it to 1–6 in half-point steps, with the comparable 0–120 value still printed on score reports during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)).",
+      "body": "Each test scores on its own scale, which is why a converter exists at all. The scales below are the published ones; OET reports each of its four sub-tests separately, on a 0–500 scale in ten-point increments, and TOEFL iBT on the 0–120 scale it used before January 2026 — ETS has since moved it to 1–6 in half-point steps, with the comparable 0–120 value still printed on score reports during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)).",
       "table": {
-        "caption": "The published scales",
-        "columns": [
-          "Test",
-          "Score scale",
-          "Who publishes it"
-        ],
+        "caption": "The published scales, and who accepts each test",
+        "columns": ["Test", "Score scale", "Who accepts it"],
         "rows": [
           {
-            "cells": [
-              "PTE Academic",
-              "10–90",
-              "Published by Pearson."
-            ],
-            "status": "working",
-            "recordKey": "test-pte-academic",
-            "evidenceRefs": [
-              "ev_021"
-            ],
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://www.pearsonpte.com/scoreguide"
-          },
-          {
-            "cells": [
-              "IELTS",
-              "0–9 band scores",
-              "Published by the British Council, IDP and Cambridge."
-            ],
+            "cells": ["IELTS", "0–9 band scores (half bands)", "Accepted by thousands of employers, professional associations, governments and educational institutions worldwide — IELTS's own directory lists them."],
             "status": "working",
             "recordKey": "test-ielts",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://www.ielts.org/"
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://ielts.org/take-a-test/why-choose-ielts/who-accepts-ielts"
           },
           {
-            "cells": [
-              "TOEFL iBT",
-              "0–120 (pre-2026 scale)",
-              "Published by ETS."
-            ],
-            "sourceUrl": "https://www.ets.org/toefl/score-users/ibt/compare-scores.html"
+            "cells": ["PTE Academic", "10–90", "Accepted by 4,000+ institutions worldwide, including Ivy League and Russell Group universities; the UK, Australian, Canadian and New Zealand governments also accept it for visas."],
+            "status": "working",
+            "recordKey": "test-pte-academic",
+            "evidenceRefs": ["ev_021"],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://www.pearsonpte.com/"
           },
           {
-            "cells": [
-              "Duolingo English Test",
-              "10–160",
-              "Published by Duolingo."
-            ],
-            "sourceUrl": "https://englishtest.duolingo.com/"
+            "cells": ["OET", "0–500 per sub-test (grades A–E)", "Accepted by 400+ healthcare organisations — regulators, councils and government health departments; the health-sector test, not a general university test."],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://oet.com/discover/who-recognises-oet"
+          },
+          {
+            "cells": ["TOEFL iBT", "0–120 (pre-2026 scale)", "Accepted by 13,500+ institutions across 160+ countries, with the deepest acceptance history among United States universities."],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://www.ets.org/toefl/test-takers.html"
           }
         ],
-        "lastCheckedAt": "2026-11-28"
+        "lastCheckedAt": "2026-12-03"
       }
     },
     {
@@ -84,33 +52,53 @@
       "body": "The honest differences that usually decide it:",
       "items": [
         {
-          "title": "PTE Academic",
-          "body": "Fully computer-based and machine-scored, on a 10–90 scale. Often chosen by applicants who want results quickly and prefer speaking into a microphone to a face-to-face examiner."
-        },
-        {
           "title": "IELTS",
           "body": "Band scores from 0 to 9, with a paper or computer option. Jointly owned by the British Council, IDP and Cambridge. Its speaking test is a live conversation."
         },
         {
-          "title": "TOEFL iBT",
-          "body": "Scored on a 0–120 scale until 21 January 2026, when ETS moved it to 1–6 in half-point steps; score reports keep the comparable 0–120 value during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)). A long-standing standard for United States universities, entirely computer-based, with recorded speaking responses."
+          "title": "PTE Academic",
+          "body": "Fully computer-based and machine-scored, on a 10–90 scale. Often chosen by applicants who want results quickly and prefer speaking into a microphone to a face-to-face examiner."
         },
         {
-          "title": "Duolingo English Test",
-          "body": "Scored from 10 to 160 and taken online from home, which keeps the cost and logistics down. Acceptance is broader than it used to be, but always check the institution's list first."
+          "title": "OET",
+          "body": "Built for the healthcare sector: the writing and speaking tasks are clinical scenarios, and each sub-test is scored 0–500 in ten-point increments with grades A (450–500) down to E (0–90). Its acceptors are healthcare regulators and councils rather than universities at large, so check your registering body's list before you book ([OET](https://oet.com/test/oet/results-and-scoring))."
+        },
+        {
+          "title": "TOEFL iBT",
+          "body": "ETS's test, computer-based, with a long acceptance history among United States universities. Scored 0–120 through January 2026, now moving to a 1–6 scale with the comparable 0–120 value printed on score reports ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html))."
         }
       ]
     },
     {
+      "id": "how-to-convert",
+      "title": "How a score converts between them",
+      "body": "Every published comparison runs through the IELTS band scale: Pearson publishes PTE Academic ↔ IELTS (July 2025 update), ETS publishes TOEFL iBT ↔ IELTS, Duolingo publishes its overall chart against IELTS, and OET publishes its own benchmarking table, below. There is no direct official table for the other pairs — PTE ↔ OET, TOEFL ↔ OET, TOEFL ↔ Duolingo — so a conversion there reads across two published tables and carries wider error bars: treat it as indicative and confirm with the institution. The [converter on our home page](/) covers IELTS, PTE Academic, TOEFL iBT and the Duolingo English Test; for OET, match your grade against the table, which OET publishes on its results page ([OET](https://oet.com/test/oet/results-and-scoring)).",
+      "table": {
+        "caption": "OET's official benchmarking against IELTS",
+        "columns": ["OET grade", "OET score range", "IELTS equivalent"],
+        "rows": [
+          { "cells": ["A", "450–500", "8.0–9.0"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" },
+          { "cells": ["B", "400–440", "7.5"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" },
+          { "cells": ["B", "350–390", "7.0"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" },
+          { "cells": ["C+", "300–340", "6.5"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" },
+          { "cells": ["C", "250–290", "6.0"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" },
+          { "cells": ["C", "200–240", "5.5"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" },
+          { "cells": ["D", "100–190", "below 5.5"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" },
+          { "cells": ["E", "0–90", "below 5.5"], "observedAt": "2026-12-03", "sourceUrl": "https://oet.com/test/oet/results-and-scoring" }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      }
+    },
+    {
       "id": "how-to-choose",
       "title": "How to decide",
-      "body": "Work in this order: check which tests your institution accepts and what minimum it sets on each; among the accepted ones, pick the format that plays to your strengths — speaking to a person versus a microphone, home versus test centre; then prepare once and sit that test. Do not pick a test on rumour about difficulty: no ranking holds across every candidate. Once you have a result on one scale and your application asks for another, [convert it on the home page](/). Questions the comparison above does not answer go to [our contact page](/contact/)."
+      "body": "Work in this order: check which tests your institution or registering body accepts and what minimum it sets on each; among the accepted ones, pick the format that plays to your strengths — speaking to a person versus a microphone, home versus test centre; then prepare once and sit that test. Do not pick a test on rumour about difficulty: no ranking holds across every candidate. Once you have a result on one scale and your application asks for another, [convert it on the home page](/). Questions the comparison above does not answer go to [our contact page](/contact/)."
     }
   ],
   "faq": [
     {
       "question": "Do universities accept all four tests?",
-      "answer": "All four are widely accepted, but acceptance is decided institution by institution: each university or visa authority publishes the tests it takes and the minimum score on each. Check that list before you book, because a test your school does not accept cannot be fixed by a conversion."
+      "answer": "Not in one sense: IELTS, PTE Academic and TOEFL iBT are accepted across thousands of universities worldwide, while OET's acceptors are mostly healthcare regulators, councils and health departments — a general degree programme rarely lists it. Whatever the test, acceptance is decided institution by institution: each university or visa authority publishes the tests it takes and the minimum score on each. Check that list before you book, because a test your school does not accept cannot be fixed by a conversion."
     },
     {
       "question": "Which test is the easiest?",
@@ -118,7 +106,7 @@
     },
     {
       "question": "I already have a score. How do I compare it with another test's scale?",
-      "answer": "Convert it. The converter on our home page maps a score between PTE Academic, IELTS, TOEFL iBT and the Duolingo English Test and shows the official source behind each number."
+      "answer": "Convert it. The converter on our home page maps a score between PTE Academic, IELTS, TOEFL iBT and the Duolingo English Test and shows the official source behind each number. For OET, match your grade against the benchmarking table above."
     },
     {
       "question": "Can I use two scores from different tests in one application?",
@@ -130,37 +118,16 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "IELTS vs PTE vs TOEFL vs Duolingo: Which English Test?",
-        "about": [
-          "IELTS",
-          "PTE Academic",
-          "TOEFL iBT",
-          "Duolingo English Test"
-        ],
-        "author": {
-          "@type": "Organization",
-          "name": "Pte to Ielts Converter"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Pte to Ielts Converter"
-        }
+        "headline": "IELTS vs PTE vs OET vs TOEFL: Which English Test?",
+        "about": ["IELTS", "PTE Academic", "OET", "TOEFL iBT"],
+        "author": { "@type": "Organization", "name": "Pte to Ielts Converter" },
+        "publisher": { "@type": "Organization", "name": "Pte to Ielts Converter" }
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Which Test?",
-            "item": "https://site.example/ielts-vs-pte-vs-oet-vs-toefl/"
-          }
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://site.example/" },
+          { "@type": "ListItem", "position": 2, "name": "IELTS vs PTE vs OET vs TOEFL", "item": "https://site.example/ielts-vs-pte-vs-oet-vs-toefl/" }
         ]
       }
     ]

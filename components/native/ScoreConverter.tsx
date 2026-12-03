@@ -23,9 +23,10 @@ import {
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/track";
 
-// Every input opens filled with the first acceptance sample's values, so the
-// opening example runs on the first click of the button.
-const OPENING = { source: "pte", score: "79", target: "ielts" } as const;
+// The converter ships idle: an empty score field, no prefilled number, and no
+// slip before the visitor presses Convert (owner decision, run_f9d91acf-a0e —
+// a server-rendered success slip presented a result the visitor never asked
+// for, and it broke the site's own checks that read the initial state).
 
 function fmtValue(value: number, decimals: number): string {
   return decimals > 0 ? value.toFixed(1) : String(Math.round(value));
@@ -154,7 +155,9 @@ function FailView({ f, t }: { f: ConversionFail; t: UiStrings }) {
       ? t.errFormat
       : f.reason === "range"
         ? formatMessage(t.errRange, { name: f.name, min: f.min, max: f.max })
-        : formatMessage(t.errBelowTable, { name: f.name, floor: f.floor });
+        : f.reason === "same"
+          ? t.errSameTest
+          : formatMessage(t.errBelowTable, { name: f.name, floor: f.floor });
   return (
     <div className="slip">
       <p className="err" role="alert">
@@ -181,25 +184,19 @@ function FailView({ f, t }: { f: ConversionFail; t: UiStrings }) {
 }
 
 export default function ScoreConverter({ t }: { t: UiStrings }) {
-  const [sourceTest, setSourceTest] = useState<TestId>(OPENING.source);
-  const [score, setScore] = useState<string>(OPENING.score);
-  const [targetTest, setTargetTest] = useState<TestId>(OPENING.target);
-  // The slip always answers the inputs on screen: the opening defaults are
-  // converted before the first paint (pure published data, the same answer on
-  // server and client), and every later change recomputes in place — whatever
-  // convert() returns, a result or its own rejection, is the terminal state
-  // shown. Only an empty score field has no answer; the slip stands down then.
+  const [sourceTest, setSourceTest] = useState<TestId>("pte");
+  const [score, setScore] = useState<string>("");
+  const [targetTest, setTargetTest] = useState<TestId>("ielts");
+  // The slip always answers the inputs on screen: every change recomputes in
+  // place — whatever convert() returns, a result or its own rejection, is the
+  // terminal state shown. Only an empty score field has no answer; the slip
+  // stands down then, which is the state a fresh page ships in.
   type Answer = { r: Conversion; source: TestId; score: string; target: TestId };
-  const [answer, setAnswer] = useState<Answer | null>(() => {
-    const r = convert(OPENING.source, OPENING.score, OPENING.target);
-    return { r, source: OPENING.source, score: OPENING.score, target: OPENING.target };
-  });
+  const [answer, setAnswer] = useState<Answer | null>(null);
   const [nudged, setNudged] = useState(false);
-  // Whether the visitor has typed a score of their own. While the field still
-  // holds the number the page opened with, a scale move that turns it into an
-  // out-of-range answer stands the slip down instead of showing the rejection:
-  // the visitor has not chosen that number, so the slip waits for their input.
-  // Once they have typed, every answer — result or rejection — is terminal.
+  // Whether the visitor has typed a score of their own (the field ships
+  // empty, so the stand-down path below is for safety only). Once they have
+  // typed, every answer — result or rejection — is terminal.
   const [scoreTouched, setScoreTouched] = useState(false);
   const scoreRef = useRef<HTMLInputElement>(null);
 
@@ -207,14 +204,14 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   const state: "idle" | "success" | "error" =
     answer === null ? "idle" : answer.r.ok ? "success" : "error";
 
-  // The two scales are always different: picking the one already in the
-  // other slot swaps them, so no dead "PTE → PTE" choice ever sits there.
+  // Both slots keep exactly what the visitor picked, including a same-test
+  // pair: convert() refuses it with the guidance line instead of silently
+  // rewriting a select around them (owner decision, run_f9d91acf-a0e — the
+  // old swap read the visitor's score against a test they never chose).
   function chooseSource(next: TestId) {
-    if (next === targetTest) setTargetTest(next === "ielts" ? "pte" : "ielts");
     setSourceTest(next);
   }
   function chooseTarget(next: TestId) {
-    if (next === sourceTest) setSourceTest(next === "ielts" ? "pte" : "ielts");
     setTargetTest(next);
   }
 

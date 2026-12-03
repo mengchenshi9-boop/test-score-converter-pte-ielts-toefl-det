@@ -58,7 +58,9 @@ const primary = {
   errFormat: "Type the score as a number, like 79.",
   errRange: "Enter a score between {min} and {max} — the range {name} reports.",
   errBelowTable:
-    "{name} scores below {floor} have no published equivalent: the comparison table starts there. Ask your university which scores they accept.",
+    "{name} scores below {floor} have no published per-score equivalent: the comparison table starts there. Ask your university which scores they accept.",
+  errSameTest:
+    "Pick two different tests: the one your score is from, and the one you need it on.",
 
   // Contact form
   formNameLabel: "Your name",

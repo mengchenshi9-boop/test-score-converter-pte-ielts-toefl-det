@@ -68,7 +68,7 @@ export function ConcordanceExcerpt() {
         </table>
       </div>
       <figcaption>
-        Source: Pearson plc 2021 concordance report,{" "}
+        Source: Pearson plc concordance report, July 2025 update,{" "}
         <a href={SCALES.pte.sourceUrl} target="_blank" rel="noopener noreferrer">
           {SCALES.pte.sourceLinkLabel}
         </a>
