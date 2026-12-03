@@ -426,3 +426,130 @@ li a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
   font-size: 13px;
   color: var(--slip-muted, #5b6470);
 }
+
+/* ==========================================================================
+   Repair round: converter busy state (owner B1/B2/B29), idle hint (B24),
+   spinner suppression (tool-state note), balanced wraps (B5), self-hosted
+   fonts (layout must not depend on font egress).
+   ========================================================================== */
+.primary[aria-busy="true"] {
+  background: #d79b27;
+  cursor: progress;
+}
+.working {
+  margin: 0;
+  padding-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #8a6a12;
+  animation: working-pulse 1.1s ease-in-out infinite;
+}
+.result-hint {
+  margin: 0;
+  padding-top: 4px;
+  font-size: 15px;
+  color: #57696e;
+}
+@keyframes working-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .working { animation: none; }
+}
+/* The score box is a plain field, not a spinner widget: native number
+   spinners pop in on focus and read as a second, uncaptioned highlight. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+/* Balanced wraps: no heading or lead ends on a 1–2 word orphan line (B5). */
+.stage h1,
+.tool h2 {
+  text-wrap: balance;
+}
+.lede {
+  text-wrap: pretty;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/InstrumentSans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/InstrumentSerif-400.woff2") format("woff2");
+}
+
+/* ============ Third pass — repair run 2026-12-03 ============ */
+
+/* Reading measure site-wide: 45–75 characters a line (owner requests on
+   terms, privacy, the comparison page and the home lead). */
+main p, main li, main dd, main figcaption { max-width: 72ch; }
+main p, main li { text-wrap: pretty; }
+h1, h2, h3, .lede { text-wrap: balance; }
+
+/* The result slip is a card, not body prose: it keeps its own widths. */
+.slip p { max-width: none; }
+
+/* The narrow reading column ("How to decide", the legal pages) sits centred
+   instead of hugging the left edge. */
+.doc-col { max-width: 72ch; margin-inline: auto; }
+
+/* Comparison page: the four per-test cards scan as a 2x2 grid; the
+   one-column override below 900px stands. */
+@media (min-width: 901px) {
+  ul.test-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Contact help list: bounded cards, one glance each. */
+.help-list li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+/* Converter button: pointer cursor and a visible hover lift; the busy state
+   keeps its own look. */
+button.primary { cursor: pointer; transition: filter 150ms ease, box-shadow 150ms ease, transform 150ms ease; }
+button.primary:hover:not([aria-busy="true"]) { filter: brightness(0.93); box-shadow: 0 10px 24px rgba(43, 30, 8, 0.25); }
+button.primary:active:not([aria-busy="true"]) { transform: translateY(1px); }
+
+/* The slip's error state keeps the "Your equivalent" title in place. */
+.equiv-title { font-weight: 600; margin-bottom: 6px; }
+.equiv-hold { color: var(--muted, #5a5344); }
+
+/* Stage: hero photo above the report card fills the right column; the
+   remainder of the lead sits under the converter. */
+.stage-side { display: grid; gap: var(--space-3, 20px); align-content: start; }
+.stage-side figure.photo { margin: 0; }
+.stage-side figure.photo img { aspect-ratio: 4 / 3; }
+.stage-note { margin-top: var(--space-2, 12px); color: var(--muted, #5a5344); }
+
+/* Caveat rows under the sources grid share the sources row style. */
+.caveat-list { margin-top: 16px; }
+
+/* Full-width banner band (owner request: one edge-to-edge picture). */
+.banner-band { margin: 0; }
+.banner-band figure.photo { margin: 0; }
+.banner-band figure.photo img { width: 100%; height: 340px; object-fit: cover; }
+.banner-band figure.photo figcaption { max-width: 72ch; margin-inline: auto; }
+@media (max-width: 700px) {
+  .banner-band figure.photo img { height: 190px; }
+}
+
+/* Closing band: one line and the tool's own verb, back to the converter. */
+.closing { text-align: center; }
+.closing p { margin-inline: auto; }
+.closing-link { display: inline-block; margin-top: 10px; font-weight: 600; }

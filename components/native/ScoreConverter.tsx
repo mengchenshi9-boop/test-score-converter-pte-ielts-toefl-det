@@ -175,6 +175,8 @@ function FailView({ f, t }: { f: ConversionFail; t: UiStrings }) {
           : formatMessage(t.errBelowTable, { name: f.name, floor: f.floor });
   return (
     <div className="slip">
+      <p className="equiv-title">{t.slipTitle}</p>
+      <p className="hint equiv-hold">{t.errPendingEquivalent}</p>
       <p className="err" role="alert">
         {message}
       </p>
@@ -198,10 +200,19 @@ function FailView({ f, t }: { f: ConversionFail; t: UiStrings }) {
   );
 }
 
-export default function ScoreConverter({ t }: { t: UiStrings }) {
-  const [sourceTest, setSourceTest] = useState<TestId>("pte");
+export default function ScoreConverter({
+  t,
+  initialSource = "pte",
+  initialTarget = "ielts",
+}: {
+  t: UiStrings;
+  /** Each test page seeds the pair its visitors arrive with; / keeps pte→ielts. */
+  initialSource?: TestId;
+  initialTarget?: TestId;
+}) {
+  const [sourceTest, setSourceTest] = useState<TestId>(initialSource);
   const [score, setScore] = useState<string>("");
-  const [targetTest, setTargetTest] = useState<TestId>("ielts");
+  const [targetTest, setTargetTest] = useState<TestId>(initialTarget);
   // The slip always answers the inputs on screen: every change recomputes in
   // place — whatever convert() returns, a result or its own rejection, is the
   // terminal state shown. Only an empty score field has no answer; the slip
@@ -209,6 +220,11 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   type Answer = { r: Conversion; source: TestId; score: string; target: TestId };
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [nudged, setNudged] = useState(false);
+  // Owner requests B1/B2/B29: a press must be visible. A short processing
+  // state — busy button, live status line — runs while the slip is composed,
+  // then the answer replaces it. A live edit cancels it.
+  const [processing, setProcessing] = useState(false);
+  const busyTimerRef = useRef<number | null>(null);
   // A select move that leaves the typed score unusable stands the slip down
   // to this quiet hint beside the selects; only a typed or submitted failure
   // is terminal. A scale move never lands the card in its error state.
@@ -226,8 +242,13 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
 
   const typed = score.trim().length > 0;
   const samePair = sourceTest === targetTest;
-  const state: "idle" | "success" | "error" =
-    answer === null ? "idle" : answer.r.ok ? "success" : "error";
+  const state: "idle" | "processing" | "success" | "error" = processing
+    ? "processing"
+    : answer === null
+      ? "idle"
+      : answer.r.ok
+        ? "success"
+        : "error";
 
   // Both slots keep exactly what the visitor picked, including a same-test
   // pair: the card stands down to the guidance line instead of silently
@@ -257,7 +278,11 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
 
   function run() {
     fireJob("retry");
-    if (!typed) {
+    // Read the field, not the state: browser autofill or a fast programmatic
+    // fill can put a score in the box without a React event, and the visitor
+    // pressed Convert on what they see — that is what converts.
+    const raw = (scoreRef.current?.value ?? score).trim();
+    if (raw.length === 0) {
       setNudged(true);
       scoreRef.current?.focus();
       return;
@@ -272,21 +297,30 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
       track("task_error", { attempt_id: attemptIdRef.current, reason: "same_test" });
       return;
     }
-    const t0 = performance.now();
-    const r = convert(sourceTest, score, targetTest);
-    setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
     // The site's own events: task_start (retry on later attempts), then
     // task_complete or task_error, and tool_job armed for the next action.
     track("task_start", startedRef.current ? { attempt_id: attemptIdRef.current, retry: true } : { attempt_id: attemptIdRef.current });
     startedRef.current = true;
-    const ms = Math.round(performance.now() - t0);
-    if (r.ok) {
-      track("task_complete", { attempt_id: attemptIdRef.current });
-      awaitingRef.current = { outcome: "ok", ms };
-    } else {
-      track("task_error", { attempt_id: attemptIdRef.current, reason: failCode(r) });
-      awaitingRef.current = { outcome: "error", reason: failCode(r), ms };
-    }
+    // Owner requests B1/B2/B29: the press shows a busy button and a status
+    // line while the published tables are read, then the slip lands. A third
+    // of a second reads as deliberate work without delaying the result.
+    const t0 = performance.now();
+    setProcessing(true);
+    if (busyTimerRef.current) window.clearTimeout(busyTimerRef.current);
+    busyTimerRef.current = window.setTimeout(() => {
+      busyTimerRef.current = null;
+      const r = convert(sourceTest, raw, targetTest);
+      setProcessing(false);
+      setAnswer({ r, source: sourceTest, score: raw, target: targetTest });
+      const ms = Math.round(performance.now() - t0);
+      if (r.ok) {
+        track("task_complete", { attempt_id: attemptIdRef.current });
+        awaitingRef.current = { outcome: "ok", ms };
+      } else {
+        track("task_error", { attempt_id: attemptIdRef.current, reason: failCode(r) });
+        awaitingRef.current = { outcome: "error", reason: failCode(r), ms };
+      }
+    }, 340);
   }
 
   // After the first paint the answer follows the inputs. Typing is terminal —
@@ -297,6 +331,13 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   // into the error state. Empty the score and the slip stands down: no input,
   // no answer. The same pair stands down too, with its own guidance line.
   useEffect(() => {
+    // A live edit outruns a pressed job: cancel the pending one — the
+    // recomputed answer below is the one on screen (no stuck busy state).
+    if (busyTimerRef.current) {
+      window.clearTimeout(busyTimerRef.current);
+      busyTimerRef.current = null;
+      setProcessing(false);
+    }
     if (samePair || score.trim().length === 0) {
       setAnswer(null);
       setStanddown(null);
@@ -408,7 +449,8 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
           type="submit"
           className="primary"
           data-jtbd-action="convert-score"
-          aria-disabled={!typed}
+          aria-disabled={!typed || processing || undefined}
+          aria-busy={processing || undefined}
           onClick={(event) => {
             if (!typed) {
               event.preventDefault();
@@ -417,17 +459,26 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
             }
           }}
         >
-          {typed ? t.convertReady : t.convertPending}
+          {processing ? t.convertBusy : typed ? t.convertReady : t.convertPending}
         </button>
         <p className="hint">{t.slipPrivacy}</p>
       </div>
       <div data-tool-output aria-live="polite">
-        {answer === null ? (
+        {processing ? (
+          <p className="working" role="status">
+            {t.convertWorking}
+          </p>
+        ) : answer === null ? (
           nudged && !typed ? (
             <p className="err" role="status">
               {t.errEmpty}
             </p>
-          ) : null
+          ) : (
+            // Owner request B24: the result area keeps a quiet line at idle,
+            // so it never reads as vanished — without ever pre-filling a
+            // result (the converter ships idle; memory, run_f9d91acf).
+            <p className="result-hint">{t.resultIdleHint}</p>
+          )
         ) : answer.r.ok ? (
           <SlipView r={answer.r} t={t} />
         ) : (

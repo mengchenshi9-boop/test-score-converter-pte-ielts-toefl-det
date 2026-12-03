@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="cpt cpd">
+  <title id="cpt">How a score conversion pivots on the IELTS band</title>
+  <desc id="cpd">A source score is read against the source publisher’s chart to an IELTS band, and that band is read on the target publisher’s chart to the target score.</desc>
+  <g font-family="inherit" font-size="16">
+    <rect x="24" y="110" width="180" height="80" rx="14" fill="#f7f2e7" stroke="#7a6f5f"/>
+    <text x="114" y="143" text-anchor="middle" fill="#2b2620" font-weight="700">Your score</text>
+    <text x="114" y="167" text-anchor="middle" fill="#7a6f5f">PTE · TOEFL · DET</text>
+
+    <rect x="270" y="102" width="180" height="96" rx="14" fill="#d8b96e" stroke="#4a3b14"/>
+    <text x="360" y="138" text-anchor="middle" fill="#2b2620" font-weight="700">IELTS band</text>
+    <text x="360" y="162" text-anchor="middle" fill="#4a3b14">the pivot, 0–9</text>
+    <text x="360" y="184" text-anchor="middle" fill="#4a3b14">both charts publish it</text>
+
+    <rect x="516" y="110" width="180" height="80" rx="14" fill="#f7f2e7" stroke="#7a6f5f"/>
+    <text x="606" y="143" text-anchor="middle" fill="#2b2620" font-weight="700">Target score</text>
+    <text x="606" y="167" text-anchor="middle" fill="#7a6f5f">read off the chart</text>
+
+    <g stroke="#4a3b14" stroke-width="2.5" fill="#4a3b14">
+      <line x1="206" y1="150" x2="262" y2="150"/>
+      <path d="M262 150 l-11 -6 v12 z" stroke="none"/>
+      <line x1="452" y1="150" x2="508" y2="150"/>
+      <path d="M508 150 l-11 -6 v12 z" stroke="none"/>
+    </g>
+
+    <text x="234" y="84" text-anchor="middle" fill="#7a6f5f" font-size="14">source chart, step 1</text>
+    <text x="480" y="84" text-anchor="middle" fill="#7a6f5f" font-size="14">target chart, step 2</text>
+    <text x="360" y="242" text-anchor="middle" fill="#7a6f5f" font-size="14">No formula is fitted between tests — every step is a read a publisher published.</text>
+  </g>
+</svg>

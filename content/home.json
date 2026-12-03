@@ -2,7 +2,8 @@
   "title": "PTE to IELTS Converter – Convert PTE, IELTS, TOEFL & DET Scores",
   "description": "Convert a PTE score to IELTS instantly — or between TOEFL and Duolingo. Each equivalent score shows its official source and check date. Free, no sign-up.",
   "h1": "PTE to IELTS Converter",
-  "heroText": "Enter a score from any of the four big English proficiency tests — PTE Academic, IELTS, TOEFL iBT or the Duolingo English Test — and this PTE to IELTS converter shows its equivalent on the scale your application asks for. Every result carries the official source behind the number and the date it was checked, so you can put it on a form with confidence. Free, no account needed, and nothing you type leaves your browser.",
+  "lede": "Convert a PTE Academic, IELTS, TOEFL iBT or Duolingo English Test score to the scale your application asks for — free, no sign-up.",
+  "heroText": "Enter your score in the converter above: every result carries the official source behind the number and the date it was checked, so you can put it on a form with confidence. Free, no account needed, and nothing you type leaves your browser.",
   "ctas": [
     {
       "label": "Convert a score now",
@@ -90,6 +91,18 @@
       "answer": "Yes. If a result contradicts the official table you are looking at, [write to us](/contact/) with the score you entered, the direction you converted in, and what you expected, and we will check the table."
     }
   ],
+  "banner": {
+    "src": "/images/banner-exam-hall.jpg",
+    "alt": "Wide view of a university examination hall: long rows of desks and chairs under tall windows.",
+    "caption": "Exam hall, DTU. Photo: Nillerdk, Wikimedia Commons, CC BY-SA 3.0."
+  },
+  "closing": {
+    "line": "Ready when your score is — pick your test, type the number, read the equivalent with its source and check date.",
+    "action": {
+      "label": "Type your score",
+      "href": "#converter"
+    }
+  },
   "schema": {
     "@context": "https://schema.org",
     "@graph": [

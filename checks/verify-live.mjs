@@ -149,14 +149,17 @@ await page.click("#converter button.primary", { force: true });
 const focused = await page.evaluate(() => document.activeElement?.getAttribute("data-tool-input") || "none");
 assert(focused === "score", "empty press answers, points at the input", "focus moved to " + focused);
 
-// Keyboard: Tab from the score field to Convert, Enter runs the prefill.
+// Keyboard: type the score, Tab to Convert, Enter runs the conversion. A
+// fresh load ships the converter idle (empty input — owner decision), so the
+// visitor's own typing is what makes the button ready.
 await page.goto(BASE + "/", { waitUntil: "networkidle" });
 await page.focus('#converter input[data-tool-input="score"]');
+await page.keyboard.type("79");
 await page.keyboard.press("Tab"); // to the target scale
 await page.keyboard.press("Tab"); // to Convert
 await page.keyboard.press("Enter");
 await page.waitForFunction(slipHasNumber, null, { timeout: 10000 });
-ok("keyboard conversion", "Tab to Convert, Enter runs the ready prefill");
+ok("keyboard conversion", "type a score, Tab to Convert, Enter converts");
 
 // The result follows a changed target.
 await page.selectOption('#converter select[data-tool-input="target-test"]', "toefl");

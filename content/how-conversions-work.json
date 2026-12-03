@@ -1,0 +1,112 @@
+{
+  "title": "How English Test Score Conversions Work – Method & Sources",
+  "description": "The two-step method behind every conversion on this site: your score to an IELTS band on the source publisher’s chart, then the band to the target test on the target’s — with every source and the change log.",
+  "h1": "How English Test Score Conversions Work – Method & Sources",
+  "heroText": "Conversions here are read, not fitted: every number comes from a test publisher’s published comparison, pivoting on the IELTS band both publishers benchmark against.",
+  "sections": [
+    {
+      "id": "method",
+      "title": "The two-step method",
+      "body": "Every conversion this site makes takes two reads, both off published charts. No formula is fitted between tests, because no publisher stands behind one — a fitted line would produce scores nobody published.",
+      "steps": [
+        {
+          "title": "Read your band",
+          "body": "your score is placed on the source publisher’s chart to find the IELTS band it sits in."
+        },
+        {
+          "title": "Read the equivalent",
+          "body": "that band is read across on the target publisher’s chart, which is written against IELTS bands."
+        },
+        {
+          "title": "Carry the sources",
+          "body": "the slip names both publishers and the date the charts were checked, so the reading can be verified."
+        }
+      ]
+    },
+    {
+      "id": "why-a-band",
+      "title": "Why the conversion pivots on an IELTS band",
+      "body": "Pearson and ETS both publish their comparisons against IELTS bands, and Duolingo publishes its chart the same way. Converting PTE to TOEFL directly would mean fitting a line between two charts no publisher drew, so the site refuses to: each step you take here is a read a publisher published. The trade-off is honest — two reads carry two ranges, so a converted score is a placement, not a point."
+    },
+    {
+      "id": "sources",
+      "title": "The source tables",
+      "items": [
+        {
+          "title": "PTE ↔ IELTS",
+          "body": "Pearson’s [PTE Academic concordance](https://www.pearsonpte.com), updated July 2025 — IELTS 7.0 now reads PTE 63 and the table floor is PTE 24."
+        },
+        {
+          "title": "TOEFL → IELTS",
+          "body": "[ETS](https://www.ets.org) publishes a TOEFL iBT comparison against IELTS bands; since 21 January 2026 TOEFL iBT also carries its own 1–6 band scale, while score reports keep printing the comparable 0–120 values this site converts."
+        },
+        {
+          "title": "DET → IELTS",
+          "body": "Duolingo’s [English Test chart](https://englishtest.duolingo.com) maps DET scores to IELTS bands; it starts at DET 60 (band 4.0) and reports in steps of 5."
+        },
+        {
+          "title": "The IELTS band itself",
+          "body": "the [IELTS](https://www.ielts.org) 0–9 band scale, in half-band steps, is the pivot every chart above is written against."
+        }
+      ]
+    },
+    {
+      "id": "change-log",
+      "title": "Change log",
+      "body": "The tables this site reads are re-checked against the publishers’ pages. When a publisher changes its chart, the converter changes with it and the check date on every slip moves.",
+      "table": {
+        "caption": "What changed on the charts this converter reads",
+        "columns": ["Checked", "Change", "Where"],
+        "rows": [
+          {
+            "cells": [
+              "2026-12-03",
+              "Pearson’s July 2025 PTE ↔ IELTS concordance adopted — IELTS 7.0 now reads PTE 63 (63–70), and the table floor is PTE 24.",
+              "pearsonpte.com"
+            ]
+          },
+          {
+            "cells": [
+              "2026-01-21",
+              "ETS began moving TOEFL iBT to a 1–6 band scale; conversions here keep using the comparable 0–120 values still printed on score reports.",
+              "ets.org"
+            ]
+          },
+          {
+            "cells": [
+              "2026-12-03",
+              "Duolingo’s published DET → IELTS chart re-checked; conversions start at DET 60 (band 4.0).",
+              "englishtest.duolingo.com"
+            }
+          ]
+        },
+        "lastCheckedAt": "2026-12-03"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "What a conversion cannot tell you",
+      "body": "A band is a range, and institutions set requirements in their own terms — an admissions office may ask for the original certificate, round differently, or not accept a converted score at all. Use a conversion here to understand where you stand, then send the score the institution asks for."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How English Test Score Conversions Work – Method & Sources",
+        "description": "The two-step method behind every conversion on this site, the four published charts it reads, and the change log.",
+        "author": { "@type": "Organization", "name": "Pte to Ielts Converter" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home" },
+          { "@type": "ListItem", "position": 2, "name": "How English Test Score Conversions Work" }
+        ]
+      }
+    ]
+  }
+}

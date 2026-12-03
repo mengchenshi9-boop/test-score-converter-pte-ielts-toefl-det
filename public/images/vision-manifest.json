@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T19:17:08.607Z",
+  "updatedAt": "2026-12-03T05:50:10.601Z",
   "assets": {
     "/images/compare-link-books.png": {
       "path": "/images/compare-link-books.png",
@@ -167,6 +167,94 @@
       "annotator": "vlm",
       "annotatedAt": "2026-11-28T18:22:24.924Z",
       "sourceEtag": "e1052df6f5b03f3c46425ed27e0e5382"
+    },
+    "/images/banner-exam-hall.jpg": {
+      "path": "/images/banner-exam-hall.jpg",
+      "width": 2200,
+      "height": 2448,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Rows of desks inside a university examination hall, candidates seated in pairs with papers on the desks under strip lighting.",
+      "subjectTags": [
+        "exam",
+        "hall",
+        "desks",
+        "students",
+        "university"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "atmospheric-background",
+        "banner-media"
+      ],
+      "usage": "page",
+      "annotator": "engineer",
+      "annotatedAt": "2026-12-03T05:50:10.603Z",
+      "credit": {
+        "license": "CC BY-SA 3.0",
+        "author": "Nillerdk",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:DTU_exam_building_101_photo_1.jpg"
+      }
+    },
+    "/images/laptop-study-score.jpg": {
+      "path": "/images/laptop-study-score.jpg",
+      "width": 2200,
+      "height": 1500,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person working alone at a laptop in a dim room, screen light on their hands — checking results late in the evening.",
+      "subjectTags": [
+        "laptop",
+        "night",
+        "study",
+        "person"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "engineer",
+      "annotatedAt": "2026-12-03T05:50:10.603Z",
+      "credit": {
+        "license": "CC0",
+        "author": "Flickr user (via Wikimedia Commons)",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Aloneness_or_Loneliness%3F_(3033873597).jpg"
+      }
+    },
+    "/images/practice-worksheet.jpg": {
+      "path": "/images/practice-worksheet.jpg",
+      "width": 2200,
+      "height": 2883,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a hand writing with a fountain pen in an open notebook on a warm desk.",
+      "subjectTags": [
+        "writing",
+        "pen",
+        "notebook",
+        "practice"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "engineer",
+      "annotatedAt": "2026-12-03T05:50:10.604Z",
+      "credit": {
+        "license": "CC0",
+        "author": "Unsplash (via Wikimedia Commons)",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Writing_with_a_fountain_pen_(Unsplash).jpg"
+      }
     }
   },
   "vision": {

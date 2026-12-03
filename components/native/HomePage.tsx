@@ -67,6 +67,11 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
         <div className="container split-58">
           <div className="src-col">
             <ConcordanceExcerpt />
+            <Photo
+              src="/images/data-sources-guide.png"
+              alt="Overhead view of a desk by a window: a laptop showing a table, an open printed guide held open by two hands, markers and a potted plant."
+              caption="The published tables are read on the publishers' own pages — and re-checked there whenever they change."
+            />
           </div>
           <div>
             <h2>{section.title}{" "}</h2>
@@ -137,6 +142,10 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
+  const rec = content as Record<string, unknown>;
+  const lede = typeof rec.lede === "string" ? rec.lede : "";
+  const closing = rec.closing as { line: string; action: { label: string; href: string } } | undefined;
+  const banner = rec.banner as { src: string; alt: string; caption: string } | undefined;
   const sections = content.sections as unknown as Section[];
   const ctas = content.ctas ?? [];
   const primary = ctas.find((cta) => cta.primary) ?? null;
@@ -150,10 +159,19 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <div className="stage-grid">
               <div className="stage-main">
                 <h1>{content.h1}{" "}</h1>
+                {lede ? <p className="lede">{renderRich(lede)}{" "}</p> : null}
                 <ScoreConverter t={t} />{" "}
-                <p className="lede">{renderRich(content.heroText)}{" "}</p>
+                <p className="stage-note">{renderRich(content.heroText)}{" "}</p>
               </div>
-              <ScoreReportFigure />
+              <div className="stage-side">
+                <Photo
+                  eager
+                  src="/images/hero-score-report.png"
+                  alt="A desk with a laptop, an open notebook and a printed English-test score report beside a coffee cup."
+                  caption="One score in, one equivalent out: the report you hold, read across to the scale your application asks for."
+                />
+                <ScoreReportFigure />
+              </div>
             </div>
           </div>
         </div>
@@ -182,6 +200,23 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             }
           />
         ))}
+
+        {banner ? (
+          <figure className="banner-band">
+            <Photo src={banner.src} alt={banner.alt} caption={banner.caption} />
+          </figure>
+        ) : null}
+
+        {closing ? (
+          <section className="band closing" aria-label="Back to the converter">
+            <div className="container">
+              <p>{renderRich(closing.line)}</p>
+              <a className="closing-link" href={closing.action.href}>
+                {closing.action.label} ↑
+              </a>
+            </div>
+          </section>
+        ) : null}
 
         {content.faq?.length ? (
           <section className="band" id="faq">

@@ -1,0 +1,45 @@
+{
+  "title": "Score Conversion Tables for PTE, IELTS, TOEFL & DET",
+  "description": "Every published conversion table this site reads: Pearson’s PTE↔IELTS concordance, ETS’s TOEFL iBT comparison and Duolingo’s DET→IELTS chart, each with its source and check date.",
+  "h1": "Score Conversion Tables for PTE, IELTS, TOEFL & DET",
+  "heroText": "All four published comparisons in one place — find your score’s row, read across, and check the source under each table. The tables are generated from the same data the converter uses, so a row here and a slip there cannot disagree.",
+  "sections": [
+    {
+      "id": "how-to-read",
+      "title": "How to read the tables",
+      "body": "Each table pairs a test’s score scale with the IELTS band it equals. **Read across in either direction**: the PTE score and the band sit on one published row, so PTE → IELTS and IELTS → PTE are the same chart. Ranges are the publishers’ own, printed exactly as they publish them. For anything between two rows, the [converter on the home page](/#converter) reads your exact score against the same data."
+    },
+    {
+      "id": "pte-ielts",
+      "title": "PTE Academic ↔ IELTS",
+      "body": "Pearson’s July 2025 concordance: IELTS 7.0 reads PTE 63 (63–70), and the floor is PTE 24 at band 4.5."
+    },
+    {
+      "id": "toefl-ielts",
+      "title": "TOEFL iBT → IELTS",
+      "body": "ETS’s comparison pairs each printed TOEFL iBT score range with an IELTS band. ETS prints one shared row for the top scores (114–120), so bands 8.0, 8.5 and 9.0 sit on the same line."
+    },
+    {
+      "id": "det-ielts",
+      "title": "Duolingo English Test → IELTS",
+      "body": "Duolingo’s chart starts at DET 60 (band 4.0): below that, the chart publishes no equivalent, so the converter refuses rather than guessing. DET scores are multiples of 5."
+    },
+    {
+      "id": "use-the-tool",
+      "title": "Convert an exact score",
+      "body": "To convert an exact score — including between PTE, TOEFL and DET — use the [converter on the home page](/#converter), or the [TOEFL](/toefl-to-ielts-conversion/) and [DET](/duolingo-english-test-ielts-equivalent/) presets. The method behind every row is on [How conversions work](/how-conversions-work/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home" },
+          { "@type": "ListItem", "position": 2, "name": "Score Conversion Tables" }
+        ]
+      }
+    ]
+  }
+}

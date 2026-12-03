@@ -47,8 +47,8 @@
     {
       "path": "/ielts-vs-pte-vs-oet-vs-toefl/",
       "contentKey": "test-comparison",
-      "title": "IELTS vs PTE vs TOEFL vs Duolingo: Which English Test?",
-      "description": "Compare IELTS, PTE Academic, TOEFL iBT and the Duolingo English Test: scales, what each suits, and how to convert a score you already have.",
+      "title": "IELTS vs PTE vs OET vs TOEFL: Which English Test?",
+      "description": "IELTS, PTE Academic, OET and TOEFL iBT compared: score scales, who accepts each, and how to convert a score you already have.",
       "index": false,
       "canonical": "/ielts-vs-pte-vs-oet-vs-toefl/",
       "navLabel": "Which Test?",
@@ -155,6 +155,54 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/how-conversions-work/",
+      "contentKey": "how-conversions-work",
+      "title": "How English Test Score Conversions Work - Method & Sources",
+      "description": "The two-step method behind every conversion on this site: your score to an IELTS band on the source publisher chart, then the band to the target test on the target one, with every source and the change log.",
+      "canonical": "/how-conversions-work/",
+      "index": true,
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "role": "content",
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/bands/",
+      "contentKey": "bands",
+      "title": "Score Conversion Tables for PTE, IELTS, TOEFL & DET",
+      "description": "Every published conversion table this site reads: Pearson PTE and IELTS concordance, ETS TOEFL iBT comparison and Duolingo DET chart, each with its source and check date.",
+      "canonical": "/bands/",
+      "index": true,
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "role": "content",
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/duolingo-english-test-ielts-equivalent/",
+      "contentKey": "duolingo-english-test-ielts-equivalent",
+      "title": "Duolingo English Test to IELTS Equivalent - Score Table",
+      "description": "Convert a Duolingo English Test score to an IELTS band, or read the published DET chart: DET 130 sits at IELTS 7.0, DET 120 at 6.5, and conversions start at DET 60.",
+      "canonical": "/duolingo-english-test-ielts-equivalent/",
+      "index": true,
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "role": "content",
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/toefl-to-ielts-conversion/",
+      "contentKey": "toefl-to-ielts-conversion",
+      "title": "TOEFL to IELTS Conversion - Score Table & Instant Converter",
+      "description": "Convert a TOEFL iBT score to an IELTS band instantly, or read ETS published comparison: TOEFL 100 sits in band 7.0 (95-106), TOEFL 79 in band 6.0 (72-85).",
+      "canonical": "/toefl-to-ielts-conversion/",
+      "index": true,
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "role": "content",
+      "lastModified": "2026-12-03"
     }
   ],
   "nav": [
@@ -1080,10 +1128,7 @@
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap"
-  ],
+  "fontLinks": [],
   "ogImage": "/images/four-tests-compare.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
@@ -1114,6 +1159,27 @@
         {
           "label": "Terms",
           "href": "/terms/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Score conversion tables",
+          "href": "/bands/"
+        },
+        {
+          "label": "How conversions work",
+          "href": "/how-conversions-work/"
+        },
+        {
+          "label": "TOEFL to IELTS",
+          "href": "/toefl-to-ielts-conversion/"
+        },
+        {
+          "label": "DET to IELTS",
+          "href": "/duolingo-english-test-ielts-equivalent/"
         }
       ]
     }

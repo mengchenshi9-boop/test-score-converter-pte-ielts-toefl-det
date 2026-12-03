@@ -1,0 +1,66 @@
+{
+  "title": "Duolingo English Test to IELTS Equivalent – Score Table",
+  "description": "Convert a Duolingo English Test score to an IELTS band, or read the published DET chart: DET 130 sits at IELTS 7.0, DET 120 at 6.5, and conversions start at DET 60.",
+  "h1": "Duolingo English Test to IELTS Equivalent – Score Table",
+  "heroText": "Type your DET score and read its IELTS equivalent from Duolingo’s published chart — DET 130 sits at band 7.0 and DET 120 at 6.5, straight off the chart.",
+  "sections": [
+    {
+      "id": "what-det-is",
+      "title": "What the Duolingo English Test is",
+      "body": "The Duolingo English Test is a one-hour adaptive test scored from 10 to 160 in steps of 5, accepted by universities as an alternative to IELTS and TOEFL. Because it is adaptive, DET does not publish subscores that line up with IELTS’s four papers — the published equivalence is a single overall band, which is exactly what this page converts."
+    },
+    {
+      "id": "the-chart",
+      "title": "The published DET → IELTS chart",
+      "body": "Duolingo publishes its IELTS equivalents per band, and the tool above reads that chart directly: **DET 130 sits in band 7.0** and **DET 120 sits in band 6.5**. DET scores are reported in steps of 5, and the chart’s rows are written to match."
+    },
+    {
+      "id": "edges",
+      "title": "Where the chart ends",
+      "body": "**Below DET 60 the chart publishes nothing**: Duolingo’s comparison starts at band 4.0, and lower DET scores land in its below-band-4 bucket. The tool says so instead of returning a number — a converted score that no publisher published is worse than none."
+    },
+    {
+      "id": "using-it",
+      "title": "Using an equivalent well",
+      "body": "Send the score your institution asks for. Many accept DET directly on its own 10–160 scale; the IELTS equivalent is for your own understanding, or for comparing requirements that are written in IELTS terms."
+    },
+    {
+      "id": "sources",
+      "title": "Sources",
+      "items": [
+        {
+          "title": "The DET chart",
+          "body": "Duolingo’s published comparison, [englishtest.duolingo.com](https://englishtest.duolingo.com) — the chart the table and the tool read."
+        },
+        {
+          "title": "The IELTS band scale",
+          "body": "[IELTS](https://www.ielts.org) — the 0–9 band scale every equivalence is written against."
+        },
+        {
+          "title": "The method",
+          "body": "how the two-step read works for every pair of tests, on [How conversions work](/how-conversions-work/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Duolingo English Test to IELTS Equivalent – Score Table",
+        "description": "Convert a Duolingo English Test score to an IELTS band, or read the published DET chart with its source and check date.",
+        "author": { "@type": "Organization", "name": "Pte to Ielts Converter" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home" },
+          { "@type": "ListItem", "position": 2, "name": "Duolingo English Test to IELTS Equivalent" }
+        ]
+      }
+    ]
+  }
+}

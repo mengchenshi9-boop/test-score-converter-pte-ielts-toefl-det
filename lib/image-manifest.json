@@ -1,4 +1,40 @@
 {
+  "/images/banner-exam-hall.jpg": {
+    "width": 3264,
+    "height": 2448,
+    "variants": [
+      {
+        "src": "/images/derived/banner-exam-hall.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/banner-exam-hall.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/banner-exam-hall.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/banner-exam-hall.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/banner-exam-hall.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/banner-exam-hall.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/compare-link-books.png": {
     "width": 1813,
     "height": 1300,
@@ -71,6 +107,22 @@
       }
     ]
   },
+  "/images/data-sources-guide.png": {
+    "width": 867,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/data-sources-guide.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/data-sources-guide.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/four-tests-compare.png": {
     "width": 1880,
     "height": 1253,
@@ -107,6 +159,42 @@
       }
     ]
   },
+  "/images/hero-score-report.png": {
+    "width": 1880,
+    "height": 1253,
+    "variants": [
+      {
+        "src": "/images/derived/hero-score-report.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/hero-score-report.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/hero-score-report.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/hero-score-report.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/hero-score-report.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/hero-score-report.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/how-to-use-phone.png": {
     "width": 1880,
     "height": 1253,
@@ -138,6 +226,78 @@
       },
       {
         "src": "/images/derived/how-to-use-phone.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/laptop-study-score.jpg": {
+    "width": 2000,
+    "height": 1500,
+    "variants": [
+      {
+        "src": "/images/derived/laptop-study-score.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/laptop-study-score.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/laptop-study-score.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/laptop-study-score.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/laptop-study-score.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/laptop-study-score.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/practice-worksheet.jpg": {
+    "width": 3840,
+    "height": 2883,
+    "variants": [
+      {
+        "src": "/images/derived/practice-worksheet.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/practice-worksheet.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/practice-worksheet.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/practice-worksheet.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/practice-worksheet.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/practice-worksheet.w1440.webp",
         "width": 1440,
         "format": "webp"
       }

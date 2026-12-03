@@ -1,0 +1,66 @@
+{
+  "title": "TOEFL to IELTS Conversion – Score Table & Instant Converter",
+  "description": "Convert a TOEFL iBT score to an IELTS band instantly, or read ETS’s published comparison: TOEFL 100 sits in band 7.0 (95–106), TOEFL 79 in band 6.0 (72–85).",
+  "h1": "TOEFL to IELTS Conversion – Score Table & Instant Converter",
+  "heroText": "Type a TOEFL iBT score and read the IELTS band ETS’s published comparison gives — TOEFL 100 sits in band 7.0 and TOEFL 79 in band 6.0, straight off the chart.",
+  "sections": [
+    {
+      "id": "the-table",
+      "title": "The published comparison",
+      "body": "ETS pairs each printed TOEFL iBT score range with an IELTS band. The table below is that comparison, and the tool above reads it directly: **TOEFL 100 sits in band 7.0 (95–106)** and **TOEFL 79 sits in band 6.0 (72–85)**."
+    },
+    {
+      "id": "worked-example",
+      "title": "Reading a score report",
+      "body": "Say an application asks for IELTS 7.0 and your score report prints TOEFL 100. The chart places 100 in the 95–106 range — band 7.0, so you meet the band. If it printed 92, the 86–94 row gives band 6.5, one half-band short, and the honest move is a retake or a different test — not a rounder number."
+    },
+    {
+      "id": "ets-2026-change",
+      "title": "The 2026 move to a 1–6 scale",
+      "body": "ETS began moving TOEFL iBT to its own 1–6 band scale on 21 January 2026. Score reports still print the comparable 0–120 values this page converts. When a report shows only the new 1–6 band, compare it on ETS’s own band page rather than through a 0–120 conversion."
+    },
+    {
+      "id": "precision",
+      "title": "What a conversion can and cannot say",
+      "body": "ETS’s rows are ranges, so a conversion names the band, not a decimal. Institutions that set requirements in IELTS half-bands read the same rows; when in doubt, send the original TOEFL score and let the institution place it."
+    },
+    {
+      "id": "sources",
+      "title": "Sources",
+      "items": [
+        {
+          "title": "The TOEFL comparison",
+          "body": "[ETS](https://www.ets.org) — the published TOEFL iBT ↔ IELTS comparison the table and the tool read."
+        },
+        {
+          "title": "The IELTS band scale",
+          "body": "[IELTS](https://www.ielts.org) — the 0–9 band scale the comparison is written against."
+        },
+        {
+          "title": "The method",
+          "body": "how every pair converts through a published band, on [How conversions work](/how-conversions-work/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "TOEFL to IELTS Conversion – Score Table & Instant Converter",
+        "description": "Convert a TOEFL iBT score to an IELTS band instantly, or read ETS’s published comparison with its source and check date.",
+        "author": { "@type": "Organization", "name": "Pte to Ielts Converter" },
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home" },
+          { "@type": "ListItem", "position": 2, "name": "TOEFL to IELTS Conversion" }
+        ]
+      }
+    ]
+  }
+}
