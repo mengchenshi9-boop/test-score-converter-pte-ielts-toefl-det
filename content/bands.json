@@ -27,19 +27,19 @@
     {
       "id": "oet-ielts",
       "title": "OET grade → IELTS band",
-      "body": "OET does not publish a per-score table — it benchmarks whole grades against IELTS bands. Find your grade, or the grade range your score falls in, and read across. The benchmarking is OET's own: see [OET's results and scoring page](https://oet.com/test/results-and-scoring). For a score between two grade ranges, match the range your score sits in.",
+      "body": "OET does not publish a per-score table — it benchmarks whole grades against IELTS bands. Find your grade, or the grade range your score falls in, and read across. The benchmarking is OET's own — [the table OET links from its results-and-scoring page](https://cdn-aus.aglty.io/oet/upload/OET%20Results%20Benchmarking%20IELTS_A4_Digital.jpg?w=800). For a score between two grade ranges, match the range your score sits in.",
       "table": {
         "caption": "OET's official benchmarking against IELTS, by grade (checked 2026-12-03)",
         "columns": ["OET grade", "OET score range", "IELTS band"],
         "rows": [
-          { "cells": ["A", "450–500", "8.0–9.0"] },
-          { "cells": ["B", "400–440", "7.5"] },
-          { "cells": ["B", "350–390", "7.0"] },
-          { "cells": ["C+", "300–340", "6.5"] },
-          { "cells": ["C", "250–290", "6.0"] },
-          { "cells": ["C", "200–240", "5.5"] },
-          { "cells": ["D", "100–190", "below 5.5"] },
-          { "cells": ["E", "0–90", "below 5.5"] }
+          { "cells": ["A", "450–500", "8.0–9.0"], "observedAt": "2026-12-03", "sourceUrl": "https://cdn-aus.aglty.io/oet/upload/OET%20Results%20Benchmarking%20IELTS_A4_Digital.jpg?w=800" },
+          { "cells": ["B", "400–440", "7.5"], "observedAt": "2026-12-03", "sourceUrl": "https://cdn-aus.aglty.io/oet/upload/OET%20Results%20Benchmarking%20IELTS_A4_Digital.jpg?w=800" },
+          { "cells": ["B", "350–390", "7.0"], "observedAt": "2026-12-03", "sourceUrl": "https://cdn-aus.aglty.io/oet/upload/OET%20Results%20Benchmarking%20IELTS_A4_Digital.jpg?w=800" },
+          { "cells": ["C+", "300–340", "6.5"], "observedAt": "2026-12-03", "sourceUrl": "https://cdn-aus.aglty.io/oet/upload/OET%20Results%20Benchmarking%20IELTS_A4_Digital.jpg?w=800" },
+          { "cells": ["C", "250–290", "6.0"], "observedAt": "2026-12-03", "sourceUrl": "https://cdn-aus.aglty.io/oet/upload/OET%20Results%20Benchmarking%20IELTS_A4_Digital.jpg?w=800" },
+          { "cells": ["C", "200–240", "5.5"], "observedAt": "2026-12-03", "sourceUrl": "https://cdn-aus.aglty.io/oet/upload/OET%20Results%20Benchmarking%20IELTS_A4_Digital.jpg?w=800" },
+          { "cells": ["D", "100–190", "below 5.5"], "observedAt": "2026-12-03", "sourceUrl": "https://cdn-aus.aglty.io/oet/upload/OET%20Results%20Benchmarking%20IELTS_A4_Digital.jpg?w=800" },
+          { "cells": ["E", "0–90", "below 5.5"], "observedAt": "2026-12-03", "sourceUrl": "https://cdn-aus.aglty.io/oet/upload/OET%20Results%20Benchmarking%20IELTS_A4_Digital.jpg?w=800" }
         ]
       }
     },

@@ -7,7 +7,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import ScoreConverter from "./ScoreConverter";
 import { Photo } from "./Photo";
-import { renderRich } from "./rich";
+import { renderBody, renderRich } from "./rich";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SCALES, TEST_ORDER } from "@/lib/scores";
 import { ConcordanceExcerpt, ScoreReportFigure } from "./ScoreFigures";
@@ -26,10 +26,9 @@ type Section = {
 // The sources section's prose: its first paragraph opens the list of tables,
 // the rest close it, so the column reads intro → list → caveats.
 function sourceParas(section: Section, start: number): ReactNode[] {
-  return (section.body ?? "")
-    .split("\n\n")
-    .slice(start)
-    .map((para, index) => <p key={`${start}-${index}`}>{renderRich(para)}{" "}</p>);
+  // renderBody: paragraphs stay <p>, "- " bullets become a real list (the
+  // data-sources copy carries its caveats as bullets).
+  return renderBody(section.body).slice(start);
 }
 
 function HomeSection({ section, actions }: { section: Section; actions?: ReactNode }) {

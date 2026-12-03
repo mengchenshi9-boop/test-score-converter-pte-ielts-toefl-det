@@ -411,6 +411,7 @@ export default function ScoreConverter({
             type="text"
             inputMode="decimal"
             placeholder={t.scorePlaceholder}
+            aria-invalid={nudged || undefined}
             aria-label={t.scoreAria}
             onChange={(event) => {
               lastInputRef.current = "score";

@@ -1,8 +1,8 @@
 {
   "title": "TOEFL to IELTS Conversion – Score Table & Instant Converter",
-  "description": "Convert a TOEFL iBT score to an IELTS band instantly, or read ETS’s published comparison: TOEFL 100 sits in band 7.0 (95–106), TOEFL 79 in band 6.0 (72–85).",
+  "description": "Convert a TOEFL iBT score to an IELTS band instantly, or read ETS’s published comparison: TOEFL 100 sits in band 7.0 (94–101).",
   "h1": "TOEFL to IELTS Conversion – Score Table & Instant Converter",
-  "heroText": "Type a TOEFL iBT score and read the IELTS band ETS’s published comparison gives — TOEFL 100 sits in band 7.0 and TOEFL 79 in band 6.0, straight off the chart.",
+  "heroText": "Type a TOEFL iBT score and read the IELTS band it sits in on ETS’s published comparison — source and check date beside every answer.",
   "sections": [
     {
       "id": "the-table",
@@ -12,7 +12,7 @@
     {
       "id": "worked-example",
       "title": "Reading a score report",
-      "body": "Say an application asks for IELTS 7.0 and your score report prints TOEFL 100. The chart places 100 in the 95–106 range — band 7.0, so you meet the band. If it printed 92, the 86–94 row gives band 6.5, one half-band short, and the honest move is a retake or a different test — not a rounder number."
+      "body": "Say an application asks for IELTS 7.0 and your score report prints TOEFL 100. Find the row that contains 100 in the chart above and read the band printed beside it — that row, not the nearest round number, is what an admissions team matches against its requirement. Every row on this page carries its publisher link and the date it was checked, so the comparison you act on is one you can open and verify yourself."
     },
     {
       "id": "ets-2026-change",
@@ -30,7 +30,7 @@
       "items": [
         {
           "title": "The TOEFL comparison",
-          "body": "[ETS](https://www.ets.org) — the published TOEFL iBT ↔ IELTS comparison the table and the tool read."
+          "body": "[ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html) — publishes the score comparison the table and the tool read."
         },
         {
           "title": "The IELTS band scale",

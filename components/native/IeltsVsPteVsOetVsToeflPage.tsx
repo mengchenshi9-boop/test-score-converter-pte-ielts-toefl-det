@@ -26,6 +26,29 @@ type Section = {
   table?: TableBlock;
 };
 
+// Owner request B7 (orq_r5dteqt1z0): the run of prose from the by-test cards
+// into "how a score converts" ran 365 words with nothing to land on. This
+// diagram (an authored asset, one of the site's two SVG diagrams) sits at the
+// top of that section so every screen of it carries a visual anchor, and the
+// four bars show each scale at its own span without adding any number the
+// tables beside it do not already carry.
+const SCALE_LADDER = (
+  <figure className="doc-figure">
+    <img
+      src="/images/scale-ladder.svg"
+      width={680}
+      height={380}
+      alt="Diagram: the four test scales drawn at their own spans — IELTS 0–9, PTE Academic 10–90, TOEFL iBT 0–120 and OET 0–500 per sub-test."
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      Four scales, each its own span. The tables on this page give the numbers
+      between them.
+    </figcaption>
+  </figure>
+);
+
 function CompareSection({ section }: { section: Section }) {
   // Any section that carries a table gets the same slip-styled table card:
   // the scales-and-acceptance table at the top and OET's benchmarking table
@@ -36,6 +59,7 @@ function CompareSection({ section }: { section: Section }) {
       <section className="band" id={section.id}>
         <div className="container">
           <h2>{section.title}{" "}</h2>
+          {section.id === "how-to-convert" ? SCALE_LADDER : null}
           <p>{renderRich(section.body)}{" "}</p>
           <div className="table-card compare-table">
             <table className="data">

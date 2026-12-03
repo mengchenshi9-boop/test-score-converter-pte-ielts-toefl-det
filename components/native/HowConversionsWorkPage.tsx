@@ -20,8 +20,8 @@ const DIAGRAM: ReactNode = (
       loading="lazy"
     />
     <figcaption>
-      Every conversion pivots on a published IELTS band — no formula is fitted
-      between tests.
+      One conversion, two reads: the source score lands on a published band,
+      and that band lands on the target scale.
     </figcaption>
   </figure>
 );

@@ -184,7 +184,7 @@
 .doc-body { padding-block: var(--space-3) var(--space-5); }
 .doc-body section { margin-top: var(--space-4); }
 .doc-body h2 { margin-bottom: var(--space-2); }
-.doc-col .lede { max-width: none; }
+.doc-col .lede { max-width: 56ch; }
 
 /* Data table, on a slip. */
 .table-card {
@@ -463,10 +463,14 @@ li a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
   background: #d79b27;
   cursor: progress;
 }
-/* P26: the required input is empty — visibly not ready (lower contrast,
-   same shape), while the press still answers with the nudge. */
+/* P26: the required input is empty — visibly not ready (a muted amber,
+   same shape), while the press still answers with the nudge. Opacity read
+   the ink down to 2.9:1 against the pale fill (an axe blocking failure),
+   so the not-ready state is now a solid, duller amber that keeps the ink
+   at full strength. */
 .primary[data-idle] {
-  opacity: 0.6;
+  background: #ddc17f;
+  color: var(--ink);
 }
 .working {
   margin: 0;
@@ -544,25 +548,60 @@ h1, h2, h3, .lede { text-wrap: balance; }
    the wide measure. */
 .doc-col.narrow { max-width: 50ch; }
 
+/* Site-wide reading measure (orq_r6lthsknkd, orq_r1x5uqsozl,
+   orq_r2a32qs1cm, and /bands/ at 94): the same over-wide lines turned up on
+   the comparison page, the home page and the bands page once the card grids
+   were out of the way. Every body paragraph, list item, definition and
+   caption in the main column caps at 56ch — about 73 characters a line in
+   this typeface, inside the owner's 45–75 band. Headings, table cells and
+   the result slip keep their own widths. */
+main p, main li, main dd, main figcaption { max-width: 56ch; }
+/* The nudge (owner B23): an empty submit focuses the score field and marks
+   it — the border warms and a soft ring lands under the focus outline the
+   owner already liked. */
+main input[aria-invalid="true"],
+main .tool input[aria-invalid="true"] {
+  border-color: #b3541e;
+  box-shadow: 0 0 0 3px rgba(179, 84, 30, 0.16);
+}
+/* Figures (the method page's two-read diagram, the comparison page's scale
+   ladder): fluid to their column, never poking past the text measure. */
+figure.doc-figure { margin: 16px 0 10px; }
+.doc-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.doc-figure figcaption { margin-top: 8px; }
+
 /* Comparison page: the four per-test cards scan as a 2x2 grid; the
    one-column override below 900px stands. */
 @media (min-width: 901px) {
   ul.test-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Contact help list: bounded cards, one glance each. */
+/* Contact help list: bounded cards, one glance each — the bold lead sits on
+   its own line, the detail below it (owner B26). */
 .help-list li {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 14px 16px;
 }
+.help-list li strong { display: block; margin-bottom: 2px; }
 
 /* Converter button: pointer cursor and a visible hover lift; the busy state
    keeps its own look. */
-button.primary { cursor: pointer; transition: filter 150ms ease, box-shadow 150ms ease, transform 150ms ease; }
-button.primary:hover:not([aria-busy="true"]) { filter: brightness(0.93); box-shadow: 0 10px 24px rgba(43, 30, 8, 0.25); }
+button.primary { cursor: pointer; transition: box-shadow 150ms ease, transform 150ms ease; }
+button.primary:hover:not([aria-busy="true"]):not([data-idle]) { background: #e2a41e; box-shadow: 0 10px 24px rgba(43, 30, 8, 0.25); }
 button.primary:active:not([aria-busy="true"]) { transform: translateY(1px); }
+/* Owner request B25: the idle ("Type your score") button answers a hover with
+   an instant colour step — filter is not transitioned, so the first frame of
+   a hover shot already differs from the resting shot. */
+button.primary[data-idle]:hover { filter: brightness(0.9); box-shadow: 0 8px 20px rgba(43, 30, 8, 0.22); }
 
 /* The slip's error state keeps the "Your equivalent" title in place. */
 .equiv-title { font-weight: 600; margin-bottom: 6px; }
@@ -578,6 +617,11 @@ button.primary:active:not([aria-busy="true"]) { transform: translateY(1px); }
 /* Caveat rows under the sources grid share the sources row style. */
 .caveat-list { margin-top: 16px; }
 
+/* Prose bullets (renderBody): a real list instead of literal "- " lines. */
+.prose-list { margin: 10px 0 0; padding-left: 22px; display: grid; gap: 8px; }
+.prose-list li { font-size: 16px; line-height: 1.55; }
+.prose-list li::marker { color: var(--muted, #5a5344); }
+
 /* Full-width banner band (owner request: one edge-to-edge picture). */
 .banner-band { margin: 0; }
 .banner-band figure.photo { margin: 0; }
@@ -590,4 +634,5 @@ button.primary:active:not([aria-busy="true"]) { transform: translateY(1px); }
 /* Closing band: one line and the tool's own verb, back to the converter. */
 .closing { text-align: center; }
 .closing p { margin-inline: auto; }
-.closing-link { display: inline-block; margin-top: 10px; font-weight: 600; }
+.closing-link { display: inline-block; margin-top: 10px; font-weight: 600; padding: 5px 2px; text-decoration: underline; text-underline-offset: 3px; }
+.closing-link:hover { text-decoration-thickness: 2px; filter: brightness(0.82); }

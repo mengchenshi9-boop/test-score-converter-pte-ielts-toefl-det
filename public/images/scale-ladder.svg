@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" width="680" height="380" role="img">
+  <rect x="1.5" y="1.5" width="677" height="377" rx="14" fill="#fffaf0" stroke="#d8cdb4" stroke-width="2"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" fill="#0b2b38">
+    <text x="24" y="72" font-size="16" font-weight="600">IELTS</text>
+    <rect x="160" y="52" width="490" height="30" rx="7" fill="#e2a41e"/>
+    <text x="172" y="72" font-size="13">0</text>
+    <text x="638" y="72" font-size="13" text-anchor="end">9</text>
+
+    <text x="24" y="152" font-size="16" font-weight="600">PTE Academic</text>
+    <rect x="160" y="132" width="490" height="30" rx="7" fill="#f2b33d"/>
+    <text x="172" y="152" font-size="13">10</text>
+    <text x="638" y="152" font-size="13" text-anchor="end">90</text>
+
+    <text x="24" y="232" font-size="16" font-weight="600">TOEFL iBT</text>
+    <rect x="160" y="212" width="490" height="30" rx="7" fill="#f4cf86"/>
+    <text x="172" y="232" font-size="13">0</text>
+    <text x="638" y="232" font-size="13" text-anchor="end">120</text>
+
+    <text x="24" y="312" font-size="16" font-weight="600">OET</text>
+    <text x="24" y="330" font-size="11" fill="#3f565b">per sub-test</text>
+    <rect x="160" y="292" width="490" height="30" rx="7" fill="#ddc17f"/>
+    <text x="172" y="312" font-size="13">0</text>
+    <text x="638" y="312" font-size="13" text-anchor="end">500</text>
+  </g>
+</svg>
