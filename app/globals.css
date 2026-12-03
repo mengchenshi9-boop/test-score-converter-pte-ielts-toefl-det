@@ -410,3 +410,19 @@ li a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
   .papers { grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: stretch; }
   .paper-form { transform: rotate(0.8deg); }
 }
+
+/* Compare page tables: keep the row-label column wide enough that test names
+   like "PTE Academic" read on one line (QA word-per-line at 1440px). */
+.compare-table table.data thead th:first-child,
+.compare-table table.data tbody th:first-child {
+  min-width: 13rem;
+}
+
+/* Quiet guidance beside the converter's selects: a scale move that leaves the
+   typed score unusable, or the same test in both slots, stands the slip down
+   and shows this line — helper text, never an error card. */
+.field-hint {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--slip-muted, #5b6470);
+}

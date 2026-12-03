@@ -37,7 +37,7 @@ function CompareSection({ section }: { section: Section }) {
         <div className="container">
           <h2>{section.title}{" "}</h2>
           <p>{renderRich(section.body)}{" "}</p>
-          <div className="table-card">
+          <div className="table-card compare-table">
             <table className="data">
               {table.caption ? (
                 <caption>

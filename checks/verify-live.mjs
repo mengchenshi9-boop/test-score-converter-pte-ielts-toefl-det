@@ -115,14 +115,17 @@ out = await convertTo(page, "det", "120", "pte");
 assert(/(^|\D)55(\D|$)/.test(out), "det 120 to pte", "slip: " + out.slice(0, 60));
 
 // Same test in both slots: both selects keep what the visitor picked, the
-// typed score is kept, and the refusal says why (no silent rewrite).
+// typed score is kept, and the card stands down to a visible guidance line
+// beside the selects — a control move never lands the card in its error state
+// (owner decision run_f9d91acf-a0e: never rewrite the source, never discard
+// the entered score).
 await page.selectOption('#converter select[data-tool-input="source-test"]', "pte");
 const sameSrc = await page.inputValue('#converter select[data-tool-input="source-test"]');
 const sameTgt = await page.inputValue('#converter select[data-tool-input="target-test"]');
 assert(sameSrc === "pte" && sameTgt === "pte", "same-test keeps both selects", `source ${sameSrc}, target ${sameTgt}`);
-await page.waitForFunction(() => document.querySelector("#converter")?.getAttribute("data-state") === "error", null, { timeout: 10000 });
-const sameOut = (await page.textContent("[data-tool-output]")) || "";
-assert(/different tests/i.test(sameOut), "same-test refused with guidance", "slip: " + sameOut.slice(0, 70));
+await page.waitForFunction(() => document.querySelector("#converter")?.getAttribute("data-state") === "idle", null, { timeout: 10000 });
+const sameHint = ((await page.textContent('[data-tool-hint="same-test"]')) || "").trim();
+assert(/different tests/i.test(sameHint), "same-test guidance visible beside the selects", `hint: ${sameHint.slice(0, 70)}`);
 const keptScore = await page.inputValue("#cv-score");
 assert(keptScore === "120", "same-test keeps the entered score", `score still ${keptScore}`);
 
