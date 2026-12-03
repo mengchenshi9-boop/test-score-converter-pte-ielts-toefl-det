@@ -25,23 +25,27 @@ export function BandTable({
   const top = Math.max(...rows.map((r) => r.high));
   return (
     <figure className="table-card">
-      <table>
-        <caption>{caption}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{scale.name} score</th>
-            <th scope="col">IELTS band</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.band}>
-              <td>{r.low === r.high ? String(r.low) : `${r.low}–${r.high}`}</td>
-              <td>{r.band.toFixed(1)}</td>
+      <div className="table-scroll">
+        <table className="doc-table">
+          <caption>{caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{scale.name} score</th>
+              <th scope="col">IELTS band</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.band}>
+                <td data-label={`${scale.name} score`}>
+                  {r.low === r.high ? String(r.low) : `${r.low}–${r.high}`}
+                </td>
+                <td data-label="IELTS band">{r.band.toFixed(1)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <figcaption>
         Source:{" "}
         <a href={scale.sourceUrl} target="_blank" rel="noopener noreferrer">

@@ -402,12 +402,16 @@ export default function ScoreConverter({
             id="cv-score"
             ref={scoreRef}
             data-tool-input="score"
-            type="number"
+            // type="text", not "number": a number input's ARIA role is
+            // spinbutton, which a generic runner looking for the score
+            // textbox cannot find or type into. inputMode="decimal" keeps
+            // the mobile numeric keypad. Uncontrolled (no value prop): a
+            // score typed before hydration must survive React's first
+            // render; run() reads the field, not state.
+            type="text"
             inputMode="decimal"
-            step="any"
             placeholder={t.scorePlaceholder}
             aria-label={t.scoreAria}
-            value={score}
             onChange={(event) => {
               lastInputRef.current = "score";
               fireJob("another");
@@ -449,10 +453,20 @@ export default function ScoreConverter({
           type="submit"
           className="primary"
           data-jtbd-action="convert-score"
-          aria-disabled={!typed || processing || undefined}
+          aria-disabled={processing || undefined}
+          data-idle={!typed || undefined}
           aria-busy={processing || undefined}
+          onFocus={() => {
+            // A score typed before hydration lives in the field only; sync it
+            // so the label, the dimming and the guard all see it.
+            const field = (scoreRef.current?.value ?? "").trim();
+            if (field && field !== score) setScore(field);
+          }}
           onClick={(event) => {
-            if (!typed) {
+            // Guard on the field's own value, not on state: a score can be in
+            // the input before React knows about it (pre-hydration typing).
+            const field = (scoreRef.current?.value ?? "").trim();
+            if (!field) {
               event.preventDefault();
               setNudged(true);
               scoreRef.current?.focus();
@@ -470,9 +484,16 @@ export default function ScoreConverter({
           </p>
         ) : answer === null ? (
           nudged && !typed ? (
-            <p className="err" role="status">
-              {t.errEmpty}
-            </p>
+            <>
+              <p className="err" role="status">
+                {t.errEmpty}
+              </p>
+              {/* Owner request B24 (orq_rjo14skpp2): alongside the error the
+                 result area keeps its quiet line, so a visitor still sees
+                 where the result will land; never a pre-filled result (the
+                 converter ships idle; memory, run_f9d91acf). */}
+              <p className="result-hint">{t.resultIdleHint}</p>
+            </>
           ) : (
             // Owner request B24: the result area keeps a quiet line at idle,
             // so it never reads as vanished — without ever pre-filling a

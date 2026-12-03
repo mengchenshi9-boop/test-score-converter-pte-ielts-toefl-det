@@ -463,6 +463,11 @@ li a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
   background: #d79b27;
   cursor: progress;
 }
+/* P26: the required input is empty — visibly not ready (lower contrast,
+   same shape), while the press still answers with the nudge. */
+.primary[data-idle] {
+  opacity: 0.6;
+}
 .working {
   margin: 0;
   padding-top: 4px;

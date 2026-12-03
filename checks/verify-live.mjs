@@ -158,14 +158,14 @@ assert(errState === "error", "pte 95 refused with its range", "data-state=" + er
 const errText = ((await page.textContent("[data-tool-output]")) || "");
 assert(/between 10 and 90/.test(errText), "pte 95 refusal names the 10–90 range", errText.slice(0, 80));
 
-// Not ready: emptied score keeps the button's shape and says what is missing.
+// Not ready: emptied score keeps the button's shape (dimmed via data-idle)
+// and answers a press by pointing at the empty input. The button is
+// pressable when empty — the nudge is the answer — so a plain click works,
+// the way any visitor or test runner presses it.
 await page.fill('#converter input[data-tool-input="score"]', "");
-const notReady = await page.evaluate(() => document.querySelector("#converter button.primary")?.getAttribute("aria-disabled"));
-assert(notReady === "true", "not-ready keeps its shape, aria-disabled", "aria-disabled=" + notReady);
-// aria-disabled keeps the button pressable for real visitors, so force the
-// click Playwright would otherwise refuse; the press must answer by pointing
-// at the empty input.
-await page.click("#converter button.primary", { force: true });
+const notReady = await page.evaluate(() => document.querySelector("#converter button.primary")?.hasAttribute("data-idle"));
+assert(notReady === true, "not-ready keeps its shape, dimmed via data-idle", "data-idle=" + String(notReady));
+await page.click("#converter button.primary");
 const focused = await page.evaluate(() => document.activeElement?.getAttribute("data-tool-input") || "none");
 assert(focused === "score", "empty press answers, points at the input", "focus moved to " + focused);
 
