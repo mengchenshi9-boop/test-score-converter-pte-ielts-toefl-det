@@ -71,22 +71,6 @@
       }
     ]
   },
-  "/images/data-sources-guide.png": {
-    "width": 867,
-    "height": 1300,
-    "variants": [
-      {
-        "src": "/images/derived/data-sources-guide.w480.avif",
-        "width": 480,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/data-sources-guide.w480.webp",
-        "width": 480,
-        "format": "webp"
-      }
-    ]
-  },
   "/images/four-tests-compare.png": {
     "width": 1880,
     "height": 1253,
@@ -118,42 +102,6 @@
       },
       {
         "src": "/images/derived/four-tests-compare.w1440.webp",
-        "width": 1440,
-        "format": "webp"
-      }
-    ]
-  },
-  "/images/hero-score-report.png": {
-    "width": 1880,
-    "height": 1253,
-    "variants": [
-      {
-        "src": "/images/derived/hero-score-report.w480.avif",
-        "width": 480,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/hero-score-report.w960.avif",
-        "width": 960,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/hero-score-report.w1440.avif",
-        "width": 1440,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/hero-score-report.w480.webp",
-        "width": 480,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/hero-score-report.w960.webp",
-        "width": 960,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/hero-score-report.w1440.webp",
         "width": 1440,
         "format": "webp"
       }

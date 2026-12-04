@@ -10,7 +10,7 @@ import { Photo } from "./Photo";
 import { renderRich } from "./rich";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SCALES, TEST_ORDER } from "@/lib/scores";
-import { ConcordanceExcerpt } from "./ScoreFigures";
+import { ConcordanceExcerpt, ScoreReportFigure } from "./ScoreFigures";
 import type { ReactNode } from "react";
 import type { NativeRouteProps } from "./registry";
 
@@ -71,40 +71,17 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
           <div>
             <h2>{section.title}{" "}</h2>
             {sourceParas(section, 0).slice(0, 1)}
-            <div className="src-items">
+            <ul className="source-list" aria-label="The source table behind each test">
               {(section.items ?? []).map((item) => (
-                <div key={item.label} className="src-item">
-                  <h3>{item.label}{" "}</h3>
-                  <p>{renderRich(item.body)}{" "}</p>
-                </div>
+                <li key={item.label}>
+                  <strong>{item.label}{" "}</strong>
+                  <span>{renderRich(item.body)}{" "}</span>
+                </li>
               ))}
-            </div>
+            </ul>
             {sourceParas(section, 1)}
           </div>
         </div>
-        <figure className="band-photo">
-          <picture>
-            <source type="image/avif" srcSet="/images/derived/four-tests-compare.w480.avif 480w, /images/derived/four-tests-compare.w960.avif 960w, /images/derived/four-tests-compare.w1440.avif 1440w" sizes="100vw" />
-            <source type="image/webp" srcSet="/images/derived/four-tests-compare.w480.webp 480w, /images/derived/four-tests-compare.w960.webp 960w, /images/derived/four-tests-compare.w1440.webp 1440w" sizes="100vw" />
-            <img
-              src="/images/four-tests-compare.png"
-              alt="Rows of empty exam-hall desks with green chairs; the nearest desk holds a test paper, an answer sheet and a yellow pencil"
-              width={1880}
-              height={1253}
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-          <figcaption>
-            <div className="container">
-              <p>
-                Pearson, the IELTS partners, ETS and Duolingo publish the tables
-                this converter reads — written for scores earned in rooms like
-                these.
-              </p>
-            </div>
-          </figcaption>
-        </figure>
       </section>
     );
   }
@@ -117,18 +94,32 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
           <div>
             <h2>{section.title}{" "}</h2>
             <p>{renderRich(section.body)}{" "}</p>
-            <ul className="scale-list" aria-label="The four scales at a glance">
-              {TEST_ORDER.map((id) => (
-                <li key={id}>
-                  <span className="scale-name">{SCALES[id].name}{" "}</span>
-                  <span className="scale-pub">{SCALES[id].publisher}{" "}</span>
-                  <span className="scale-range">
-                    {SCALES[id].min}–{SCALES[id].max}
-                    {SCALES[id].scaleTag ? ` (${SCALES[id].scaleTag})` : ""}{" "}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            {/* The scales as a real table: one small landing point per screen
+                between the excerpt table above and the questions below. */}
+            <div className="table-card scale-card">
+              <table className="data scale-table" aria-label="The four scales at a glance">
+                <caption>The four scales at a glance</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Test</th>
+                    <th scope="col">Published by</th>
+                    <th scope="col">Score range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {TEST_ORDER.map((id) => (
+                    <tr key={id}>
+                      <td data-label="Test">{SCALES[id].name}</td>
+                      <td data-label="Published by">{SCALES[id].publisher}</td>
+                      <td data-label="Score range">
+                        {SCALES[id].min}–{SCALES[id].max}
+                        {SCALES[id].scaleTag ? ` (${SCALES[id].scaleTag})` : ""}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             {actions}
           </div>
           <Photo
@@ -176,23 +167,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 <ScoreConverter t={t} />{" "}
                 <p className="lede">{renderRich(content.heroText)}{" "}</p>
               </div>
-              <figure className="stage-fig">
-          <picture>
-            <source type="image/avif" srcSet="/images/derived/hero-score-report.w480.avif 480w, /images/derived/hero-score-report.w960.avif 960w, /images/derived/hero-score-report.w1440.avif 1440w" sizes="(min-width: 900px) 440px, 100vw" />
-            <source type="image/webp" srcSet="/images/derived/hero-score-report.w480.webp 480w, /images/derived/hero-score-report.w960.webp 960w, /images/derived/hero-score-report.w1440.webp 1440w" sizes="(min-width: 900px) 440px, 100vw" />
-            <img
-              src="/images/hero-score-report.png"
-              alt="A pen resting on an open notebook beside an open laptop on a wooden desk"
-              width={1880}
-              height={1253}
-              fetchPriority="high"
-            />
-          </picture>
-          <figcaption>
-            Notebook and pen for the application form, the converter open on the
-            laptop — the desk this page is built for.
-          </figcaption>
-        </figure>
+              <ScoreReportFigure />
             </div>
           </div>
         </div>
