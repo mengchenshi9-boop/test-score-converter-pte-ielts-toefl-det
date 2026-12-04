@@ -176,15 +176,22 @@
 .steps strong { display: block; font-size: 16px; }
 .steps li p { margin: 3px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
 
-/* Reading column for legal and comparison prose. It starts on the site's one
-   content edge (every block on every page reads from that edge); its width,
-   not a centred box, sets the measure. */
-.doc-col { max-width: 65ch; }
+/* Reading column for legal and comparison prose. Owner measure: 45–75
+   characters a line (the terms paragraphs ran ~92), and the comparison
+   page's "How to decide" column centred at 720–800 px wide. Instrument Sans
+   overshoots ch (~1.28 characters per ch — a 76ch cap measured ~97), so cap
+   in pixels, not ch: 736 px at the 18 px body size reads ~74 characters. */
+.doc-col { max-width: 736px; margin-inline: auto; }
+.doc-col p, .doc-col li { font-size: 18px; }
 .stage-slim { padding-block: var(--space-4) var(--space-2); }
 .doc-body { padding-block: var(--space-3) var(--space-5); }
 .doc-body section { margin-top: var(--space-4); }
 .doc-body h2 { margin-bottom: var(--space-2); }
 .doc-col .lede { max-width: none; }
+
+/* Owner measure (home, orq_r1x5uqsozl): top-level prose paragraphs cap at
+   45–75 characters a line; the "independent" paragraph ran ~92. */
+.band .container > p { max-width: 66ch; }
 
 /* Data table, on a slip. */
 .table-card {
@@ -410,3 +417,75 @@ li a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
   .papers { grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: stretch; }
   .paper-form { transform: rotate(0.8deg); }
 }
+
+/* --- Converter press states (owner requests orq_r1j47z0nrg, orq_r1debtgj1n,
+   orq_rb8of5s1wc): the press answers at once with a busy spinner, working
+   label and status line while the tables are read (~700 ms); the idle
+   guidance line stays in place when the score is emptied (orq_rjo14skpp2);
+   the empty-field nudge highlights the score input only — the two test
+   selects keep their rest look (orq_r14o2b9v1n). */
+.btn-spin {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 2px solid currentColor;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: cv-spin 0.7s linear infinite;
+}
+@keyframes cv-spin { to { transform: rotate(360deg); } }
+#converter button.primary[data-busy] { cursor: progress; }
+.busy-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.busy-note::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 2px solid currentColor;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  animation: cv-spin 0.7s linear infinite;
+}
+.idle-note {
+  min-height: 24px;
+  margin: 0;
+  font-size: 15px;
+  color: var(--slip-muted);
+}
+.field-error input {
+  border-color: #8f2f2c;
+  box-shadow: 0 0 0 1px #8f2f2c;
+}
+/* Score-first entry row: the only input on the first screen — the two test
+   scales move into "More options" below the answer slot (orq_rcd918w92r). */
+.tool .row.row-entry { grid-template-columns: minmax(0, 1fr); }
+.row-entry .field { max-width: 460px; }
+.tool-more {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 2px solid var(--slip-alt);
+  display: grid;
+  gap: 12px;
+}
+.tool-more-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--slip-muted);
+}
+.tool-more-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 560px) { .tool-more-row { grid-template-columns: minmax(0, 1fr); } }
+/* The scales as a real table — the compare-link screen's landing point. */
+.scale-card { margin-top: 14px; }

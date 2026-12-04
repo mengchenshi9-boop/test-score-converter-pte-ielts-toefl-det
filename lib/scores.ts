@@ -281,6 +281,50 @@ export function convert(sourceId: TestId, rawScore: string, targetId: TestId): C
   let pivot: number;
   const sourceBand =
     sourceId === "ielts" ? bandForScore("ielts", sourceValue) : bandForScore(sourceId, sourceValue);
+  // Same scale in both slots: the score carries over as-is — the published
+  // band it already sits in is its own equivalent. Picking the test the score
+  // is already on is answered honestly (owner decision 2026-12-02): no slot
+  // is rewritten, no input lost, and the slip reads on one published table.
+  if (sourceId === targetId) {
+    if (sourceId === "ielts") {
+      const band = sourceBand ?? bandForPivot("ielts", sourceValue);
+      if (!band) {
+        return fail("below-table", source, failContext);
+      }
+      return {
+        ok: true,
+        source,
+        target,
+        sourceValue,
+        rounded,
+        pivotBand: sourceValue,
+        value: sourceValue,
+        display: sourceValue.toFixed(1),
+        sourceBand: band,
+        targetBand: band,
+        recheck: source.recheck || target.recheck,
+        sources,
+      };
+    }
+    if (!sourceBand || sourceValue < source.tableStartsAt) {
+      return fail("below-table", source, failContext);
+    }
+    return {
+      ok: true,
+      source,
+      target,
+      sourceValue,
+      rounded,
+      pivotBand: sourceBand.band,
+      value: sourceValue,
+      display: String(Math.round(sourceValue)),
+      sourceBand,
+      targetBand: sourceBand,
+      recheck: source.recheck || target.recheck,
+      sources,
+    };
+  }
+
   if (sourceId === "ielts") {
     pivot = sourceValue;
   } else {

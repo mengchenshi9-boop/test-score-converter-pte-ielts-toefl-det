@@ -33,7 +33,9 @@ const primary = {
   convertPending: "Type your score",
   convertReady: "Convert score",
   convertWorking: "Reading the tables…",
+  convertBusyStatus: "Reading the published tables…",
   errEmpty: "Type the score you want to convert first.",
+  moreOptionsLabel: "More options",
 
   // Score converter — the slip
   slipTitle: "Your equivalent",

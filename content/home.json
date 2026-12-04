@@ -65,29 +65,29 @@
     {
       "id": "compare-link",
       "title": "Not sure which test to take?",
-      "body": "If you are still choosing between them, [compare the four tests side by side](/ielts-vs-pte-vs-oet-vs-toefl/) first, then come back with your score."
+      "body": "Still choosing? [Compare the four tests side by side](/ielts-vs-pte-vs-oet-vs-toefl/), then come back with your score."
     }
   ],
   "faq": [
     {
       "question": "Is a converted score something I can submit?",
-      "answer": "No. A converted score is a reference reading of the score you already hold, not a new result. If your application needs an official score on the other scale, you sit that test. Use the conversion to check whether your current result clears a required minimum before you pay for another exam."
+      "answer": "No. It is a reference reading of the score you hold — check a required minimum with it, and sit the test when an application wants an official result."
     },
     {
       "question": "Do I need an account, and do you keep my score?",
-      "answer": "No account, no upload, no sign-up. You enter a number, the conversion happens in your browser, and the number is not stored or sent anywhere. The details are on our [privacy page](/privacy/)."
+      "answer": "No account, no upload: the conversion runs in your browser and the number is never stored — details on our [privacy page](/privacy/)."
     },
     {
       "question": "How long are converted scores valid for?",
-      "answer": "Test scores are generally valid for two years from the test date, and individual institutions may apply shorter or longer limits. A converted score never extends that window, so check the date on your original result and confirm the limit with the institution before you apply."
+      "answer": "Scores are generally valid for two years; institutions may set other limits, and a conversion never extends them — confirm with the institution before you apply."
     },
     {
       "question": "Is this an official converter?",
-      "answer": "No. It is an independent tool that reads the publishers' own concordance tables and shows you the source of each number. It is not run or endorsed by Pearson, IELTS, ETS or Duolingo, and the equivalent it gives is a reference, not an official score report."
+      "answer": "No. It reads the publishers' own tables, cites the source of every number, and is not run or endorsed by Pearson, IELTS, ETS or Duolingo."
     },
     {
       "question": "Something looks wrong — can I flag it?",
-      "answer": "Yes. If a result contradicts the official table you are looking at, [write to us](/contact/) with the score you entered, the direction you converted in, and what you expected, and we will check the table."
+      "answer": "Yes — [write to us](/contact/) with the score you entered, the direction and what you expected, and we will check the table."
     }
   ],
   "schema": {

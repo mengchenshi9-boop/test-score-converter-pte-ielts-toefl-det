@@ -94,18 +94,32 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
           <div>
             <h2>{section.title}{" "}</h2>
             <p>{renderRich(section.body)}{" "}</p>
-            <ul className="scale-list" aria-label="The four scales at a glance">
-              {TEST_ORDER.map((id) => (
-                <li key={id}>
-                  <span className="scale-name">{SCALES[id].name}{" "}</span>
-                  <span className="scale-pub">{SCALES[id].publisher}{" "}</span>
-                  <span className="scale-range">
-                    {SCALES[id].min}–{SCALES[id].max}
-                    {SCALES[id].scaleTag ? ` (${SCALES[id].scaleTag})` : ""}{" "}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            {/* The scales as a real table: one small landing point per screen
+                between the excerpt table above and the questions below. */}
+            <div className="table-card scale-card">
+              <table className="data scale-table" aria-label="The four scales at a glance">
+                <caption>The four scales at a glance</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Test</th>
+                    <th scope="col">Published by</th>
+                    <th scope="col">Score range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {TEST_ORDER.map((id) => (
+                    <tr key={id}>
+                      <td data-label="Test">{SCALES[id].name}</td>
+                      <td data-label="Published by">{SCALES[id].publisher}</td>
+                      <td data-label="Score range">
+                        {SCALES[id].min}–{SCALES[id].max}
+                        {SCALES[id].scaleTag ? ` (${SCALES[id].scaleTag})` : ""}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             {actions}
           </div>
           <Photo

@@ -18,16 +18,11 @@ export function ScoreReportFigure() {
       <div className="papers">
         <div className="paper paper-report">
           <p className="paper-head">PTE Academic</p>
-          <p className="paper-sub">Official score report</p>
           <p className="paper-num">79</p>
           <p className="paper-cap">Overall band score</p>
         </div>
         <div className="paper paper-form">
           <p className="paper-head">Application form</p>
-          <div className="paper-row">
-            <span>Test</span>
-            <span>IELTS Academic</span>
-          </div>
           <div className="paper-row">
             <span>Overall band</span>
             <span className="paper-entry">{band}</span>
