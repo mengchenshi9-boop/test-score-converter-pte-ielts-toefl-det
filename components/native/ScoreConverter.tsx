@@ -215,6 +215,33 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   const state: "idle" | "busy" | "success" | "error" =
     busy ? "busy" : answer === null ? "idle" : answer.r.ok ? "success" : "error";
 
+  // The owner's data view (P27): each finished job is reported once, at the
+  // visitor's first action after its result or failure landed — adjust (they
+  // edit an input), retry (they convert again) or leave (pagehide).
+  type Job = { outcome: "ok" | "error"; reason: string; ms: number };
+  const pendingJob = useRef<Job | null>(null);
+
+  function emitJob(next: "adjust" | "retry" | "leave") {
+    const job = pendingJob.current;
+    if (!job) return;
+    pendingJob.current = null;
+    track("tool_job", {
+      tool: "score-converter",
+      outcome: job.outcome,
+      reason: job.reason,
+      ms: job.ms,
+      next,
+    });
+  }
+
+  function adjust() {
+    if (answer) emitJob("adjust");
+  }
+
+  function failReason(r: ConversionFail): string {
+    return r.reason === "format" ? "format" : r.reason === "range" ? "out_of_range" : "below_table";
+  }
+
   function run() {
     if (!typed) {
       setNudged(true);
@@ -222,6 +249,7 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
       return;
     }
     setNudged(false);
+    emitJob("retry"); // the visitor converts again: the previous job ends here
     if (busy) return; // this press is already being answered
     setBusy(true);
     const { sourceTest: from, targetTest: to } = latest.current;
@@ -236,6 +264,14 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
       const r = convert(cur.sourceTest, cur.score, cur.targetTest);
       setAnswer({ r, source: cur.sourceTest, score: cur.score.trim(), target: cur.targetTest });
       setBusy(false);
+      if (!r.ok) {
+        // P27: a failed core action leaves a backend record too, with a short
+        // reason code of the site's own — never the score itself.
+        track("task_error", { reason: failReason(r), from: cur.sourceTest, to: cur.targetTest });
+        pendingJob.current = { outcome: "error", reason: failReason(r), ms: WORK_MS };
+      } else {
+        pendingJob.current = { outcome: "ok", reason: "converted", ms: WORK_MS };
+      }
       track("score_converter_complete", {
         tool: "score-converter",
         from: cur.sourceTest,
@@ -246,12 +282,13 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   }
 
   // After the first press the answer follows the inputs: type a score and the
-  // slip recomputes in place — into the engine's own rejection as well, which
-  // is a terminal state, never a stand-down (an out-of-range score must land
-  // on "Enter a score between 10 and 90", not on a card that waits forever).
-  // Empty the score and the slip stands down to the guidance line, in place.
-  // While the tables are being read the live recompute stands aside, so the
-  // busy window ends on the answer to the press, not an older edit.
+  // slip recomputes in place. A change that makes the pending answer invalid
+  // (the test selects moved, the score now sits outside the new test's
+  // published range) stands the slip down to the guidance line — an edit of
+  // the inputs is not a failure, and the visitor's next press answers it.
+  // Empty the score and the slip stands down the same way, in place. While
+  // the tables are being read the live recompute stands aside, so the busy
+  // window ends on the answer to the press, not an older edit.
   useEffect(() => {
     if (busy) return;
     if (score.trim().length === 0) {
@@ -259,8 +296,28 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
       return;
     }
     const r = convert(sourceTest, score, targetTest);
+    if (!r.ok) {
+      // A failed press sets a deliberate terminal error answer; the live
+      // recompute keeps it while the inputs still match, and stands down
+      // only answers an edit has made stale.
+      setAnswer((prev) =>
+        prev && !prev.r.ok &&
+        prev.source === sourceTest && prev.score === score.trim() &&
+        prev.target === targetTest
+          ? prev
+          : null,
+      );
+      return;
+    }
     setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
   }, [busy, sourceTest, score, targetTest]);
+
+  // A job still open when the visitor leaves is reported as "leave" (P27).
+  useEffect(() => {
+    const onHide = () => emitJob("leave");
+    window.addEventListener("pagehide", onHide);
+    return () => window.removeEventListener("pagehide", onHide);
+  }, []);
 
   // No dangling window when the page goes away.
   useEffect(
@@ -297,7 +354,10 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
             aria-label={t.scoreAria}
             aria-invalid={nudged && !typed ? "true" : undefined}
             value={score}
-            onChange={(event) => setScore(event.target.value)}
+            onChange={(event) => {
+              adjust();
+              setScore(event.target.value);
+            }}
           />
         </div>
       </div>
@@ -347,7 +407,10 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
               data-tool-input="source-test"
               aria-label={t.sourceTestAria}
               value={sourceTest}
-              onChange={(event) => setSourceTest(event.target.value as TestId)}
+              onChange={(event) => {
+                adjust();
+                setSourceTest(event.target.value as TestId);
+              }}
             >
               {TEST_ORDER.map((id) => (
                 <option key={id} value={id}>
@@ -364,7 +427,10 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
               data-tool-input="target-test"
               aria-label={t.targetTestAria}
               value={targetTest}
-              onChange={(event) => setTargetTest(event.target.value as TestId)}
+              onChange={(event) => {
+                adjust();
+                setTargetTest(event.target.value as TestId);
+              }}
             >
               {TEST_ORDER.map((id) => (
                 <option key={id} value={id}>

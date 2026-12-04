@@ -274,6 +274,42 @@ dl.faq dd { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 
 .stage-main .lede { max-width: 58ch; }
 .slip-title { font-size: 13px; font-weight: 600; color: var(--slip-muted); margin: 0; }
 .band-line { font-size: 15px; color: var(--slip-muted); margin: 8px 0 0; }
+
+/* The page's one-line close: short prose beside the tool's own verb,
+   pointing back to the converter at the top of the page. */
+/* Columns match the stage grid above, so the close's second column
+   starts on the same line as every other section's second column. */
+.band-close .close-row {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: var(--space-4);
+  align-items: center;
+}
+.band-close p { margin: 0; max-width: 60ch; }
+@media (max-width: 900px) {
+  .band-close .close-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* DET scale figure: the chart's thirty-one five-point slots, drawn from
+   the same rows as the table above it. */
+.det-scale { margin: var(--space-4) 0 0; }
+.det-scale .track {
+  display: flex;
+  gap: 1px;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.det-scale .seg { background: var(--accent, #2f6f5f); }
+.det-scale .seg-under { background: #d9e5e0; }
+.det-scale .scale-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--secondary);
+  margin-top: 4px;
+}
+.det-scale figcaption { font-size: 14px; color: var(--secondary); margin-top: 8px; }
 .ruler-cap { font-size: 13px; color: var(--slip-muted); margin: 0 0 6px; }
 .ruler + .ruler { margin-top: 16px; }
 .recheck { margin-top: 16px; }
@@ -436,6 +472,10 @@ li a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
 }
 @keyframes cv-spin { to { transform: rotate(360deg); } }
 #converter button.primary[data-busy] { cursor: progress; }
+/* The converter's main button answers the pointer (owner request: hover
+   feedback on "Convert score"). */
+button.primary:hover:not(:disabled) { background: #e2a41e; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18); cursor: pointer; }
+button.primary:active:not(:disabled) { background: #c88c10; transform: translateY(1px); }
 .busy-note {
   display: flex;
   align-items: center;

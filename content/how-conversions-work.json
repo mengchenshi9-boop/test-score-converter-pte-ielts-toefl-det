@@ -65,7 +65,7 @@
     {
       "id": "sources",
       "title": "Sources, and when they were last checked",
-      "body": "Every table on this site is read from the publisher's own page. All four were re-read on 2026-11-29.",
+      "body": "Every table on this site is read from the publisher's own page. All four were re-read on 2026-12-04.",
       "items": [
         {
           "title": "Pearson — PTE Academic",
@@ -97,7 +97,7 @@
     },
     {
       "question": "Why do other sites show different numbers?",
-      "answer": "Mostly because they copy older tables. The 2021 Pearson concordance, still widely reproduced, put IELTS 7.0 at PTE 65–72; the July 2025 study puts it at 63–70 — so a PTE 63 that sat in band 6.5 on the old table (58–64) reads 7.0 now. Check the date on any conversion you rely on."
+      "answer": "Mostly because they copy older tables. The 2021 Pearson concordance, still widely reproduced, put IELTS 7.0 at PTE 79–83; the July 2025 study puts it at 63–70 — so a PTE 63 that sat in band 5.5 on the old table (58–64) reads 7.0 now. Check the date on any conversion you rely on."
     }
   ],
   "schema": {

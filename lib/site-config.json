@@ -1197,8 +1197,8 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap"
+    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=optional",
+    "https://fonts.googleapis.com/css2?family=Instrument+Serif&display=optional"
   ],
   "ogImage": "/images/four-tests-compare.png",
   "brandLogo": "/brand/logo.svg",
