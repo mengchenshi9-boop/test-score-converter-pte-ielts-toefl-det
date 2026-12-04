@@ -1,4 +1,20 @@
 {
+  "/images/book-pages-closeup.jpg": {
+    "width": 683,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/images/derived/book-pages-closeup.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/book-pages-closeup.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/compare-link-books.png": {
     "width": 1813,
     "height": 1300,
@@ -71,18 +87,80 @@
       }
     ]
   },
-  "/images/data-sources-guide.png": {
-    "width": 867,
-    "height": 1300,
+  "/images/deadline-clock-still.jpg": {
+    "width": 1024,
+    "height": 683,
     "variants": [
       {
-        "src": "/images/derived/data-sources-guide.w480.avif",
+        "src": "/images/derived/deadline-clock-still.w480.avif",
         "width": 480,
         "format": "avif"
       },
       {
-        "src": "/images/derived/data-sources-guide.w480.webp",
+        "src": "/images/derived/deadline-clock-still.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/deadline-clock-still.w480.webp",
         "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/deadline-clock-still.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/dictionary-entry-closeup.jpg": {
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "src": "/images/derived/dictionary-entry-closeup.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/dictionary-entry-closeup.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/dictionary-entry-closeup.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/dictionary-entry-closeup.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/diploma-seal-flatlay.jpg": {
+    "width": 1024,
+    "height": 907,
+    "variants": [
+      {
+        "src": "/images/derived/diploma-seal-flatlay.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/diploma-seal-flatlay.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/diploma-seal-flatlay.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/diploma-seal-flatlay.w960.webp",
+        "width": 960,
         "format": "webp"
       }
     ]
@@ -123,42 +201,6 @@
       }
     ]
   },
-  "/images/hero-score-report.png": {
-    "width": 1880,
-    "height": 1253,
-    "variants": [
-      {
-        "src": "/images/derived/hero-score-report.w480.avif",
-        "width": 480,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/hero-score-report.w960.avif",
-        "width": 960,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/hero-score-report.w1440.avif",
-        "width": 1440,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/hero-score-report.w480.webp",
-        "width": 480,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/hero-score-report.w960.webp",
-        "width": 960,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/hero-score-report.w1440.webp",
-        "width": 1440,
-        "format": "webp"
-      }
-    ]
-  },
   "/images/how-to-use-phone.png": {
     "width": 1880,
     "height": 1253,
@@ -191,6 +233,58 @@
       {
         "src": "/images/derived/how-to-use-phone.w1440.webp",
         "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/proficiency-certificate.jpg": {
+    "width": 1024,
+    "height": 818,
+    "variants": [
+      {
+        "src": "/images/derived/proficiency-certificate.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/proficiency-certificate.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/proficiency-certificate.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/proficiency-certificate.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/study-stack-books.jpg": {
+    "width": 1024,
+    "height": 683,
+    "variants": [
+      {
+        "src": "/images/derived/study-stack-books.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/study-stack-books.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/study-stack-books.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/study-stack-books.w960.webp",
+        "width": 960,
         "format": "webp"
       }
     ]

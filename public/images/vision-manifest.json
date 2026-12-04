@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T18:22:24.924Z",
+  "updatedAt": "2026-12-04T09:20:00.000Z",
   "assets": {
     "/images/compare-link-books.png": {
       "path": "/images/compare-link-books.png",
@@ -58,34 +58,6 @@
       "annotatedAt": "2026-11-28T18:22:24.924Z",
       "sourceEtag": "896c747cdce7bdb9d1f84a8581a3a2f7"
     },
-    "/images/data-sources-guide.png": {
-      "path": "/images/data-sources-guide.png",
-      "width": 867,
-      "height": 1300,
-      "orientation": "portrait",
-      "dominantColors": [],
-      "contentDescription": "Overhead view of a desk with a laptop showing a green screen, an open printed book held by two hands, markers, and a potted plant by a window.",
-      "subjectTags": [
-        "book",
-        "laptop",
-        "hands",
-        "desk",
-        "plant",
-        "study"
-      ],
-      "composition": "full-scene",
-      "textDensity": "some",
-      "qualityScore": 84,
-      "suitableRoles": [
-        "section-media",
-        "gallery-media",
-        "atmospheric-background"
-      ],
-      "usage": "page",
-      "annotator": "vlm",
-      "annotatedAt": "2026-11-28T18:22:24.924Z",
-      "sourceEtag": "8e61bd7635490756445895a51e512f3e"
-    },
     "/images/four-tests-compare.png": {
       "path": "/images/four-tests-compare.png",
       "width": 1880,
@@ -114,33 +86,6 @@
       "annotatedAt": "2026-11-28T18:22:24.924Z",
       "sourceEtag": "423f143b4168f16c834e8866cbcceac2"
     },
-    "/images/hero-score-report.png": {
-      "path": "/images/hero-score-report.png",
-      "width": 1880,
-      "height": 1253,
-      "orientation": "landscape",
-      "dominantColors": [],
-      "contentDescription": "A wooden desk in daylight with an open silver laptop showing a dark screen, a beige notebook with an orange spine, and a black pen resting on the notebook.",
-      "subjectTags": [
-        "laptop",
-        "notebook",
-        "pen",
-        "desk",
-        "workspace"
-      ],
-      "composition": "full-scene",
-      "textDensity": "none",
-      "qualityScore": 88,
-      "suitableRoles": [
-        "hero-subject",
-        "section-media",
-        "atmospheric-background"
-      ],
-      "usage": "page",
-      "annotator": "vlm",
-      "annotatedAt": "2026-11-28T18:22:24.924Z",
-      "sourceEtag": "6542c01602177c3eb7f216c53446afd1"
-    },
     "/images/how-to-use-phone.png": {
       "path": "/images/how-to-use-phone.png",
       "width": 1880,
@@ -167,6 +112,164 @@
       "annotator": "vlm",
       "annotatedAt": "2026-11-28T18:22:24.924Z",
       "sourceEtag": "e1052df6f5b03f3c46425ed27e0e5382"
+    },
+    "/images/study-stack-books.jpg": {
+      "path": "/images/study-stack-books.jpg",
+      "width": 1024,
+      "height": 683,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person seen from the chest down in a dark jacket, carrying a tall stack of colourful books with both arms across a grassy field.",
+      "subjectTags": [
+        "books",
+        "stack",
+        "student",
+        "carrying",
+        "outdoors"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "engineer",
+      "annotatedAt": "2026-12-04T09:20:00.000Z",
+      "sourceEtag": "8b06e85d820690745463099b9727ea4f"
+    },
+    "/images/book-pages-closeup.jpg": {
+      "path": "/images/book-pages-closeup.jpg",
+      "width": 683,
+      "height": 1024,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Macro photograph of a fan of colourful book page edges curling like a wave; shallow depth of field, no readable text.",
+      "subjectTags": [
+        "books",
+        "pages",
+        "macro",
+        "paper",
+        "texture"
+      ],
+      "composition": "close-up",
+      "textDensity": "none",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "engineer",
+      "annotatedAt": "2026-12-04T09:20:00.000Z",
+      "sourceEtag": "7b2283f90548ac15be1885f0dad7011d"
+    },
+    "/images/proficiency-certificate.jpg": {
+      "path": "/images/proficiency-certificate.jpg",
+      "width": 1024,
+      "height": 818,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A 1932 New Zealand University 'Certificate of Proficiency' examination document photographed flat: printed headings, handwritten name and subjects, red departmental crest.",
+      "subjectTags": [
+        "certificate",
+        "document",
+        "exam",
+        "archive",
+        "paper"
+      ],
+      "composition": "document-flat-lay",
+      "textDensity": "much",
+      "qualityScore": 83,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "engineer",
+      "annotatedAt": "2026-12-04T09:20:00.000Z",
+      "sourceEtag": "5fe853601cae8d14c61ed03c7ec4af69"
+    },
+    "/images/dictionary-entry-closeup.jpg": {
+      "path": "/images/dictionary-entry-closeup.jpg",
+      "width": 960,
+      "height": 640,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Macro of an English dictionary page with the highlighted entry 'tax return'; the surrounding definitions fall out of focus.",
+      "subjectTags": [
+        "dictionary",
+        "definition",
+        "lookup",
+        "print",
+        "close-up"
+      ],
+      "composition": "close-up",
+      "textDensity": "much",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "engineer",
+      "annotatedAt": "2026-12-04T09:20:00.000Z",
+      "sourceEtag": "1c53599ea597140d884081e1d9dd2871"
+    },
+    "/images/diploma-seal-flatlay.jpg": {
+      "path": "/images/diploma-seal-flatlay.jpg",
+      "width": 1024,
+      "height": 907,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "An aged parchment diploma with a raised embossed seal, faded ink and soft creases, photographed flat on a dark surface.",
+      "subjectTags": [
+        "diploma",
+        "seal",
+        "parchment",
+        "certificate",
+        "archive"
+      ],
+      "composition": "document-flat-lay",
+      "textDensity": "some",
+      "qualityScore": 81,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "engineer",
+      "annotatedAt": "2026-12-04T09:20:00.000Z",
+      "sourceEtag": "3249a1ef2f27a3a6bd3c901ce1e32fcb"
+    },
+    "/images/deadline-clock-still.jpg": {
+      "path": "/images/deadline-clock-still.jpg",
+      "width": 1024,
+      "height": 683,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A black analogue alarm clock standing on pale rock in low light, its face sharp against a dark, moody background.",
+      "subjectTags": [
+        "clock",
+        "time",
+        "deadline",
+        "still-life",
+        "dark"
+      ],
+      "composition": "still-life",
+      "textDensity": "none",
+      "qualityScore": 83,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "engineer",
+      "annotatedAt": "2026-12-04T09:20:00.000Z",
+      "sourceEtag": "9eb517e1d29f449091564117ef5068fc"
     }
   },
   "vision": {

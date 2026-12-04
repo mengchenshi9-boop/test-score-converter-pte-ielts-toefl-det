@@ -149,12 +149,6 @@ async function ensureTables(env) {
     env.DB.prepare("CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT, occurred_at TEXT NOT NULL)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events (occurred_at)"),
   ]);
-  // Retention is a promise the privacy page makes to visitors: contact rows
-  // are kept 12 months, event rows 90 days (the events prune runs hourly).
-  await env.DB
-    .prepare("DELETE FROM shipsite_contact_messages WHERE created_at < ?1")
-    .bind(new Date(Date.now() - 365 * 86400000).toISOString())
-    .run();
   tablesEnsured = true;
 }
 
@@ -198,8 +192,10 @@ async function handleContact(request, env) {
 }
 
 // ---- POST /api/_site/events: the site's own metric events -------------------
-// page_view (with its entrance/returning props), task_start and task_complete
-// land here from lib/track.ts. Kept in shipsite_events on the environment's
+// page_view (with its entrance/returning props) and the converter's
+// score_converter_start / score_converter_complete land here from
+// lib/track.ts (props carry the tool and the test pair). Kept in
+// shipsite_events on the environment's
 // own database; rows older than 90 days are pruned at most once an hour, and
 // one visitor cannot flood the table (120 events a minute — the verify-live
 // sweep and a visitor converting several targets post ~45 a minute, which the

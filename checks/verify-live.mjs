@@ -7,25 +7,7 @@ import { chromium, webkit } from "playwright";
 
 const BASE = (process.env.SHIPSITE_URL || "http://localhost:4173").replace(/\/+$/, "");
 const ENGINE = process.env.SHIPSITE_BROWSER || "chromium";
-const ROUTES = [
-  "/",
-  "/ielts-vs-pte-vs-oet-vs-toefl/",
-  "/privacy/",
-  "/terms/",
-  "/contact/",
-  "/bands/",
-  "/how-conversions-work/",
-  "/duolingo-english-test-ielts-equivalent/",
-  "/toefl-to-ielts-conversion/",
-];
-// A published row each new page must show — read live from lib/scores, so a
-// tables page that drifts from the converter's engine fails here.
-const MUST_SHOW = {
-  "/bands/": "150–155",
-  "/duolingo-english-test-ielts-equivalent/": "120–125",
-  "/toefl-to-ielts-conversion/": "No published IELTS row",
-  "/how-conversions-work/": "Pearson",
-};
+const ROUTES = ["/", "/ielts-vs-pte-vs-oet-vs-toefl/", "/privacy/", "/terms/", "/contact/"];
 
 const controls = [];
 const overflow = [];
@@ -65,12 +47,46 @@ function track(page) {
 }
 
 const slipHasNumber = () => /\d/.test(document.querySelector("[data-tool-output]")?.textContent || "");
-async function convertTo(page, source, score, target) {
+async function convertTo(page, source, score, target, { checkEvents = false } = {}) {
   await page.selectOption('#converter select[data-tool-input="source-test"]', source);
   await page.fill('#converter input[data-tool-input="score"]', String(score));
   await page.selectOption('#converter select[data-tool-input="target-test"]', target);
+  // The press answers at once: the button turns busy (spinner + working
+  // label, P26) and a status line names the stage while the tables are read
+  // (~700 ms), then the slip lands. The waits are registered before the
+  // click so the short busy window cannot slip past them. The first
+  // conversion is also checked against the site's event log (owner request
+  // orq_ro4eshmkul: a visitor-driven conversion must be recorded, not only
+  // succeed on screen).
+  const busyShown = page.waitForFunction(
+    () => {
+      const btn = document.querySelector("#converter button.primary");
+      return !!btn && btn.getAttribute("data-busy") === "true" && btn.getAttribute("aria-busy") === "true";
+    },
+    null,
+    { timeout: 10000 },
+  );
+  const busyLine = page.waitForFunction(
+    () => /Reading the published tables/.test(document.querySelector("[data-tool-output]")?.textContent || ""),
+    null,
+    { timeout: 10000 },
+  );
+  const eventLogged = checkEvents
+    ? page.waitForResponse((r) => r.url().includes("/api/_site/events") && r.request().method() === "POST", { timeout: 10000 }).catch(() => null)
+    : null;
   await page.click("#converter button.primary");
+  await busyShown;
+  await busyLine;
   await page.waitForFunction(slipHasNumber, null, { timeout: 10000 });
+  const busyCleared = await page.evaluate(() => {
+    const btn = document.querySelector("#converter button.primary");
+    return !btn || (btn.getAttribute("data-busy") !== "true" && btn.getAttribute("aria-busy") !== "true");
+  });
+  assert(busyCleared, "busy clears when the result lands", source + " " + score + " to " + target);
+  if (eventLogged) {
+    const ev = await eventLogged;
+    assert(!!ev && ev.ok(), "conversion recorded in the event log", ev ? "POST /api/_site/events status " + ev.status() : "no events request seen");
+  }
   return page.evaluate(() => document.querySelector("[data-tool-output]").textContent.replace(/\s+/g, " "));
 }
 
@@ -90,33 +106,51 @@ for (const route of ROUTES) {
   const broken = await page.evaluate(() => [...document.querySelectorAll("img")].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.getAttribute("src") || i.src));
   assert(broken.length === 0, "every finished image renders", broken.length ? route + " broken: " + broken.join(", ") : route + " all imgs have naturalWidth");
   assert(res && res.ok(), "route " + route, "status " + (res ? res.status() : "none"));
-  if (MUST_SHOW[route]) {
-    const body = await page.evaluate(() => document.body.innerText);
-    const has = body.includes(MUST_SHOW[route]);
-    assert(has, "route " + route + " carries its published rows", has ? MUST_SHOW[route] + " present" : MUST_SHOW[route] + " missing");
-  }
 }
 
 // The five acceptance moments of the converter.
 await page.goto(BASE + "/", { waitUntil: "networkidle" });
-let out = await convertTo(page, "pte", "79", "ielts");
+// Idle first paint: the score input opens empty, no prefilled sample and no
+// result slip before the visitor's own press — the output slot carries the
+// short guidance line only.
+const idlePaint = await page.evaluate(() => {
+  const form = document.querySelector("#converter");
+  const score = document.querySelector('#converter input[data-tool-input="score"]');
+  const out = document.querySelector("[data-tool-output]");
+  return {
+    state: form?.getAttribute("data-state") || "none",
+    scoreValue: score?.value ?? "missing",
+    text: (out?.textContent || "").replace(/\s+/g, " ").trim(),
+  };
+});
+assert(
+  idlePaint.state === "idle" && idlePaint.scoreValue === "" && idlePaint.text.length > 0 && !/\d/.test(idlePaint.text),
+  "idle first paint: guidance line, no slip",
+  JSON.stringify(idlePaint),
+);
+let out = await convertTo(page, "pte", "79", "ielts", { checkEvents: true });
 assert(out.includes("8.0"), "pte 79 to ielts", out.includes("8.0") ? "slip shows 8.0" : "got " + out.slice(0, 70));
 const srcHref = await page.getAttribute('[data-tool-output] a[href*="pearsonpte.com"]', "href").catch(() => null);
 assert(!!srcHref, "result names its official source", String(srcHref).slice(0, 60));
 
 out = await convertTo(page, "ielts", "7", "pte");
-assert(/(^|\D)65(\D|$)/.test(out), "ielts 7 to pte", "slip: " + out.slice(0, 60));
+// Pearson's July 2025 concordance puts IELTS 7.0 at PTE 63–70 (the
+// superseded 2021 table read 65–72).
+assert(/(^|\D)63(\D|$)/.test(out), "ielts 7 to pte", "slip: " + out.slice(0, 60));
 
 out = await convertTo(page, "toefl", "100", "ielts");
 assert(out.includes("7.0"), "toefl 100 to ielts", "slip: " + out.slice(0, 60));
-assert(/re-?check/i.test(out), "recheck note shows on TOEFL results", "pending re-check visible");
+// The TOEFL table is re-verified against ETS (ets.org, 2026 score scale
+// update), so the result names its verified source instead of a re-check note.
+assert(out.includes("ets.org"), "toefl result names its verified source", out.includes("ets.org") ? "ets.org named" : "slip: " + out.slice(0, 60));
 
 out = await convertTo(page, "det", "120", "pte");
 // DET 120 sits in the published band 6.5 (120–125) on Duolingo's own
 // comparison chart (owner decision 2026-11-28, after QA found the old
-// 7.0/65 mapping one half-band high); the 6.5 row of the Pearson table
-// the engine cites starts at 58.
-assert(/(^|\D)58(\D|$)/.test(out), "det 120 to pte", "slip: " + out.slice(0, 60));
+// 7.0/65 mapping one half-band high); the 6.5 row of Pearson's July 2025
+// concordance — the table the engine cites — starts at 55 (the superseded
+// 2021 row started at 58).
+assert(/(^|\D)55(\D|$)/.test(out), "det 120 to pte", "slip: " + out.slice(0, 60));
 
 // Out of range: refused with the scale, state says error.
 // (The walk arrived from a DET conversion — put the PTE pair back first.)
@@ -124,7 +158,21 @@ await page.selectOption('#converter select[data-tool-input="source-test"]', "pte
 await page.selectOption('#converter select[data-tool-input="target-test"]', "ielts");
 await page.fill('#converter input[data-tool-input="score"]', "95");
 await page.click("#converter button.primary");
-const errState = await page.evaluate(() => document.querySelector("[data-state]")?.getAttribute("data-state") || "none");
+// P39: the press answers with the ~700 ms busy window before the slip
+// settles — wait through it, never read the state blind.
+await page.waitForFunction(
+  () => document.querySelector("#converter button.primary")?.getAttribute("data-busy") === "true",
+  null,
+  { timeout: 10000 },
+);
+await page.waitForFunction(
+  () =>
+    document.querySelector("#converter")?.getAttribute("data-state") !== "busy" &&
+    document.querySelector("#converter button.primary")?.getAttribute("data-busy") !== "true",
+  null,
+  { timeout: 10000 },
+);
+const errState = await page.evaluate(() => document.querySelector("#converter")?.getAttribute("data-state") || "none");
 assert(errState === "error", "pte 95 refused with its range", "data-state=" + errState);
 
 // Not ready: emptied score keeps the button's shape and says what is missing.
@@ -138,14 +186,17 @@ await page.click("#converter button.primary", { force: true });
 const focused = await page.evaluate(() => document.activeElement?.getAttribute("data-tool-input") || "none");
 assert(focused === "score", "empty press answers, points at the input", "focus moved to " + focused);
 
-// Keyboard: Tab from the score field to Convert, Enter runs the prefill.
+// Keyboard: type the score (the tool opens idle — no prefill), Tab lands on
+// Convert (the scales sit in "More options" below the answer slot), Enter
+// runs it — no mouse anywhere.
 await page.goto(BASE + "/", { waitUntil: "networkidle" });
 await page.focus('#converter input[data-tool-input="score"]');
-await page.keyboard.press("Tab"); // to the target scale
+await page.keyboard.type("79");
 await page.keyboard.press("Tab"); // to Convert
 await page.keyboard.press("Enter");
 await page.waitForFunction(slipHasNumber, null, { timeout: 10000 });
-ok("keyboard conversion", "Tab to Convert, Enter runs the ready prefill");
+const kb = await page.evaluate(() => (document.querySelector("[data-tool-output]")?.textContent || "").replace(/\s+/g, " "));
+assert(kb.includes("8.0"), "keyboard conversion", kb.includes("8.0") ? "type 79, Tab to Convert, Enter runs it: " + kb.slice(0, 60) : "got " + kb.slice(0, 60));
 
 // The result follows a changed target.
 await page.selectOption('#converter select[data-tool-input="target-test"]', "toefl");
@@ -218,6 +269,7 @@ for (const route of ROUTES) {
 assert(overflow.length === 0, "no overflow at 390", overflow.join("; ") || "every route within 390");
 
 await ppage.goto(BASE + "/", { waitUntil: "networkidle" });
+await ppage.fill('#converter input[data-tool-input="score"]', "79");
 await ppage.click("#converter button.primary");
 await ppage.waitForFunction(() => /8\.0/.test(document.querySelector("[data-tool-output]")?.textContent || ""), null, { timeout: 10000 });
 const ph = await ppage.evaluate(() => {

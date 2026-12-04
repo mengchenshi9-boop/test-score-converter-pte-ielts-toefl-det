@@ -49,7 +49,7 @@
       "contentKey": "test-comparison",
       "title": "IELTS vs PTE vs TOEFL vs Duolingo: Which English Test?",
       "description": "Compare IELTS, PTE Academic, TOEFL iBT and the Duolingo English Test: scales, what each suits, and how to convert a score you already have.",
-      "index": false,
+      "index": true,
       "canonical": "/ielts-vs-pte-vs-oet-vs-toefl/",
       "navLabel": "Which Test?",
       "role": "compare",
@@ -213,18 +213,18 @@
       "lastModified": "2026-11-29"
     },
     {
-      "path": "/duolingo-english-test-ielts-equivalent/",
-      "contentKey": "duolingo-english-test-ielts-equivalent",
-      "title": "Duolingo English Test to IELTS Equivalent – Score Table",
-      "description": "Every Duolingo English Test score from 10 to 160 and its IELTS equivalent, read off Duolingo's own comparison chart — plus an instant converter.",
+      "path": "/toefl-to-ielts-conversion/",
+      "contentKey": "toefl-to-ielts-conversion",
+      "title": "TOEFL to IELTS Conversion – Score Table & Instant Converter",
+      "description": "TOEFL iBT to IELTS equivalents on the printed 0–120 scale and the current 1–6 scale, read off ETS's own tables — with the instant converter.",
       "index": true,
-      "canonical": "/duolingo-english-test-ielts-equivalent/",
+      "canonical": "/toefl-to-ielts-conversion/",
       "navLabel": null,
       "role": "reference",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/duolingo-english-test-ielts-equivalent/",
+      "compositionIdOrTemplateFamily": "route:/toefl-to-ielts-conversion/",
       "coverageMode": "owned",
       "representativeScreenId": null,
       "designIrHash": null,
@@ -241,18 +241,18 @@
       "lastModified": "2026-11-29"
     },
     {
-      "path": "/toefl-to-ielts-conversion/",
-      "contentKey": "toefl-to-ielts-conversion",
-      "title": "TOEFL to IELTS Conversion – Score Table & Instant Converter",
-      "description": "TOEFL iBT to IELTS equivalents on the printed 0–120 scale and the current 1–6 scale, read off ETS's own tables — with the instant converter.",
+      "path": "/duolingo-english-test-ielts-equivalent/",
+      "contentKey": "duolingo-english-test-ielts-equivalent",
+      "title": "Duolingo English Test to IELTS Equivalent – Score Table",
+      "description": "Every Duolingo English Test score from 10 to 160 and its IELTS equivalent, read off Duolingo's own comparison chart — plus an instant converter.",
       "index": true,
-      "canonical": "/toefl-to-ielts-conversion/",
+      "canonical": "/duolingo-english-test-ielts-equivalent/",
       "navLabel": null,
       "role": "reference",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/toefl-to-ielts-conversion/",
+      "compositionIdOrTemplateFamily": "route:/duolingo-english-test-ielts-equivalent/",
       "coverageMode": "owned",
       "representativeScreenId": null,
       "designIrHash": null,
@@ -1010,7 +1010,7 @@
             },
             {
               "kind": "contains",
-              "value": "pre-2026"
+              "value": "ets.org"
             }
           ]
         },
@@ -1256,6 +1256,7 @@
     }
   ],
   "footerNote": "An independent site run by its owner, not affiliated with Pearson, IELTS, ETS or Duolingo. Equivalents are indicative - confirm the minimum with the institution you are applying to. Scores are converted in your browser and never stored.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-4CTJXSRN6C"
   }

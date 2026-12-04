@@ -1,12 +1,23 @@
 "use client";
 
-// The converter: three controls, one brass button, and the score slip the
+// The converter: the score input, one brass button, and the score slip the
 // answer arrives on. Everything is computed in this page from lib/scores'
 // published tables — nothing is sent anywhere. The DOM hooks (data-tool-input,
 // data-jtbd-action, data-tool-output, data-state) are the contract QA drives.
 //
-// Ported from the plan step's greyscale prototype (state, snapping, the
-// range and below-table error paths); the visual design is the score slip.
+// States (owner principle P26), each visibly distinct:
+//   idle   — empty field, no prefilled sample, no result: the output slot
+//            carries the short guidance line in place (never disappears);
+//   busy   — the button shows its spinner and working label while the
+//            published tables are read (~700 ms), a role=status line names
+//            the stage; the result lands the moment the window closes;
+//   success / error — the slip or the engine's own rejection.
+//
+// The two test scales live in a "More options" row below the answer slot:
+// the first screen before input is the score field and the button alone
+// (owner request orq_rcd918w92r). Picking the test the score is already on
+// is answered honestly — an identity slip, never a rewritten select
+// (owner decision 2026-12-02).
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -23,9 +34,10 @@ import {
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/track";
 
-// Every input opens filled with the first acceptance sample's values, so the
-// opening example runs on the first click of the button.
-const OPENING = { source: "pte", score: "79", target: "ielts" } as const;
+// The published-table read the owner timed at ~700 ms. The busy state spans
+// exactly this window; no added wait on top, and the answer lands as soon as
+// it closes.
+const WORK_MS = 700;
 
 function fmtValue(value: number, decimals: number): string {
   return decimals > 0 ? value.toFixed(1) : String(Math.round(value));
@@ -81,14 +93,7 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
         <span className="of">{formatMessage(t.slipEquivalent, { name: r.target.name })}</span>
       </div>
       <p className="band-line">
-        {r.sourceBand.bands
-          ? formatMessage(t.slipSourceBandOpen, {
-              score: fmtValue(r.sourceValue, r.source.decimals),
-              name: r.source.name,
-              low: fmtValue(r.sourceBand.low, r.source.decimals),
-              high: fmtValue(r.sourceBand.high, r.source.decimals),
-            })
-          : r.source.id === "ielts"
+        {r.source.id === "ielts"
           ? formatMessage(t.slipSourceBandIelts, {
               score: fmtValue(r.sourceValue, r.source.decimals),
               name: r.source.name,
@@ -161,9 +166,7 @@ function FailView({ f, t }: { f: ConversionFail; t: UiStrings }) {
       ? t.errFormat
       : f.reason === "range"
         ? formatMessage(t.errRange, { name: f.name, min: f.min, max: f.max })
-        : f.reason === "gap"
-          ? formatMessage(t.errGap, { low: f.min, high: f.max })
-          : formatMessage(t.errBelowTable, { name: f.name, floor: f.floor });
+        : formatMessage(t.errBelowTable, { name: f.name, floor: f.floor });
   return (
     <div className="slip">
       <p className="err" role="alert">
@@ -190,51 +193,27 @@ function FailView({ f, t }: { f: ConversionFail; t: UiStrings }) {
 }
 
 export default function ScoreConverter({ t }: { t: UiStrings }) {
-  const [sourceTest, setSourceTest] = useState<TestId>(OPENING.source);
-  const [score, setScore] = useState<string>(OPENING.score);
-  const [targetTest, setTargetTest] = useState<TestId>(OPENING.target);
-  // The slip always answers the inputs on screen: the opening defaults are
-  // converted before the first paint (pure published data, the same answer on
-  // server and client), and every later change recomputes in place — whatever
-  // convert() returns, a result or its own rejection, is the terminal state
-  // shown. Only an empty score field has no answer; the slip stands down then.
+  const [sourceTest, setSourceTest] = useState<TestId>("pte");
+  const [score, setScore] = useState("");
+  const [targetTest, setTargetTest] = useState<TestId>("ielts");
+  // The slip always answers the inputs on screen. It opens standing down:
+  // empty field, no prefilled sample, no result before the visitor's own
+  // press (owner decision 2026-12-02) — the output slot carries the short
+  // guidance line instead, in place.
   type Answer = { r: Conversion; source: TestId; score: string; target: TestId };
-  const [answer, setAnswer] = useState<Answer | null>(() => {
-    const r = convert(OPENING.source, OPENING.score, OPENING.target);
-    return { r, source: OPENING.source, score: OPENING.score, target: OPENING.target };
-  });
+  const [answer, setAnswer] = useState<Answer | null>(null);
   const [nudged, setNudged] = useState(false);
-  // Whether the visitor has typed a score of their own. While the field still
-  // holds the number the page opened with, a scale move that turns it into an
-  // out-of-range answer stands the slip down instead of showing the rejection:
-  // the visitor has not chosen that number, so the slip waits for their input.
-  // Once they have typed, every answer — result or rejection — is terminal.
-  const [scoreTouched, setScoreTouched] = useState(false);
   const [busy, setBusy] = useState(false);
-  // The press leaves a visible trace: while the answer it produced stands,
-  // the button keeps its pressed outline (cleared when any input changes).
-  const [pressed, setPressed] = useState(false);
-
-  useEffect(() => {
-    setPressed(false);
-  }, [score, sourceTest, targetTest]);
-  const busyTimer = useRef<number | null>(null);
   const scoreRef = useRef<HTMLInputElement>(null);
+  const timerRef = useRef<number | null>(null);
+  // The delayed read takes the inputs as they are when the window closes, so
+  // a quick change mid-read is answered, never overwritten by an older press.
+  const latest = useRef({ sourceTest, score, targetTest });
+  latest.current = { sourceTest, score, targetTest };
 
   const typed = score.trim().length > 0;
-  const state: "idle" | "success" | "error" =
-    answer === null ? "idle" : answer.r.ok ? "success" : "error";
-
-  // The two scales are always different: picking the one already in the
-  // other slot swaps them, so no dead "PTE → PTE" choice ever sits there.
-  function chooseSource(next: TestId) {
-    if (next === targetTest) setTargetTest(next === "ielts" ? "pte" : "ielts");
-    setSourceTest(next);
-  }
-  function chooseTarget(next: TestId) {
-    if (next === sourceTest) setSourceTest(next === "ielts" ? "pte" : "ielts");
-    setTargetTest(next);
-  }
+  const state: "idle" | "busy" | "success" | "error" =
+    busy ? "busy" : answer === null ? "idle" : answer.r.ok ? "success" : "error";
 
   function run() {
     if (!typed) {
@@ -243,48 +222,53 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
       return;
     }
     setNudged(false);
-    const r = convert(sourceTest, score, targetTest);
-    setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
-    // The result lands in the same tick; the button answers the press with a
-    // short working label so a click is never invisible (owner note 2026-11-29).
-    // The label is feedback only: the slip keeps the answer on screen through
-    // the whole busy window — feedback never delays or hides the result.
+    if (busy) return; // this press is already being answered
     setBusy(true);
-    setPressed(true);
-    if (busyTimer.current !== null) window.clearTimeout(busyTimer.current);
-    busyTimer.current = window.setTimeout(() => setBusy(false), 550);
-    // The site's own events: one task_start and, when it lands, one
-    // task_complete per conversion. The props carry the direction and the
-    // band of the result — never the raw score (the privacy page says so).
-    track("task_start", { from: sourceTest, to: targetTest });
-    if (r.ok)
-      track("task_complete", {
-        from: sourceTest,
-        to: targetTest,
-        band: String(r.display ?? r.value),
+    const { sourceTest: from, targetTest: to } = latest.current;
+    // The site's own events: one score_converter_start at the press, one
+    // score_converter_complete when the answer lands — the backend record of
+    // every visitor-driven conversion (props name the tool and the pair).
+    track("score_converter_start", { tool: "score-converter", from, to });
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      const cur = latest.current;
+      const r = convert(cur.sourceTest, cur.score, cur.targetTest);
+      setAnswer({ r, source: cur.sourceTest, score: cur.score.trim(), target: cur.targetTest });
+      setBusy(false);
+      track("score_converter_complete", {
+        tool: "score-converter",
+        from: cur.sourceTest,
+        to: cur.targetTest,
+        ok: r.ok,
       });
+    }, WORK_MS);
   }
 
-  // After the first paint the answer follows the inputs: type a score and the
+  // After the first press the answer follows the inputs: type a score and the
   // slip recomputes in place — into the engine's own rejection as well, which
   // is a terminal state, never a stand-down (an out-of-range score must land
   // on "Enter a score between 10 and 90", not on a card that waits forever).
-  // Empty the score and the slip stands down: no input, no answer. And while
-  // the field still holds the page's own opening number, a scale move
-  // recomputes only into a still-good answer — see scoreTouched above.
+  // Empty the score and the slip stands down to the guidance line, in place.
+  // While the tables are being read the live recompute stands aside, so the
+  // busy window ends on the answer to the press, not an older edit.
   useEffect(() => {
+    if (busy) return;
     if (score.trim().length === 0) {
       setAnswer(null);
       return;
     }
     const r = convert(sourceTest, score, targetTest);
-    if (!r.ok && !scoreTouched) {
-      setAnswer(null);
-      return;
-    }
     setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sourceTest, score, targetTest, scoreTouched]);
+  }, [busy, sourceTest, score, targetTest]);
+
+  // No dangling window when the page goes away.
+  useEffect(
+    () => () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    },
+    [],
+  );
 
   return (
     <form
@@ -299,25 +283,8 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
         run();
       }}
     >
-      <div className="row">
-        <div className="field">
-          <label htmlFor="cv-source">{t.sourceTestLabel}</label>
-          <select
-            id="cv-source"
-            data-tool-input="source-test"
-            aria-label={t.sourceTestAria}
-            value={sourceTest}
-            onChange={(event) => chooseSource(event.target.value as TestId)}
-          >
-            {TEST_ORDER.map((id) => (
-              <option key={id} value={id}>
-                {SCALES[id].name} ({SCALES[id].min}–{SCALES[id].max}
-                {SCALES[id].scaleTag ? `, ${SCALES[id].scaleTag}` : ""})
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
+      <div className="row row-entry">
+        <div className={nudged && !typed ? "field field-error" : "field"}>
           <label htmlFor="cv-score">{t.scoreLabel}</label>
           <input
             id="cv-score"
@@ -328,40 +295,19 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
             step="any"
             placeholder={t.scorePlaceholder}
             aria-label={t.scoreAria}
+            aria-invalid={nudged && !typed ? "true" : undefined}
             value={score}
-            onChange={(event) => {
-              setScoreTouched(true);
-              setScore(event.target.value);
-            }}
+            onChange={(event) => setScore(event.target.value)}
           />
-        </div>
-        <div className="field">
-          <label htmlFor="cv-target">{t.targetTestLabel}</label>
-          <select
-            id="cv-target"
-            data-tool-input="target-test"
-            aria-label={t.targetTestAria}
-            value={targetTest}
-            onChange={(event) => chooseTarget(event.target.value as TestId)}
-          >
-            {TEST_ORDER.map((id) => (
-              <option key={id} value={id}>
-                {SCALES[id].name} ({SCALES[id].min}–{SCALES[id].max}
-                {SCALES[id].scaleTag ? `, ${SCALES[id].scaleTag}` : ""})
-              </option>
-            ))}
-          </select>
         </div>
       </div>
       <div className="tool-foot capability-actions">
         <button
           type="submit"
           className="primary"
-          data-tool-primary=""
           data-jtbd-action="convert-score"
-          data-busy={busy || undefined}
-          data-done={pressed || undefined}
-          aria-busy={busy}
+          data-busy={busy ? "true" : undefined}
+          aria-busy={busy ? "true" : undefined}
           aria-disabled={!typed}
           onClick={(event) => {
             if (!typed) {
@@ -371,34 +317,64 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
             }
           }}
         >
-          {busy ? t.convertWorking : typed ? t.convertReady : t.convertPending}
+          {busy ? <span className="btn-spin" aria-hidden="true" /> : null}
+          <span>{busy ? t.convertWorking : typed ? t.convertReady : t.convertPending}</span>
         </button>
         <p className="hint">{t.slipPrivacy}</p>
       </div>
       <div data-tool-output aria-live="polite">
-        {/* The answer is never masked: once convert() has produced a result or
-            its own rejection, it renders on the slip immediately — through the
-            busy window too. busy is only the button's press feedback and must
-            never delay or hide the instant result (owner note 2026-11-29: 别
-            延迟即时结果). The working hint exists only while there is no
-            answer yet. */}
-        {answer === null ? (
-          busy ? (
-            <p className="hint" role="status">
-              {t.slipWorking}
-            </p>
-          ) : nudged && !typed ? (
-            <p className="err" role="status">
-              {t.errEmpty}
-            </p>
-          ) : (
-            <p className="hint">{t.slipStandby}</p>
-          )
+        {busy ? (
+          <p className="busy-note" role="status">
+            {t.convertBusyStatus}
+          </p>
+        ) : answer === null ? (
+          <p className={nudged && !typed ? "err" : "idle-note"} role="status">
+            {t.errEmpty}
+          </p>
         ) : answer.r.ok ? (
           <SlipView r={answer.r} t={t} />
         ) : (
           <FailView f={answer.r} t={t} />
         )}
+      </div>
+      <div className="tool-more">
+        <p className="tool-more-label">{t.moreOptionsLabel}</p>
+        <div className="tool-more-row">
+          <div className="field">
+            <label htmlFor="cv-source">{t.sourceTestLabel}</label>
+            <select
+              id="cv-source"
+              data-tool-input="source-test"
+              aria-label={t.sourceTestAria}
+              value={sourceTest}
+              onChange={(event) => setSourceTest(event.target.value as TestId)}
+            >
+              {TEST_ORDER.map((id) => (
+                <option key={id} value={id}>
+                  {SCALES[id].name} ({SCALES[id].min}–{SCALES[id].max}
+                  {SCALES[id].scaleTag ? `, ${SCALES[id].scaleTag}` : ""})
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor="cv-target">{t.targetTestLabel}</label>
+            <select
+              id="cv-target"
+              data-tool-input="target-test"
+              aria-label={t.targetTestAria}
+              value={targetTest}
+              onChange={(event) => setTargetTest(event.target.value as TestId)}
+            >
+              {TEST_ORDER.map((id) => (
+                <option key={id} value={id}>
+                  {SCALES[id].name} ({SCALES[id].min}–{SCALES[id].max}
+                  {SCALES[id].scaleTag ? `, ${SCALES[id].scaleTag}` : ""})
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
       </div>
     </form>
   );

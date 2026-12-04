@@ -134,15 +134,10 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.1s var(--ease);
+  transition: background 0.16s var(--ease), transform 0.1s var(--ease);
 }
-.btn-primary:hover, button.primary:hover, .primary:hover { background: #d89410; }
-.btn-primary:active, button.primary:active, .primary:active { background: #b57e0a; transform: translateY(1px); }
-
-/* Pressed-and-answered: the converter's primary keeps a pressed outline while
-   the answer it produced stands, and shows it on hover too. */
-form.tool button.primary:hover:not([aria-disabled="true"]),
-form.tool button.primary[data-done] { outline: 2px solid #b57e0a; outline-offset: 3px; }
+.btn-primary:hover { background: #e2a41e; }
+.btn-primary:active { background: #c88c10; transform: translateY(1px); }
 
 .quiet-link {
   display: inline-flex;
@@ -181,18 +176,22 @@ form.tool button.primary[data-done] { outline: 2px solid #b57e0a; outline-offset
 .steps strong { display: block; font-size: 16px; }
 .steps li p { margin: 3px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
 
-/* Reading column for legal and comparison prose. It starts on the site's one
-   content edge (every block on every page reads from that edge); its width,
-   not a centred box, sets the measure. */
-.doc-col { max-width: 512px; margin-inline: auto; }
-/* A prose column that must share its neighbours' left edge (mixed pages:
-   full-width sections beside it) drops the centring, keeps the measure. */
-.doc-left { margin-inline: 0; }
+/* Reading column for legal and comparison prose. Owner measure: 45–75
+   characters a line (the terms paragraphs ran ~92), and the comparison
+   page's "How to decide" column centred at 720–800 px wide. Instrument Sans
+   overshoots ch (~1.28 characters per ch — a 76ch cap measured ~97), so cap
+   in pixels, not ch: 736 px at the 18 px body size reads ~74 characters. */
+.doc-col { max-width: 736px; margin-inline: auto; }
+.doc-col p, .doc-col li { font-size: 18px; }
 .stage-slim { padding-block: var(--space-4) var(--space-2); }
 .doc-body { padding-block: var(--space-3) var(--space-5); }
 .doc-body section { margin-top: var(--space-4); }
 .doc-body h2 { margin-bottom: var(--space-2); }
 .doc-col .lede { max-width: none; }
+
+/* Owner measure (home, orq_r1x5uqsozl): top-level prose paragraphs cap at
+   45–75 characters a line; the "independent" paragraph ran ~92. */
+.band .container > p { max-width: 66ch; }
 
 /* Data table, on a slip. */
 .table-card {
@@ -262,27 +261,17 @@ dl.faq dd { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 
 .contact-form textarea:hover { border-color: #3f565b; }
 .contact-form .field + .field { margin-top: 14px; }
 .contact-form .primary { width: 100%; margin-top: 18px; }
-
-/* Typesetting defaults: headings and leads never end on a lone word;
-   prose, list items and captions break comfortably. */
-h3 { text-wrap: balance; }
-li, dd, figcaption { text-wrap: pretty; }
-
-/* Prose measures: 45–75 characters a line (540px at 17px, 490px at 15px). */
-.section-intro { max-width: 470px; }
-.contact-help p { max-width: 490px; }
 .contact-status { min-height: 24px; font-size: 15px; color: var(--slip-muted); margin: 12px 0 0; }
 .contact-status.ok { color: #2f6b4f; font-weight: 600; }
 .contact-status.bad { color: #8f2f2c; font-weight: 600; }
-.form-note { font-size: 13px; color: var(--slip-muted); margin: 14px 0 0; }
 .help-list { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: 14px; }
 .help-list strong { display: block; font-size: 16px; margin-bottom: 2px; }
-.help-list p { margin: 0; max-width: 490px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.help-list p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
 .contact-help section + section { margin-top: var(--space-4); }
 .contact-help h2 { margin-bottom: var(--space-2); }
 
 /* The converter's slip. */
-.stage-main .lede { max-width: 540px; }
+.stage-main .lede { max-width: 58ch; }
 .slip-title { font-size: 13px; font-weight: 600; color: var(--slip-muted); margin: 0; }
 .band-line { font-size: 15px; color: var(--slip-muted); margin: 8px 0 0; }
 .ruler-cap { font-size: 13px; color: var(--slip-muted); margin: 0 0 6px; }
@@ -322,42 +311,18 @@ section#faq dl.faq > div:last-child { margin-bottom: 0; }
 @media (max-width: 700px) {
   section#faq dl.faq { columns: 1; max-width: 560px; }
 }
-.split-58 p, .split-73 p { max-width: 490px; }
+.split-58 p, .split-73 p { max-width: 540px; }
 /* Footer link columns: the stacked links' boxes touched and read as one word;
    give each group a real gap. */
 .foot-col { display: grid; justify-items: start; gap: 8px; }
-
-/* The converter's busy moment: the result lands in the same tick, so the
-   button only changes its cursor and keeps its fill (label swaps in JSX). */
-.primary[data-busy], .primary[data-busy]:hover, .primary[data-busy]:active { cursor: progress; background: #c8870f; transform: none; }
-
-/* Stage photo: the desk the visitor arrives at, square like the site's other
-   photos, filling the grid's right column beside the converter. */
-.stage-fig { margin: 0; }
-.stage-fig img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  display: block;
-}
-.stage-fig figcaption {
-  margin: 14px 0 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-@media (max-width: 900px) {
-  .stage-fig img { aspect-ratio: 3 / 2; }
-}
 /* Side photos beside short text columns: the portrait 3/4 crop left a
    half-screen void under the text. A 4/3 crop balances the columns. */
 .split-73 figure.photo img { aspect-ratio: 4 / 3; }
 .contact-help figure.photo img { aspect-ratio: 4 / 3; }
+/* One honest difference per test, one row each: two cramped columns read as a
+   wall. */
+ul.test-cards { grid-template-columns: minmax(0, 1fr); }
 /* The deciding order: a real sequence numbered plainly at text size. */
-.order-steps li { max-width: 440px; }
-/* Prose inside a reading column keeps the same 45–75 character measure at
-   either of the column's two text sizes (17px and 15px). */
-.doc-col p { max-width: 470px; }
 .order-steps { margin: 0 0 16px; padding-left: 24px; display: grid; gap: 10px; }
 .order-steps li::marker { color: var(--text); font-weight: 600; }
 /* Scales at a glance, in the compare section beside its photo. */
@@ -404,64 +369,123 @@ li a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
   .chrome-nav { flex-basis: auto; margin-left: auto; gap: 16px; padding-block: 0; flex-wrap: wrap; justify-content: flex-end; }
 }
 
-/* --- Drawn figure: the concordance excerpt ------------------------------- */
+/* --- Drawn figures: the desk's two papers, and the concordance excerpt ----- */
+/* No shadows at rest; depth comes from the two paper tones and a small
+   rotation, the way the sheets lie on the desk beside the converter. The
+   papers sit beside each other on the desk, never on top of each other:
+   no drawn text is covered. */
+.report-fig { margin: 0; }
+.papers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: end;
+}
+.paper {
+  background: var(--slip);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 16px 18px 18px;
+  min-width: 0;
+}
+.paper-report { transform: rotate(-1.5deg); }
+.paper-form {
+  background: var(--slip-alt);
+  transform: rotate(1.2deg);
+}
+.paper-head { margin: 0; font-weight: 600; font-size: 15px; }
+.paper-sub { margin: 2px 0 0; font-size: 13px; color: var(--slip-muted); }
+.paper-num { margin: 14px 0 0; font-family: var(--font-display); font-size: clamp(44px, 5vw, 60px); line-height: 1; }
+.paper-cap { margin: 6px 0 0; font-size: 13px; color: var(--slip-muted); }
+.paper-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.paper-row span:first-child { flex: none; }
+.paper-entry { font-family: var(--font-display); font-size: 28px; line-height: 1; }
+.report-fig figcaption { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .concord-fig { margin: 0; }
 .concord-fig .table-card { margin-top: 0; }
 .concord-fig figcaption { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .concord-fig figcaption a { color: var(--text); }
-/* The data-sources section's per-test facts: a heading per test with its
-   facts under it — each row scannable at a glance, not a bold-lead wall. */
-.src-item h3 { margin: 0 0 4px; font-size: 16px; }
-.src-item p { margin: 0; }
-.src-item + .src-item { margin-top: 10px; }
-
-/* The full-width photo that closes the sources band: the exam hall the
-   tables were written for. */
-.band-photo { margin: var(--space-4) 0 0; }
-.band-photo img {
-  display: block;
-  width: 100%;
-  height: clamp(220px, 34vw, 480px);
-  object-fit: cover;
-}
-.band-photo figcaption p { margin: 10px 0 0; font-size: 13px; line-height: 1.5; }
-.tone-deep .band-photo figcaption p { color: rgba(233, 238, 240, 0.78); }
-
-/* Owner-requested table and guide pages. A left-aligned prose column shares
-   the page's one content edge where its neighbours are full width; jump
-   links stay quiet; figures are drawn from lib/scores, never images. */
-.jump-links { display: flex; flex-wrap: wrap; gap: 2px 22px; margin-top: var(--space-2); }
-
-/* The Duolingo scale figure: 31 five-point slots, one per published span. */
-.det-scale { margin: var(--space-3) 0 0; }
-.det-scale .track { display: flex; height: 34px; border: 1px solid var(--field-edge); border-radius: 8px; overflow: hidden; }
-.det-scale .seg { background: rgba(247, 248, 243, 0.30); }
-.det-scale .seg:nth-child(2n) { background: rgba(247, 248, 243, 0.18); }
-.det-scale .seg-under { background: rgba(247, 248, 243, 0.10); }
-.det-scale .scale-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 6px; }
-.det-scale figcaption { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 8px; }
-
-/* The TOEFL scale-change timeline: one rail, three dated stops. */
-.timeline { margin: var(--space-3) 0 0; }
-.timeline .rail { position: relative; height: 6px; border-radius: 3px; background: var(--field-edge); }
-.timeline .rail span { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); }
-.timeline .stops { display: grid; grid-template-columns: 1fr 1.4fr 1.2fr; gap: 14px; margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }
-.timeline .stops strong { display: block; font-size: 15px; color: var(--text); }
-@media (max-width: 640px) {
-  .timeline .stops { grid-template-columns: 1fr; gap: 8px; }
+@media (max-width: 560px) {
+  .papers { grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: stretch; }
+  .paper-form { transform: rotate(0.8deg); }
 }
 
-/* Three conversions people check most, as glanceable chips. */
-.glance-chips { display: flex; flex-wrap: wrap; gap: 12px; margin: var(--space-3) 0 0; padding: 0; list-style: none; }
-.glance-chips li { background: var(--slip); color: var(--ink); border-radius: 10px; padding: 12px 16px; font-size: 15px; font-weight: 600; }
-
-/* A plain item list (guide and notes sections) reuses the home facts look. */
-/* Note beside its table or figure: the page's narrow prose column never sits
-   beside empty width — the object it explains is its second grid column. */
-.table-split { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
-@media (max-width: 900px) { .table-split { grid-template-columns: 1fr; } }
-.mini-slip { background: var(--slip); color: var(--ink); border-radius: var(--radius-card); padding: 20px 22px; }
-.mini-slip h3 { margin: 0 0 6px; font-size: 16px; }
-.mini-slip p { margin: 0; max-width: 470px; font-size: 15px; line-height: 1.55; }
-
-.src-list { margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+/* --- Converter press states (owner requests orq_r1j47z0nrg, orq_r1debtgj1n,
+   orq_rb8of5s1wc): the press answers at once with a busy spinner, working
+   label and status line while the tables are read (~700 ms); the idle
+   guidance line stays in place when the score is emptied (orq_rjo14skpp2);
+   the empty-field nudge highlights the score input only — the two test
+   selects keep their rest look (orq_r14o2b9v1n). */
+.btn-spin {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 2px solid currentColor;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: cv-spin 0.7s linear infinite;
+}
+@keyframes cv-spin { to { transform: rotate(360deg); } }
+#converter button.primary[data-busy] { cursor: progress; }
+.busy-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.busy-note::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 2px solid currentColor;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  animation: cv-spin 0.7s linear infinite;
+}
+.idle-note {
+  min-height: 24px;
+  margin: 0;
+  font-size: 15px;
+  color: var(--slip-muted);
+}
+.field-error input {
+  border-color: #8f2f2c;
+  box-shadow: 0 0 0 1px #8f2f2c;
+}
+/* Score-first entry row: the only input on the first screen — the two test
+   scales move into "More options" below the answer slot (orq_rcd918w92r). */
+.tool .row.row-entry { grid-template-columns: minmax(0, 1fr); }
+.row-entry .field { max-width: 460px; }
+.tool-more {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 2px solid var(--slip-alt);
+  display: grid;
+  gap: 12px;
+}
+.tool-more-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--slip-muted);
+}
+.tool-more-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 560px) { .tool-more-row { grid-template-columns: minmax(0, 1fr); } }
+/* The scales as a real table — the compare-link screen's landing point. */
+.scale-card { margin-top: 14px; }
