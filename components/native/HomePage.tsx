@@ -211,6 +211,19 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             </div>
           </section>
         ) : null}
+
+        {/* The page's one-line close: a convinced visitor starts from here,
+            with an action in the tool's own verb that jumps back to it. */}
+        {content.closing ? (
+          <section className="band band-close" id="close">
+            <div className="container close-row">
+              <p>{renderRich(content.closing.line)}{" "}</p>
+              <a className="btn-primary" href={content.closing.href}>
+                {content.closing.action}
+              </a>
+            </div>
+          </section>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

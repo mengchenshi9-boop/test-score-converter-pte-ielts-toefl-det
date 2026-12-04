@@ -68,6 +68,11 @@
       "body": "Still choosing? [Compare the four tests side by side](/ielts-vs-pte-vs-oet-vs-toefl/), then come back with your score."
     }
   ],
+  "closing": {
+    "line": "Got a score in hand? The converter is right above — one number in, one cited equivalent out.",
+    "action": "Type your score",
+    "href": "#converter"
+  },
   "faq": [
     {
       "question": "Is a converted score something I can submit?",
