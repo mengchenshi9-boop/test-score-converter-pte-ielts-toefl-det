@@ -1,0 +1,87 @@
+{
+  "title": "Score Conversion Tables for PTE, IELTS, TOEFL & DET",
+  "description": "Every published conversion row the converter reads — IELTS bands against PTE, TOEFL iBT and Duolingo scores, with sources and check dates.",
+  "h1": "Score conversion tables",
+  "heroText": "The complete published tables this site converts with, read off the publishers' own concordance material. Each one carries its source and the date it was last checked, and the converter on the home page reads these same rows.",
+  "ctas": [
+    {
+      "label": "Open the converter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-read",
+      "title": "How to read the tables",
+      "body": "Each row is one IELTS band and the range of scores the publisher gives it on the other test. The converter answers with the low end of the range — the conservative side, the number a minimum requirement is checked against.",
+      "aside": {
+        "title": "Worked example",
+        "body": "A PTE 67 sits in Pearson's 7.0 row, 63–70. The converter answers 7.0, and a minimum requirement is checked against 63 — the row's low end."
+      }
+    },
+    {
+      "id": "pte-table",
+      "title": "IELTS and PTE Academic",
+      "body": "Pearson's July 2025 concordance study replaced the 2021 table. Its overall comparison starts at PTE 24: Pearson publishes no IELTS row below that score, so PTE 10–23 has no equivalent here. And the tables move: a PTE 63 sat in band 6.5 on the 2021 table (58–64) and reads 7.0 on this one (63–70)."
+    },
+    {
+      "id": "det-table",
+      "title": "IELTS and the Duolingo English Test",
+      "body": "Duolingo's comparison chart names IELTS bands from DET 80 up — 4.0 at 80–85 through 8.5 at 160 — and the converter answers from DET 90 up: a score below that returns the refusal, never an invented band. At the top, DET 160 carries IELTS 8.5–9, and the site answers 8.5 — the lower band, the conservative read.."
+    },
+    {
+      "id": "toefl-table",
+      "title": "IELTS and TOEFL iBT (pre-2026 scale)",
+      "body": "TOEFL iBT left the 0–120 scale on 21 January 2026 and now scores 1–6 in half-point steps; during a two-year transition, score reports still print the comparable 0–120 value. These rows are that printed value, never a current score. They are composed from ETS's two published tables: the 1–6 scale against the printed 0–120 value, and IELTS bands against the 1–6 scale. Three IELTS bands — 8.0, 8.5 and 9.0 — share the printed 114–120 range, and the site answers 8.0. ETS's tables give no IELTS row for the band-3 range, TOEFL 44–57, so the converter refuses those scores."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which number should I check a minimum against?",
+      "answer": "The low end of the band's range — it is what the converter answers with. A minimum requirement has to clear the whole published range, and the low end is the side a \"no\" comes from."
+    },
+    {
+      "question": "Why does the PTE table start at 24?",
+      "answer": "Pearson's July 2025 concordance study, which replaced the 2021 table, publishes its overall comparison from PTE 24 upward. Below 24 the study reports no equivalent, so the site refuses rather than invents one."
+    },
+    {
+      "question": "Why do three IELTS bands share one TOEFL range?",
+      "answer": "ETS's published tables tie IELTS 8.0, 8.5 and 9.0 to the same printed 0–120 range, 114–120. The site answers 8.0 — the lowest band the range can back."
+    },
+    {
+      "question": "Another site shows different numbers. Which table is right?",
+      "answer": "Tables change. The most common disagreement is PTE: the 2021 Pearson table, still copied on many sites, put IELTS 7.0 at PTE 65–72; the July 2025 study puts it at 63–70. Check the date on any table you rely on — every table here carries one."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Score Conversion Tables for PTE, IELTS, TOEFL & DET",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Pte to Ielts Converter"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Score conversion tables",
+            "item": "https://site.example/bands/"
+          }
+        ]
+      }
+    ]
+  }
+}

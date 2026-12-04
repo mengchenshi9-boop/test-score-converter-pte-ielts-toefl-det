@@ -181,7 +181,7 @@
    page's "How to decide" column centred at 720–800 px wide. Instrument Sans
    overshoots ch (~1.28 characters per ch — a 76ch cap measured ~97), so cap
    in pixels, not ch: 736 px at the 18 px body size reads ~74 characters. */
-.doc-col { max-width: 736px; margin-inline: auto; }
+.doc-col { max-width: 512px; margin-inline: auto; }
 .doc-col p, .doc-col li { font-size: 18px; }
 .stage-slim { padding-block: var(--space-4) var(--space-2); }
 .doc-body { padding-block: var(--space-3) var(--space-5); }
@@ -191,7 +191,7 @@
 
 /* Owner measure (home, orq_r1x5uqsozl): top-level prose paragraphs cap at
    45–75 characters a line; the "independent" paragraph ran ~92. */
-.band .container > p { max-width: 66ch; }
+.band .container > p { max-width: 470px }
 
 /* Data table, on a slip. */
 .table-card {
@@ -489,3 +489,45 @@ li a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 560px) { .tool-more-row { grid-template-columns: minmax(0, 1fr); } }
 /* The scales as a real table — the compare-link screen's landing point. */
 .scale-card { margin-top: 14px; }
+/* ---- Restored pages (tables, method, DET, TOEFL): layout blocks ported
+   from the earlier build that carried them. ---- */
+.doc-left { margin-inline: 0; }
+h3 { text-wrap: balance; }
+li, dd, figcaption { text-wrap: pretty; }
+.lede { text-wrap: balance; }
+.section-intro { max-width: 470px; }
+.doc-col p { max-width: 470px; }
+.order-steps li { max-width: 440px; }
+.concord-fig { margin: 0; }
+.concord-fig .table-card { margin-top: 0; }
+.concord-fig figcaption { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.concord-fig figcaption a { color: var(--text); }
+.src-item h3 { margin: 0 0 4px; font-size: 16px; }
+.src-item p { margin: 0; }
+.src-item + .src-item { margin-top: 10px; }
+.band-photo { margin: var(--space-4) 0 0; }
+.band-photo img { display: block; width: 100%; height: clamp(220px, 34vw, 480px); object-fit: cover; }
+.band-photo figcaption p { margin: 10px 0 0; font-size: 13px; line-height: 1.5; }
+.tone-deep .band-photo figcaption p { color: rgba(233, 238, 240, 0.78); }
+.jump-links { display: flex; flex-wrap: wrap; gap: 2px 22px; margin-top: var(--space-2); }
+.det-scale { margin: var(--space-3) 0 0; }
+.det-scale .track { display: flex; height: 34px; border: 1px solid var(--field-edge); border-radius: 8px; overflow: hidden; }
+.det-scale .seg { background: rgba(247, 248, 243, 0.30); }
+.det-scale .seg:nth-child(2n) { background: rgba(247, 248, 243, 0.18); }
+.det-scale .seg-under { background: rgba(247, 248, 243, 0.10); }
+.det-scale .scale-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.det-scale figcaption { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 8px; }
+.timeline { margin: var(--space-3) 0 0; }
+.timeline .rail { position: relative; height: 6px; border-radius: 3px; background: var(--field-edge); }
+.timeline .rail span { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); }
+.timeline .stops { display: grid; grid-template-columns: 1fr 1.4fr 1.2fr; gap: 14px; margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.timeline .stops strong { display: block; font-size: 15px; color: var(--text); }
+@media (max-width: 640px) { .timeline .stops { grid-template-columns: 1fr; gap: 8px; } }
+.glance-chips { display: flex; flex-wrap: wrap; gap: 12px; margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.glance-chips li { background: var(--slip); color: var(--ink); border-radius: 10px; padding: 12px 16px; font-size: 15px; font-weight: 600; }
+.table-split { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+@media (max-width: 900px) { .table-split { grid-template-columns: 1fr; } }
+.mini-slip { background: var(--slip); color: var(--ink); border-radius: var(--radius-card); padding: 20px 22px; }
+.mini-slip h3 { margin: 0 0 6px; font-size: 16px; }
+.mini-slip p { margin: 0; max-width: 470px; font-size: 15px; line-height: 1.55; }
+.src-list { margin: var(--space-3) 0 0; padding: 0; list-style: none; }

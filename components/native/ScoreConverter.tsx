@@ -169,6 +169,7 @@ function FailView({ f, t }: { f: ConversionFail; t: UiStrings }) {
         : formatMessage(t.errBelowTable, { name: f.name, floor: f.floor });
   return (
     <div className="slip">
+      <p className="slip-title">{t.slipTitle}</p>
       <p className="err" role="alert">
         {message}
       </p>
@@ -329,7 +330,7 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
           </p>
         ) : answer === null ? (
           <p className={nudged && !typed ? "err" : "idle-note"} role="status">
-            {t.errEmpty}
+            {nudged && !typed ? t.errEmpty : t.idleGuide}
           </p>
         ) : answer.r.ok ? (
           <SlipView r={answer.r} t={t} />

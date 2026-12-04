@@ -82,6 +82,13 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
             {sourceParas(section, 1)}
           </div>
         </div>
+        <div className="band-photo">
+          <Photo
+            src="/images/study-notes-desk.jpg"
+            alt="A wooden desk holding open notebooks, loose printed pages and stacked books."
+            caption="The publishers' tables were written for desks like this: one score on paper, one requirement to meet, one honest equivalent between the two."
+          />
+        </div>
       </section>
     );
   }

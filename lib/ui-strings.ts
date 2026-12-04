@@ -35,6 +35,7 @@ const primary = {
   convertWorking: "Reading the tables…",
   convertBusyStatus: "Reading the published tables…",
   errEmpty: "Type the score you want to convert first.",
+  idleGuide: "Your equivalent lands here — type a score and press Convert.",
   moreOptionsLabel: "More options",
 
   // Score converter — the slip

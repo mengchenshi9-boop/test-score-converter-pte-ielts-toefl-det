@@ -134,7 +134,7 @@ const srcHref = await page.getAttribute('[data-tool-output] a[href*="pearsonpte.
 assert(!!srcHref, "result names its official source", String(srcHref).slice(0, 60));
 
 out = await convertTo(page, "ielts", "7", "pte");
-assert(/(^|\D)65(\D|$)/.test(out), "ielts 7 to pte", "slip: " + out.slice(0, 60));
+assert(/(^|\D)63(\D|$)/.test(out), "ielts 7 to pte", "slip: " + out.slice(0, 60));
 
 out = await convertTo(page, "toefl", "100", "ielts");
 assert(out.includes("7.0"), "toefl 100 to ielts", "slip: " + out.slice(0, 60));
@@ -144,8 +144,8 @@ out = await convertTo(page, "det", "120", "pte");
 // DET 120 sits in the published band 6.5 (120–125) on Duolingo's own
 // comparison chart (owner decision 2026-11-28, after QA found the old
 // 7.0/65 mapping one half-band high); the 6.5 row of the Pearson table
-// the engine cites starts at 58.
-assert(/(^|\D)58(\D|$)/.test(out), "det 120 to pte", "slip: " + out.slice(0, 60));
+// the engine cites starts at 55.
+assert(/(^|\D)55(\D|$)/.test(out), "det 120 to pte", "slip: " + out.slice(0, 60));
 
 // Out of range: refused with the scale, state says error.
 // (The walk arrived from a DET conversion — put the PTE pair back first.)

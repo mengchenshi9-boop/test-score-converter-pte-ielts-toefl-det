@@ -12,15 +12,15 @@
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the score you entered, the conversion direction, and what you expected — a quote from the official table helps us check it fast."
+          "body": "Include the score you entered, the direction, and what you expected — quoting the official table helps."
         },
         {
           "title": "A missing feature",
-          "body": "Name the test direction, scale or comparison you expected the tool to handle, and say what you were trying to do."
+          "body": "Name the direction, scale or comparison you expected, and what you were trying to do."
         },
         {
           "title": "A privacy or deletion request",
-          "body": "Say what you believe was stored — score inputs are not stored at all, so there is usually nothing to delete."
+          "body": "Say what you believe was stored — score inputs are never stored at all."
         }
       ]
     },

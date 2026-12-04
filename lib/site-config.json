@@ -155,6 +155,118 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/bands/",
+      "contentKey": "bands",
+      "title": "Score Conversion Tables for PTE, IELTS, TOEFL & DET",
+      "description": "The full published conversion tables behind the converter: IELTS bands against PTE Academic, TOEFL iBT and Duolingo English Test scores, each with its source and check date.",
+      "index": true,
+      "canonical": "/bands/",
+      "navLabel": "Conversion tables",
+      "role": "reference",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/bands/",
+      "coverageMode": "owned",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/duolingo-english-test-ielts-equivalent/",
+      "contentKey": "duolingo-english-test-ielts-equivalent",
+      "title": "Duolingo English Test to IELTS Equivalent – Score Table",
+      "description": "Every Duolingo English Test score from 10 to 160 and its IELTS equivalent, read off Duolingo's own comparison chart — plus an instant converter.",
+      "index": true,
+      "canonical": "/duolingo-english-test-ielts-equivalent/",
+      "navLabel": null,
+      "role": "reference",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/duolingo-english-test-ielts-equivalent/",
+      "coverageMode": "owned",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/how-conversions-work/",
+      "contentKey": "how-conversions-work",
+      "title": "How English Test Score Conversions Work – Method & Sources",
+      "description": "How this site converts a score: read off the publishers' own concordance tables at band level, with every source and check date named — and what a conversion cannot do.",
+      "index": true,
+      "canonical": "/how-conversions-work/",
+      "navLabel": null,
+      "role": "reference",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/how-conversions-work/",
+      "coverageMode": "owned",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/toefl-to-ielts-conversion/",
+      "contentKey": "toefl-to-ielts-conversion",
+      "title": "TOEFL to IELTS Conversion – Score Table & Instant Converter",
+      "description": "TOEFL iBT to IELTS equivalents on the printed 0–120 scale and the current 1–6 scale, read off ETS's own tables — with the instant converter.",
+      "index": true,
+      "canonical": "/toefl-to-ielts-conversion/",
+      "navLabel": null,
+      "role": "reference",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/toefl-to-ielts-conversion/",
+      "coverageMode": "owned",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
     }
   ],
   "nav": [
@@ -165,6 +277,10 @@
     {
       "label": "Which Test?",
       "href": "/ielts-vs-pte-vs-oet-vs-toefl/"
+    },
+    {
+      "label": "Conversion tables",
+      "href": "/bands/"
     }
   ],
   "navGroups": [],
@@ -872,7 +988,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "65"
+              "value": "63"
             },
             {
               "kind": "contains",
@@ -908,7 +1024,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "65"
+              "value": "55"
             }
           ]
         },
@@ -1097,6 +1213,18 @@
         {
           "label": "Which Test?",
           "href": "/ielts-vs-pte-vs-oet-vs-toefl/"
+        },
+        {
+          "label": "TOEFL to IELTS conversion",
+          "href": "/toefl-to-ielts-conversion/"
+        },
+        {
+          "label": "Duolingo to IELTS equivalent",
+          "href": "/duolingo-english-test-ielts-equivalent/"
+        },
+        {
+          "label": "How conversions work",
+          "href": "/how-conversions-work/"
         }
       ]
     },
