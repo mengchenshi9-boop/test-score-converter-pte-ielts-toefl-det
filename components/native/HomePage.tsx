@@ -8,6 +8,7 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import ScoreConverter from "./ScoreConverter";
 import { Photo } from "./Photo";
 import { renderRich } from "./rich";
+import Lede from "./Lede";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SCALES, TEST_ORDER } from "@/lib/scores";
 import { ConcordanceExcerpt, ScoreReportFigure } from "./ScoreFigures";
@@ -175,7 +176,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <div className="stage-main">
                 <h1>{content.h1}{" "}</h1>
                 <ScoreConverter t={t} />{" "}
-                <p className="lede">{renderRich(content.heroText)}{" "}</p>
+                <Lede>{renderRich(content.heroText)}</Lede>
               </div>
               <ScoreReportFigure />
             </div>

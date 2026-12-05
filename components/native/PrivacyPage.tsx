@@ -3,6 +3,7 @@
 
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderRich } from "./rich";
+import Lede from "./Lede";
 import type { NativeRouteProps } from "./registry";
 
 type Section = { id: string; title?: string; body?: string };
@@ -18,7 +19,7 @@ export default function PrivacyPage({ content, config }: NativeRouteProps) {
           <div className="container">
             <div className="doc-col">
               <h1>{content.h1}{" "}</h1>
-              <p className="lede">{renderRich(content.heroText)}{" "}</p>
+              <Lede>{renderRich(content.heroText)}</Lede>
             </div>
           </div>
         </div>
