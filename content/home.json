@@ -10,7 +10,7 @@
       "primary": true
     },
     {
-      "label": "Compare the four tests",
+      "label": "Compare IELTS, PTE, OET & TOEFL",
       "href": "/ielts-vs-pte-vs-oet-vs-toefl/",
       "primary": false
     }
@@ -54,7 +54,7 @@
         },
         {
           "label": "TOEFL iBT",
-          "body": "ETS moved TOEFL iBT to a 1–6 scale on 21 January 2026; this site converts on the comparable 0–120 values still printed on score reports during ETS's two-year transition, and labels them as the pre-2026 scale ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)). Its concordance table is queued for a fresh re-check."
+          "body": "ETS moved TOEFL iBT to a 1–6 scale on 21 January 2026; this site converts on the comparable 0–120 values still printed on score reports during ETS's two-year transition, and labels them as the pre-2026 scale ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)). Its concordance table was re-read on 2026-12-04."
         },
         {
           "label": "Duolingo English Test",
@@ -65,7 +65,7 @@
     {
       "id": "compare-link",
       "title": "Not sure which test to take?",
-      "body": "Still choosing? [Compare the four tests side by side](/ielts-vs-pte-vs-oet-vs-toefl/), then come back with your score."
+      "body": "Still choosing? [Compare IELTS, PTE, OET and TOEFL side by side](/ielts-vs-pte-vs-oet-vs-toefl/), then come back with your score."
     }
   ],
   "closing": {

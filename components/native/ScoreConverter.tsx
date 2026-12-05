@@ -85,6 +85,25 @@ function RulerScale({
 
 function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
   const rechecked = recheckedScales(r);
+  const [copied, setCopied] = useState(false);
+  function copyResult(): void {
+    const sourceScore = fmtValue(r.sourceValue, r.source.decimals);
+    const lines = [
+      `${r.source.name} ${sourceScore} = ${r.target.name} ${r.display}`,
+      `${t.slipPrivacy}`,
+      `${r.sources.map((source) => `${source.label} ${source.url}`).join(" · ")}`,
+      `${formatMessage(t.slipChecked, { date: CHECKED_ON })}`,
+    ];
+    void navigator.clipboard
+      .writeText(lines.join("\n"))
+      .then(() => {
+        // The plan's export event: fired at the moment the copy lands.
+        track("export", { format: "copy", direction: `${r.source.id}_${r.target.id}` });
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 1600);
+      })
+      .catch(() => {});
+  }
   return (
     <div className="slip">
       <p className="slip-title">{t.slipTitle}</p>
@@ -156,6 +175,14 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
           <p className="recheck-note">{t.slipRecheckNote}</p>
         </div>
       ) : null}
+      <button
+        type="button"
+        className="copy-btn"
+        onClick={copyResult}
+        style={{ marginTop: 14 }}
+      >
+        {copied ? t.copyResultDone : t.copyResult}
+      </button>
     </div>
   );
 }
@@ -242,6 +269,20 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
     return r.reason === "format" ? "format" : r.reason === "range" ? "out_of_range" : "below_table";
   }
 
+  // Each press (or first live interaction) is one attempt: a fresh in-memory
+  // id on it, carried by its task_start and by the task_complete/task_error
+  // that answers it. A later start on the same page load is a retry.
+  function startAttempt(from: string, to: string): string {
+    const retry = attemptIdRef.current !== null;
+    const attempt = genAttemptId();
+    attemptIdRef.current = attempt;
+    track("task_start", retry
+      ? { tool: "score-converter", from, to, attempt_id: attempt, retry: true }
+      : { tool: "score-converter", from, to, attempt_id: attempt });
+    taskStarted.current = true;
+    return attempt;
+  }
+
   function run() {
     if (!typed) {
       setNudged(true);
@@ -253,10 +294,10 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
     if (busy) return; // this press is already being answered
     setBusy(true);
     const { sourceTest: from, targetTest: to } = latest.current;
-    // The site's own events: one score_converter_start at the press, one
-    // score_converter_complete when the answer lands — the backend record of
-    // every visitor-driven conversion (props name the tool and the pair).
-    track("score_converter_start", { tool: "score-converter", from, to });
+    // The plan's measurement events (owner-accounts.md "Events"): task_start
+    // at the moment the visitor starts the conversion, task_complete the
+    // moment the sourced equivalent lands (or task_error when it cannot).
+    startAttempt(from, to);
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(() => {
       timerRef.current = null;
@@ -267,17 +308,16 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
       if (!r.ok) {
         // P27: a failed core action leaves a backend record too, with a short
         // reason code of the site's own — never the score itself.
-        track("task_error", { reason: failReason(r), from: cur.sourceTest, to: cur.targetTest });
+        track("task_error", {
+          reason: failReason(r),
+          from: cur.sourceTest,
+          to: cur.targetTest,
+          attempt_id: attemptIdRef.current ?? "unknown",
+        });
         pendingJob.current = { outcome: "error", reason: failReason(r), ms: WORK_MS };
       } else {
         pendingJob.current = { outcome: "ok", reason: "converted", ms: WORK_MS };
       }
-      track("score_converter_complete", {
-        tool: "score-converter",
-        from: cur.sourceTest,
-        to: cur.targetTest,
-        ok: r.ok,
-      });
     }, WORK_MS);
   }
 
@@ -310,7 +350,33 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
       return;
     }
     setAnswer({ r, source: sourceTest, score: score.trim(), target: targetTest });
+    if (!taskStarted.current) {
+      startAttempt(sourceTest, targetTest);
+    }
+    const key = `${sourceTest}_${targetTest}_${score.trim()}`;
+    if (!taskDone.current.has(key)) {
+      taskDone.current.add(key);
+      track("task_complete", {
+        tool: "score-converter",
+        from: sourceTest,
+        to: targetTest,
+        has_source: true,
+        attempt_id: attemptIdRef.current ?? "unknown",
+      });
+    }
   }, [busy, sourceTest, score, targetTest]);
+
+  // Measurement: the visitor "starts the tool" on their first interaction,
+  // and each distinct successful conversion completes once, whichever path
+  // produced it (a first press, or the live recompute that follows it).
+  const taskStarted = useRef(false);
+  const taskDone = useRef(new Set<string>());
+  const attemptIdRef = useRef<string | null>(null);
+  function genAttemptId(): string {
+    return typeof crypto !== "undefined" && "randomUUID" in crypto
+      ? crypto.randomUUID().replace(/-/g, "").slice(0, 16)
+      : Math.random().toString(16).slice(2, 10) + Date.now().toString(16);
+  }
 
   // A job still open when the visitor leaves is reported as "leave" (P27).
   useEffect(() => {
