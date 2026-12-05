@@ -52,7 +52,7 @@
     },
     {
       "question": "Why is a TOEFL 50 refused?",
-      "answer": "Because no current row exists to read it against. TOEFL 44–57 is band 3 on the 2026 scale, and ETS's current comparisons pair no IELTS row with band 3. The old 0–120 concordance mapped 46–59 to 5.5, but it was retired with the scale in January 2026; reading it onto a 2026 score report would answer from a table that is no longer current."
+      "answer": "Because no current row exists to read it against. The converter checks the score against ETS's own published table before it answers, and when no row covers the number it says so instead of guessing. The old 0–120 concordance mapped 46–59 to 5.5, but it was retired with the scale in January 2026; reading it onto a 2026 score report would answer from a table that is no longer current."
     },
     {
       "question": "Is the 0–120 table outdated?",
