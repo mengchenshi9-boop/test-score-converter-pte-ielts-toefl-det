@@ -6,6 +6,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { BandTable } from "./BandTable";
 import { renderRich } from "./rich";
+import { ResponsivePhoto } from "./ResponsivePhoto";
 import type { NativeRouteProps } from "./registry";
 
 type Aside = { title: string; body: string };
@@ -16,10 +17,13 @@ const TABLE_IDS = new Set(["pte-table", "det-table", "toefl-table"]);
 // lib/site-config.json assetPlan).
 const SECTION_PHOTOS: Record<
   string,
-  { src: string; alt: string; caption: string }
+  { src: string; base: string; width: number; height: number; alt: string; caption: string }
 > = {
   "how-to-read": {
     src: "/images/bands-table-desk.jpg",
+    base: "bands-table-desk",
+    width: 1880,
+    height: 1245,
     alt: "A laptop showing charts beside printed score tables on a desk",
     caption:
       "Every number on this page comes from one published table; each caption names the publisher and the day it was checked.",
@@ -31,7 +35,7 @@ function SectionPhoto({ id }: { id: string }) {
   if (!photo) return null;
   return (
     <figure className="photo inline-photo">
-      <img src={photo.src} alt={photo.alt} loading="lazy" />
+      <ResponsivePhoto base={photo.base} width={photo.width} height={photo.height} alt={photo.alt} />
       <figcaption>{photo.caption}</figcaption>
     </figure>
   );

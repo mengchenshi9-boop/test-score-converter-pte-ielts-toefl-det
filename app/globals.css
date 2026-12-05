@@ -168,7 +168,9 @@
 .tone-deep { background: #0e2e36; }
 .split-58 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-4); align-items: start; }
 .src-col { min-width: 0; }
-.split-73 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-4); align-items: start; }
+/* Columns land on the stage grid's line, so every section's second
+   column starts at the same x. */
+.split-73 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 400px); gap: var(--space-4); align-items: start; }
 @media (max-width: 900px) {
   .split-58, .split-73 { grid-template-columns: minmax(0, 1fr); }
 }
@@ -286,7 +288,7 @@ dl.faq dd { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 
    starts on the same line as every other section's second column. */
 .band-close .close-row {
   display: grid;
-  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 400px);
   gap: var(--space-4);
   align-items: center;
 }
@@ -369,7 +371,13 @@ figure.photo.photo-bleed img {
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
-figure.photo.photo-bleed figcaption { max-width: 1128px; margin-inline: auto; }
+/* The caption sits on the container's text edge, the same x every other
+   block on the page starts at (container width minus the container padding,
+   centred), not on its own centred guess. */
+figure.photo.photo-bleed figcaption {
+  max-width: calc(var(--container, 1160px) - 2 * clamp(16px, 4vw, 32px));
+  margin-inline: auto;
+}
 @media (max-width: 900px) {
   figure.photo.photo-bleed img { aspect-ratio: auto; max-height: none; }
 }
@@ -393,8 +401,12 @@ ul.test-cards { grid-template-columns: minmax(0, 1fr); }
 /* The sources list on the deep band: one row per test — publisher and table
    status beside the name, so the column scans like the slip's own rows. */
 .source-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
-.source-list li { display: grid; grid-template-columns: minmax(8.5em, auto) minmax(0, 1fr); gap: 2px 16px; align-items: baseline; font-size: 15px; color: var(--muted); }
+/* Each item is one flow: the bold test name is its own scannable line, the
+   body reads as a paragraph under it (a two-column grid interleaved the
+   label's single line with the body's five and stretched the item apart). */
+.source-list li { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px; font-size: 15px; color: var(--muted); }
 .source-list strong { color: var(--text); font-weight: 600; }
+.source-list span { max-width: 640px; }
 @media (max-width: 560px) {
   .source-list li { grid-template-columns: minmax(0, 1fr); }
 }

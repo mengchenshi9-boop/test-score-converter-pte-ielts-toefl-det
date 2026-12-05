@@ -6,6 +6,7 @@ import { BANDS } from "@/lib/scores";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { BandTable } from "./BandTable";
 import { renderRich } from "./rich";
+import { ResponsivePhoto } from "./ResponsivePhoto";
 import type { NativeRouteProps } from "./registry";
 
 type Item = { title: string; body: string };
@@ -16,10 +17,13 @@ type Section = { id: string; title?: string; body?: string; items?: Item[] };
 // lib/site-config.json assetPlan).
 const SECTION_PHOTOS: Record<
   string,
-  { src: string; alt: string; caption: string }
+  { src: string; base: string; width: number; height: number; alt: string; caption: string }
 > = {
   notes: {
     src: "/images/det-home-test.jpg",
+    base: "det-home-test",
+    width: 1880,
+    height: 1255,
     alt: "A student taking a video lesson at a desktop computer at home",
     caption:
       "The Duolingo English Test is taken at home on your own computer; the table above reads any of its scores across to IELTS.",
@@ -31,7 +35,7 @@ function DetPhoto({ id }: { id: string }) {
   if (!photo) return null;
   return (
     <figure className="photo inline-photo">
-      <img src={photo.src} alt={photo.alt} loading="lazy" />
+      <ResponsivePhoto base={photo.base} width={photo.width} height={photo.height} alt={photo.alt} />
       <figcaption>{photo.caption}</figcaption>
     </figure>
   );

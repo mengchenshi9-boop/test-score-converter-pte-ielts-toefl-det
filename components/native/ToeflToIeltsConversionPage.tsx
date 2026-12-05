@@ -7,6 +7,7 @@ import { CHECKED_ON, SCALES } from "@/lib/scores";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { BandTable } from "./BandTable";
 import { renderRich } from "./rich";
+import { ResponsivePhoto } from "./ResponsivePhoto";
 import type { NativeRouteProps } from "./registry";
 
 type Item = { title: string; body: string };
@@ -118,10 +119,11 @@ function ToeflSection({ section }: { section: Section }) {
           </div>
           </div>
           <figure className="photo inline-photo">
-            <img
-              src="/images/toefl-study-guide.jpg"
+            <ResponsivePhoto
+              base="toefl-study-guide"
+              width={1880}
+              height={1266}
               alt="A parent helping a learner work through practice exercises at the table"
-              loading="lazy"
             />
             <figcaption>
               Preparing for one test is enough — the table above reads your
