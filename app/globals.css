@@ -337,6 +337,10 @@ dl.faq dd { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 
 [data-state="error"] .slip { animation: slip-in 0.22s var(--ease) both; }
 
 /* --- Reading measure, footer gaps, photo balance (measured fixes) ---------- */
+/* Break titles and leads between phrases: no orphan short last line under a
+   long one (the home lead ended on a 120px line under a 707px one). */
+h1, h2, h3, .lede, .hero-text { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 /* ch caps overshoot in Instrument Sans: a 76ch cap still ran ~97 characters a
    line. Cap reading prose in pixels instead. */
 /* The questions read in two balanced columns (each question keeps its
@@ -356,6 +360,20 @@ section#faq dl.faq > div:last-child { margin-bottom: 0; }
 /* Footer link columns: the stacked links' boxes touched and read as one word;
    give each group a real gap. */
 .foot-col { display: grid; justify-items: start; gap: 8px; }
+/* Full-bleed pictures (home): the edge-to-edge hero under the stage and the
+   wide strip before the close. */
+figure.photo.photo-bleed { margin: var(--space-3) auto 0; }
+figure.photo.photo-bleed img {
+  width: 100%;
+  max-height: 420px;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+figure.photo.photo-bleed figcaption { max-width: 1128px; margin-inline: auto; }
+@media (max-width: 900px) {
+  figure.photo.photo-bleed img { aspect-ratio: auto; max-height: none; }
+}
+
 /* Side photos beside short text columns: the portrait 3/4 crop left a
    half-screen void under the text. A 4/3 crop balances the columns. */
 .split-73 figure.photo img { aspect-ratio: 4 / 3; }

@@ -67,6 +67,11 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
         <div className="container split-58">
           <div className="src-col">
             <ConcordanceExcerpt />
+            <Photo
+              src="/images/bands-table-desk.jpg"
+              alt="Printed score conversion tables lying on a desk beside a notebook and pen."
+              caption="The published tables, on paper: every answer on this site is read off one of these rows."
+            />
           </div>
           <div>
             <h2>{section.title}{" "}</h2>
@@ -172,6 +177,24 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </div>
 
+        {/* The top's wide picture, full container width: the desk the scores
+            are compared on. */}
+        <figure className="photo photo-bleed hero-bleed">
+          <picture>
+            <source type="image/avif" srcSet="/images/derived/det-home-test.w1440.avif" media="(min-width: 900px)" />
+            <img
+              src="/images/det-home-test.jpg"
+              alt="A candidate taking an English test at home on a laptop, headphones on, ID card beside the keyboard."
+              width={1880}
+              height={1255}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+            />
+          </picture>
+          <figcaption>Remote, at home, on your own clock: the Duolingo English Test session this site also converts.</figcaption>
+        </figure>
+
         {/* The page's exit actions close the compare section: one row of
             buttons, their labels on the column's shared text edge. */}
         {sections.map((section) => (
@@ -212,6 +235,23 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </section>
         ) : null}
 
+        {/* A full-bleed strip before the close: one wide picture across the
+            whole page, the study desk a score is earned on. */}
+        <figure className="photo photo-bleed">
+          <picture>
+            <source type="image/avif" srcSet="/images/derived/toefl-study-guide.w1440.avif" media="(min-width: 900px)" />
+            <img
+              src="/images/toefl-study-guide.jpg"
+              alt="An open TOEFL study guide on a desk with notes and a cup of coffee."
+              width={1880}
+              height={1266}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption>Study once, convert everywhere: the same band boundaries every table here reads.</figcaption>
+        </figure>
+
         {/* The page's one-line close: a convinced visitor starts from here,
             with an action in the tool's own verb that jumps back to it. */}
         {content.closing ? (
@@ -220,6 +260,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <p>{renderRich(content.closing.line)}{" "}</p>
               <a className="btn-primary" href={content.closing.href}>
                 {content.closing.action}
+
               </a>
             </div>
           </section>
