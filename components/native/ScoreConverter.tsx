@@ -83,6 +83,22 @@ function RulerScale({
   );
 }
 
+function copyViaTextarea(text: string): void {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+  } catch {
+    // Some browsers refuse even the fallback; the slip text stays selectable.
+  }
+  document.body.removeChild(ta);
+}
+
 function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
   const rechecked = recheckedScales(r);
   const [copied, setCopied] = useState(false);
@@ -94,15 +110,25 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
       `${r.sources.map((source) => `${source.label} ${source.url}`).join(" · ")}`,
       `${formatMessage(t.slipChecked, { date: CHECKED_ON })}`,
     ];
-    void navigator.clipboard
-      .writeText(lines.join("\n"))
-      .then(() => {
-        // The plan's export event: fired at the moment the copy lands.
-        track("export", { format: "copy", direction: `${r.source.id}_${r.target.id}` });
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1600);
-      })
-      .catch(() => {});
+    const text = lines.join("\n");
+    const done = () => {
+      // The plan's export event: fired at the moment the copy lands.
+      track("export", { format: "copy", direction: `${r.source.id}_${r.target.id}` });
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard
+        .writeText(text)
+        .then(done)
+        .catch(() => {
+          copyViaTextarea(text);
+          done();
+        });
+    } else {
+      copyViaTextarea(text);
+      done();
+    }
   }
   return (
     <div className="slip">

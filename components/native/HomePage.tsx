@@ -21,6 +21,7 @@ type Section = {
   body?: string;
   steps?: Step[];
   items?: { label: string; body: string }[];
+  notes?: string[];
 };
 
 // The sources section's prose: its first paragraph opens the list of tables,
@@ -67,6 +68,11 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
         <div className="container split-58">
           <div className="src-col">
             <ConcordanceExcerpt />
+            <Photo
+              src="/images/diploma-seal-flatlay.jpg"
+              alt="A flat lay of an embossed certificate, an acceptance letter and a pen on a desk."
+              caption="The number that matters is on the offer letter: check the publisher's table before you rely on any equivalent."
+            />
           </div>
           <div>
             <h2>{section.title}{" "}</h2>
@@ -79,7 +85,11 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
                 </li>
               ))}
             </ul>
-            {sourceParas(section, 1)}
+            <ul className="source-notes">
+              {sourceParas(section, 1).map((node, index) => (
+                <li key={`note-${index}`}>{node}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -172,6 +182,19 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </div>
 
+        {/* The page's one full-width photo: a quiet strip that carries the
+            desk-and-books identity without competing with the tool above. */}
+        <div className="banner-photo" aria-label="Study books on a desk">
+          <div className="container">
+            <Photo
+              sizes="(max-width: 900px) 92vw, 1200px"
+              src="/images/study-stack-books.jpg"
+              alt="A stack of study books and printed practice papers on a wooden desk beside a pen."
+              caption="Four tests, one desk: whichever one you sit, the score you already hold reads onto the others."
+            />
+          </div>
+        </div>
+
         {/* The page's exit actions close the compare section: one row of
             buttons, their labels on the column's shared text edge. */}
         {sections.map((section) => (
@@ -199,7 +222,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
         {content.faq?.length ? (
           <section className="band" id="faq">
-            <div className="container">
+            <div className="container split">
               <dl className="faq">
                 {content.faq.map((entry) => (
                   <div key={entry.question}>
@@ -208,6 +231,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   </div>
                 ))}
               </dl>
+              <Photo
+                src="/images/deadline-clock-still.jpg"
+                alt="A desk clock beside a calendar page and an application envelope."
+                caption="Application deadlines do not wait: a converted score tells you today whether the band you hold is close enough."
+              />
             </div>
           </section>
         ) : null}

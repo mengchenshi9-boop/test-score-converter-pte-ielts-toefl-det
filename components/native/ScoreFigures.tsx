@@ -19,19 +19,18 @@ export function ScoreReportFigure() {
         <div className="paper paper-report">
           <p className="paper-head">PTE Academic</p>
           <p className="paper-num">79</p>
-          <p className="paper-cap">Overall band score</p>
         </div>
         <div className="paper paper-form">
           <p className="paper-head">Application form</p>
           <div className="paper-row">
-            <span>Overall band</span>
             <span className="paper-entry">{band}</span>
           </div>
         </div>
       </div>
       <figcaption>
-        A printed PTE Academic score report showing 79, and the equivalent
-        IELTS band {band} written in on the application form beside it.
+        A printed PTE Academic score report showing an overall band score of
+        79, with the equivalent IELTS band {band} written into the application
+        form&rsquo;s overall-band field beside it.
       </figcaption>
     </figure>
   );
