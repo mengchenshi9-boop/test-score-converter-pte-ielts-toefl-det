@@ -1,4 +1,40 @@
 {
+  "/images/bands-table-desk.jpg": {
+    "width": 1880,
+    "height": 1245,
+    "variants": [
+      {
+        "src": "/images/derived/bands-table-desk.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/bands-table-desk.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/bands-table-desk.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/bands-table-desk.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/bands-table-desk.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/bands-table-desk.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/book-pages-closeup.jpg": {
     "width": 683,
     "height": 1024,
@@ -109,6 +145,42 @@
       {
         "src": "/images/derived/deadline-clock-still.w960.webp",
         "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/det-home-test.jpg": {
+    "width": 1880,
+    "height": 1255,
+    "variants": [
+      {
+        "src": "/images/derived/det-home-test.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/det-home-test.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/det-home-test.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/det-home-test.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/det-home-test.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/det-home-test.w1440.webp",
+        "width": 1440,
         "format": "webp"
       }
     ]
@@ -285,6 +357,42 @@
       {
         "src": "/images/derived/study-stack-books.w960.webp",
         "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/toefl-study-guide.jpg": {
+    "width": 1880,
+    "height": 1266,
+    "variants": [
+      {
+        "src": "/images/derived/toefl-study-guide.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/toefl-study-guide.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/toefl-study-guide.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/toefl-study-guide.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/toefl-study-guide.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/toefl-study-guide.w1440.webp",
+        "width": 1440,
         "format": "webp"
       }
     ]

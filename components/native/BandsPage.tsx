@@ -12,6 +12,31 @@ type Aside = { title: string; body: string };
 type Section = { id: string; title?: string; body?: string; aside?: Aside };
 const TABLE_IDS = new Set(["pte-table", "det-table", "toefl-table"]);
 
+// Section media for the prose section (Pexels licence, credited in
+// lib/site-config.json assetPlan).
+const SECTION_PHOTOS: Record<
+  string,
+  { src: string; alt: string; caption: string }
+> = {
+  "how-to-read": {
+    src: "/images/bands-table-desk.jpg",
+    alt: "A laptop showing charts beside printed score tables on a desk",
+    caption:
+      "Every number on this page comes from one published table; each caption names the publisher and the day it was checked.",
+  },
+};
+
+function SectionPhoto({ id }: { id: string }) {
+  const photo = SECTION_PHOTOS[id];
+  if (!photo) return null;
+  return (
+    <figure className="photo inline-photo">
+      <img src={photo.src} alt={photo.alt} loading="lazy" />
+      <figcaption>{photo.caption}</figcaption>
+    </figure>
+  );
+}
+
 function BandsSection({ section }: { section: Section }) {
   const isTable = TABLE_IDS.has(section.id);
   const scaleId = section.id.replace("-table", "") as "pte" | "det" | "toefl";
@@ -30,6 +55,7 @@ function BandsSection({ section }: { section: Section }) {
             </div>
           ) : null}
         </div>
+        <SectionPhoto id={section.id} />
       </div>
     </section>
   );

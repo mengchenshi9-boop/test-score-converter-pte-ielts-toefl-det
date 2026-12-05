@@ -11,6 +11,32 @@ import type { NativeRouteProps } from "./registry";
 type Item = { title: string; body: string };
 type Section = { id: string; title?: string; body?: string; items?: Item[] };
 
+// One section-media photo per page section, so each prose screen has
+// something for the eye to land on (Pexels licence, credited in
+// lib/site-config.json assetPlan).
+const SECTION_PHOTOS: Record<
+  string,
+  { src: string; alt: string; caption: string }
+> = {
+  notes: {
+    src: "/images/det-home-test.jpg",
+    alt: "A student taking a video lesson at a desktop computer at home",
+    caption:
+      "The Duolingo English Test is taken at home on your own computer; the table above reads any of its scores across to IELTS.",
+  },
+};
+
+function DetPhoto({ id }: { id: string }) {
+  const photo = SECTION_PHOTOS[id];
+  if (!photo) return null;
+  return (
+    <figure className="photo inline-photo">
+      <img src={photo.src} alt={photo.alt} loading="lazy" />
+      <figcaption>{photo.caption}</figcaption>
+    </figure>
+  );
+}
+
 function DetScaleFigure() {
   const rows = BANDS.det;
   const slots = (low: number, high: number) => (high - low) / 5 + 1;
@@ -26,7 +52,11 @@ function DetScaleFigure() {
           />
         ))}
       </div>
-      <div className="scale-ends" aria-hidden="true">
+      <div
+        className="scale-ends"
+        aria-hidden="true"
+        style={{ display: "flex", justifyContent: "space-between", gap: 12 }}
+      >
         <span>10</span>
         <span>160</span>
       </div>
@@ -81,6 +111,7 @@ function DetSection({ section }: { section: Section }) {
               </li>
             ))}
           </ul>
+          <DetPhoto id={section.id} />
         </div>
       </div>
     </section>

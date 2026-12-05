@@ -117,6 +117,17 @@ function ToeflSection({ section }: { section: Section }) {
             </table>
           </div>
           </div>
+          <figure className="photo inline-photo">
+            <img
+              src="/images/toefl-study-guide.jpg"
+              alt="A parent helping a learner work through practice exercises at the table"
+              loading="lazy"
+            />
+            <figcaption>
+              Preparing for one test is enough — the table above reads your
+              score across to the other scale.
+            </figcaption>
+          </figure>
         </div>
       </section>
     );

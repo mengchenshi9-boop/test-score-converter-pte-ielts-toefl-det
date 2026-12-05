@@ -89,7 +89,7 @@
   "faq": [
     {
       "question": "Is this how the official bodies convert scores themselves?",
-      "answer": "The publishers publish concordance tables so that scores can be compared; reading them at band level is what they are for. This site adds nothing of its own — which is also why some scores are refused: where a table has no row, this site says so instead of estimating."
+      "answer": "Yes — band-level reading is what the tables are for, and each publisher also publishes the research behind its table: Pearson's July 2025 summary reports the sample of test takers who sat both tests, and ETS's update page links the report its Table B1 comes from. This site adds nothing of its own — which is also why some scores are refused: where a table has no row, this site says so instead of estimating."
     },
     {
       "question": "Why does the converter refuse some scores?",
