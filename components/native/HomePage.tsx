@@ -184,7 +184,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
         {/* The page's one full-width photo: a quiet strip that carries the
             desk-and-books identity without competing with the tool above. */}
-        <div className="banner-photo" aria-label="Study books on a desk">
+        <div className="banner-photo">
           <div className="container">
             <Photo
               sizes="(max-width: 900px) 92vw, 1200px"
