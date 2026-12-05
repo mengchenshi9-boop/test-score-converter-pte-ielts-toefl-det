@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T09:20:00.000Z",
+  "updatedAt": "2026-12-05T00:00:00.000Z",
   "assets": {
     "/images/compare-link-books.png": {
       "path": "/images/compare-link-books.png",
@@ -270,6 +270,148 @@
       "annotator": "engineer",
       "annotatedAt": "2026-12-04T09:20:00.000Z",
       "sourceEtag": "9eb517e1d29f449091564117ef5068fc"
+    },
+    "/images/study-desk.jpg": {
+      "path": "/images/study-desk.jpg",
+      "width": 960,
+      "height": 640,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person works at a bright white desk on a laptop, a letterboard sign reading Make it happen beside them.",
+      "subjectTags": [
+        "study",
+        "desk",
+        "books",
+        "notes"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T00:00:00.000Z",
+      "sourceEtag": "a98e3125755fb8b5071e8b158c5997a9586457bb6c0f2605555f428fb149a8ea"
+    },
+    "/images/application-form.jpg": {
+      "path": "/images/application-form.jpg",
+      "width": 1024,
+      "height": 683,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A hand fills in a printed form with a pen at a desk, laptop and notebooks beside it.",
+      "subjectTags": [
+        "application",
+        "form",
+        "paperwork",
+        "print"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T00:00:00.000Z",
+      "sourceEtag": "106cfb5e28a1efc2b8c2291a2451d10424d3c5f96afe05e15a739bca49939850"
+    },
+    "/images/classroom-writing.jpg": {
+      "path": "/images/classroom-writing.jpg",
+      "width": 1024,
+      "height": 785,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A student writes in a workbook with a pencil at a classroom desk, a water bottle at hand.",
+      "subjectTags": [
+        "classroom",
+        "writing",
+        "student",
+        "exam"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T00:00:00.000Z",
+      "sourceEtag": "735519456e4c76f48ca976bda724c3641ec12adb887b4b1fbe6eaed45caba7de"
+    },
+    "/images/commute-train.jpg": {
+      "path": "/images/commute-train.jpg",
+      "width": 1023,
+      "height": 575,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Commuters and a green tram pass a grand historic railway station entrance on a clear day.",
+      "subjectTags": [
+        "commute",
+        "train",
+        "travel"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T00:00:00.000Z",
+      "sourceEtag": "617b889d2160d71a3c18cb981a4dda744f4421f79ec2bd7bc720808e3d541352"
+    },
+    "/images/campus-building.jpg": {
+      "path": "/images/campus-building.jpg",
+      "width": 2592,
+      "height": 1944,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A brick university building seen from the campus walk in early spring.",
+      "subjectTags": [
+        "campus",
+        "university",
+        "building"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T00:00:00.000Z",
+      "sourceEtag": "100c663db7bbe8adbfee3e34f0e54ee4ba14fc6173fd54f6bb7db5746a0820c9"
+    },
+    "/images/exam-hall.jpg": {
+      "path": "/images/exam-hall.jpg",
+      "width": 1024,
+      "height": 575,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Rows of single desks and green chairs set out in an examination hall.",
+      "subjectTags": [
+        "exam",
+        "hall",
+        "desks",
+        "test"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T00:00:00.000Z",
+      "sourceEtag": "e6ab62c77db93eea20a1a9b85c71164352f2f06de17f280aea3f504ec181572d"
     }
   },
   "vision": {

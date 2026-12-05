@@ -1,4 +1,30 @@
 {
+  "/images/application-form.jpg": {
+    "width": 1024,
+    "height": 683,
+    "variants": [
+      {
+        "src": "/images/derived/application-form.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/application-form.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/application-form.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/application-form.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/book-pages-closeup.jpg": {
     "width": 683,
     "height": 1024,
@@ -11,6 +37,94 @@
       {
         "src": "/images/derived/book-pages-closeup.w480.webp",
         "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/campus-building.jpg": {
+    "width": 2000,
+    "height": 1500,
+    "variants": [
+      {
+        "src": "/images/derived/campus-building.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/campus-building.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/campus-building.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/campus-building.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/campus-building.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/campus-building.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/classroom-writing.jpg": {
+    "width": 1024,
+    "height": 785,
+    "variants": [
+      {
+        "src": "/images/derived/classroom-writing.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/classroom-writing.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/classroom-writing.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/classroom-writing.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/commute-train.jpg": {
+    "width": 1023,
+    "height": 575,
+    "variants": [
+      {
+        "src": "/images/derived/commute-train.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/commute-train.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/commute-train.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/commute-train.w960.webp",
+        "width": 960,
         "format": "webp"
       }
     ]
@@ -165,6 +279,32 @@
       }
     ]
   },
+  "/images/exam-hall.jpg": {
+    "width": 1024,
+    "height": 575,
+    "variants": [
+      {
+        "src": "/images/derived/exam-hall.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/exam-hall.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/exam-hall.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/exam-hall.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/four-tests-compare.png": {
     "width": 1880,
     "height": 1253,
@@ -258,6 +398,32 @@
       },
       {
         "src": "/images/derived/proficiency-certificate.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/study-desk.jpg": {
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "src": "/images/derived/study-desk.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/study-desk.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/study-desk.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/study-desk.w960.webp",
         "width": 960,
         "format": "webp"
       }

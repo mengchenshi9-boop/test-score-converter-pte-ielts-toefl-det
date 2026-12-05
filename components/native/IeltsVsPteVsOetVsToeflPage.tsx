@@ -135,8 +135,8 @@ function CompareSection({ section }: { section: Section }) {
       const rest = section.body.slice(end);
       return (
         <section className="band" id={section.id}>
-          <div className="container">
-            <div className="doc-col">
+          <div className="container split-73">
+            <div>
               <h2>{section.title}{" "}</h2>
               <ol className="order-steps">
                 {steps.map((step) => (
@@ -145,10 +145,35 @@ function CompareSection({ section }: { section: Section }) {
               </ol>
               <p>{renderRich(rest)}{" "}</p>
             </div>
+            <Photo
+              src="/images/exam-hall.jpg"
+              alt="Rows of single desks and green chairs set out in an examination hall."
+              caption="Prepare once, then sit the one test your list names: one hall, one seat, one result."
+            />
           </div>
         </section>
       );
     }
+  }
+  if (section.id === "det-also") {
+    // The also-considering test carries its own picture: the prose that runs
+    // after the four-test list needs a landing point per screen (owner
+    // request orq_r5dteqt1z0).
+    return (
+      <section className="band" id={section.id}>
+        <div className="container split-73">
+          <div>
+            <h2>{section.title}{" "}</h2>
+            <p>{renderRich(section.body)}{" "}</p>
+          </div>
+          <Photo
+            src="/images/classroom-writing.jpg"
+            alt="A student writes in a workbook with a pencil at a classroom desk, a water bottle at hand."
+            caption="The at-home option: Duolingo's test runs on any quiet desk with a browser — a real sit, a real score."
+          />
+        </div>
+      </section>
+    );
   }
   return (
     <section className="band" id={section.id}>

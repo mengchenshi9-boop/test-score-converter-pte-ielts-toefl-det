@@ -85,6 +85,35 @@ function RulerScale({
 
 function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
   const rechecked = recheckedScales(r);
+  // The slip's own download (owner request orq_ro4eshmkul, P27): a finished
+  // conversion can be saved as a text file, and the download itself lands in
+  // the site's event log like the conversion behind it — the visitor key
+  // travels, the score never does (props name the pair, not the number).
+  const [saved, setSaved] = useState(false);
+
+  function downloadResult() {
+    const lines = [
+      "Score conversion — " + r.source.name + " to " + r.target.name,
+      "Entered score: " + fmtValue(r.sourceValue, r.source.decimals) + " (" + r.source.name + ")",
+      "Equivalent: " + r.display,
+      "Published band read: " + r.pivotBand.toFixed(1),
+      r.sources.map((source) => source.label + " — " + source.url).join("\n"),
+      "Tables checked: " + CHECKED_ON,
+      "Saved " + new Date().toISOString() + " from the browser; the score is never sent anywhere.",
+    ];
+    const blob = new Blob([lines.join("\n") + "\n"], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "conversion-" + r.source.id + "-to-" + r.target.id + ".txt";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+    track("result_download", { tool: "score-converter", from: r.source.id, to: r.target.id });
+    setSaved(true);
+  }
+
   return (
     <div className="slip">
       <p className="slip-title">{t.slipTitle}</p>
@@ -156,6 +185,16 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
           <p className="recheck-note">{t.slipRecheckNote}</p>
         </div>
       ) : null}
+      <div className="slip-actions">
+        <button
+          type="button"
+          className="slip-download"
+          data-tool-action="download-result"
+          onClick={downloadResult}
+        >
+          {saved ? t.slipDownloadSaved : t.slipDownload}
+        </button>
+      </div>
     </div>
   );
 }

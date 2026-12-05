@@ -44,7 +44,7 @@
             "evidenceRefs": [
               "ev_021"
             ],
-            "observedAt": "2026-11-28",
+            "observedAt": "2026-11-29",
             "sourceUrl": "https://www.pearsonpte.com/scoreguide"
           },
           {
@@ -55,7 +55,7 @@
             ],
             "status": "working",
             "recordKey": "test-ielts",
-            "observedAt": "2026-11-28",
+            "observedAt": "2026-11-29",
             "sourceUrl": "https://www.ielts.org/"
           },
           {
@@ -83,7 +83,7 @@
             "sourceUrl": "https://englishtest.duolingo.com/"
           }
         ],
-        "lastCheckedAt": "2026-11-28"
+        "lastCheckedAt": "2026-11-29"
       }
     },
     {
@@ -121,14 +121,51 @@
           "Usual IELTS band"
         ],
         "rows": [
-          { "cells": ["A", "450–500", "8.0–9.0"], "sourceUrl": "https://oet.com/test/results-and-scoring" },
-          { "cells": ["B", "350–440", "7.0–7.5"] },
-          { "cells": ["C+", "300–340", "6.5"] },
-          { "cells": ["C", "200–290", "5.5–6.0"] },
-          { "cells": ["D", "100–190", "Below 5.5"] },
-          { "cells": ["E", "0–90", "Below 5.5"] }
+          {
+            "cells": [
+              "A",
+              "450–500",
+              "8.0–9.0"
+            ],
+            "sourceUrl": "https://oet.com/test/results-and-scoring"
+          },
+          {
+            "cells": [
+              "B",
+              "350–440",
+              "7.0–7.5"
+            ]
+          },
+          {
+            "cells": [
+              "C+",
+              "300–340",
+              "6.5"
+            ]
+          },
+          {
+            "cells": [
+              "C",
+              "200–290",
+              "5.5–6.0"
+            ]
+          },
+          {
+            "cells": [
+              "D",
+              "100–190",
+              "Below 5.5"
+            ]
+          },
+          {
+            "cells": [
+              "E",
+              "0–90",
+              "Below 5.5"
+            ]
+          }
         ],
-        "lastCheckedAt": "2026-12-05"
+        "lastCheckedAt": "2026-11-29"
       }
     },
     {
@@ -149,7 +186,7 @@
     },
     {
       "question": "What OET grade do I need for an IELTS 7.0 requirement?",
-      "answer": "Read it off the grades table above: OET grade B (350–440) is the grade whose usual IELTS equivalent covers band 7.0. But a converter cannot substitute for the institution's rule — healthcare regulators often set a minimum on each OET sub-test as well as an overall grade, so always check their own published requirement."
+      "answer": "Read it off the grades table above: OET grade B (350–440) is the grade whose usual IELTS equivalent covers band 7.0. But a converter cannot substitute for the institution's rule — healthcare regulators often set a minimum on each OET sub-test as well as an overall grade, which an overall-only comparison cannot answer."
     },
     {
       "question": "Which test is the easiest?",
@@ -157,7 +194,7 @@
     },
     {
       "question": "I already have a score. How do I compare it with another test's scale?",
-      "answer": "Convert it. The converter on our home page maps a score between PTE Academic, IELTS, TOEFL iBT and the Duolingo English Test and shows the official source behind each number."
+      "answer": "Convert it. The home page's converter answers from the same published tables this page quotes — type your score, and it names the exact row it read, so you can check its work against the tables above."
     },
     {
       "question": "Can I use two scores from different tests in one application?",

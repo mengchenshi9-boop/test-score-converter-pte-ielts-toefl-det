@@ -46,7 +46,7 @@
       "items": [
         {
           "label": "PTE Academic",
-          "body": "Scores run from 10 to 90, set by [Pearson's own score guide](https://www.pearsonpte.com/scoreguide). Pearson also publishes how a score sits against [CEFR levels](https://www.pearsonpte.com/pte-academic/scoring/understand-your-score/)."
+          "body": "Scores run from 10 to 90 — [Pearson's own score guide](https://www.pearsonpte.com/scoreguide) sets them and shows how a score sits against [CEFR levels](https://www.pearsonpte.com/pte-academic/scoring/understand-your-score/)."
         },
         {
           "label": "IELTS",
@@ -54,7 +54,7 @@
         },
         {
           "label": "TOEFL iBT",
-          "body": "ETS moved TOEFL iBT to a 1–6 scale on 21 January 2026; this site converts on the comparable 0–120 values still printed on score reports during ETS's two-year transition, and labels them as the pre-2026 scale ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)). Its concordance table is queued for a fresh re-check."
+          "body": "ETS moved TOEFL iBT to a 1–6 scale on 21 January 2026; this site converts the comparable 0–120 value reports still print during the transition, labelled pre-2026 ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html))."
         },
         {
           "label": "Duolingo English Test",

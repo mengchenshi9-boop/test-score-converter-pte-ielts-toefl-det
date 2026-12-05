@@ -10,7 +10,7 @@ import { Photo } from "./Photo";
 import { renderRich } from "./rich";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SCALES, TEST_ORDER } from "@/lib/scores";
-import { ConcordanceExcerpt, ScoreReportFigure } from "./ScoreFigures";
+import { ConcordanceExcerpt } from "./ScoreFigures";
 import type { ReactNode } from "react";
 import type { NativeRouteProps } from "./registry";
 
@@ -67,6 +67,11 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
         <div className="container split-58">
           <div className="src-col">
             <ConcordanceExcerpt />
+            <Photo
+              src="/images/application-form.jpg"
+              alt="A hand fills in a printed form with a pen at a desk, laptop and notebooks beside it."
+              caption="Where the tables end: an application form waiting for the band the converter answers."
+            />
           </div>
           <div>
             <h2>{section.title}{" "}</h2>
@@ -167,7 +172,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 <ScoreConverter t={t} />{" "}
                 <p className="lede">{renderRich(content.heroText)}{" "}</p>
               </div>
-              <ScoreReportFigure />
+              <Photo
+                eager
+                sizes="(max-width: 900px) 92vw, 460px"
+                src="/images/study-desk.jpg"
+                alt="A person works at a bright desk on a laptop, a letterboard sign reading Make it happen and a desk lamp beside them."
+                caption="A printed score report and the application form it feeds: the band the tool answers is the one those forms ask for, read off the publisher's own table — never guessed."
+              />
             </div>
           </div>
         </div>
@@ -199,7 +210,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
         {content.faq?.length ? (
           <section className="band" id="faq">
-            <div className="container">
+            <div className="container split-73">
               <dl className="faq">
                 {content.faq.map((entry) => (
                   <div key={entry.question}>
@@ -208,6 +219,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   </div>
                 ))}
               </dl>
+              <Photo
+                src="/images/campus-building.jpg"
+                alt="A brick university building seen from the campus walk in early spring."
+                caption="The gates that decide it: each institution names the tests it takes and the minimum on its own scale."
+              />
             </div>
           </section>
         ) : null}
@@ -215,7 +231,16 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         {/* The page's one-line close: a convinced visitor starts from here,
             with an action in the tool's own verb that jumps back to it. */}
         {content.closing ? (
-          <section className="band band-close" id="close">
+          <section className="band band-close banner-close" id="close">
+            {/* The one full-width banner (orq_r1js3mcl12): the closing photo
+                runs edge to edge behind the dark veil, so the sentence and its
+                button stay readable on it. */}
+            <Photo
+              sizes="100vw"
+              src="/images/commute-train.jpg"
+              alt="Commuters riding a train at dusk, the windows lit along the carriage."
+            />
+            <div className="banner-veil" aria-hidden="true" />
             <div className="container close-row">
               <p>{renderRich(content.closing.line)}{" "}</p>
               <a className="btn-primary" href={content.closing.href}>
