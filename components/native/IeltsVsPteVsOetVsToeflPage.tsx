@@ -26,7 +26,7 @@ type Section = {
 };
 
 function CompareSection({ section }: { section: Section }) {
-  if (section.id === "at-a-glance" && section.table) {
+  if (section.table) {
     const table = section.table;
     return (
       <section className="band" id={section.id}>

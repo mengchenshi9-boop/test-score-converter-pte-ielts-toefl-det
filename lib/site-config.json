@@ -47,8 +47,8 @@
     {
       "path": "/ielts-vs-pte-vs-oet-vs-toefl/",
       "contentKey": "test-comparison",
-      "title": "IELTS vs PTE vs TOEFL vs Duolingo: Which English Test?",
-      "description": "Compare IELTS, PTE Academic, TOEFL iBT and the Duolingo English Test: scales, what each suits, and how to convert a score you already have.",
+      "title": "IELTS vs PTE vs OET vs TOEFL: Which English Test?",
+      "description": "Compare IELTS, PTE Academic, OET and TOEFL iBT: scales, grades, what each suits, and how to convert a score you already have.",
       "index": true,
       "canonical": "/ielts-vs-pte-vs-oet-vs-toefl/",
       "navLabel": "Which Test?",
@@ -70,7 +70,7 @@
       "copyContractRef": "copy:e7cd228dd48637c086b9d443365358d8e3c237adcaa782051bac45b022c6217d",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-28"
+      "lastModified": "2026-12-05"
     },
     {
       "path": "/privacy/",
