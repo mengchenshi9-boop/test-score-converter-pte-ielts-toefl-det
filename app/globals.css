@@ -226,6 +226,12 @@ table.data th {
 table.data td { padding: 13px 16px; border-bottom: 1px solid var(--slip-alt); vertical-align: top; }
 table.data tbody th { text-align: left; font-size: 16px; font-weight: 600; color: inherit; padding: 13px 16px; border-bottom: 1px solid var(--slip-alt); vertical-align: top; }
 table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bottom: 0; }
+/* A row header names its row ("PTE Academic", "band 7.0"): a mid-label wrap
+   reads as two rows. From 701px up the columns have room for the whole label;
+   below that the stacked layout carries the label beside its value instead. */
+@media (min-width: 701px) {
+  table.data tbody th { white-space: nowrap; }
+}
 @media (max-width: 700px) {
   table.data thead { display: none; }
   table.data, table.data caption, table.data tbody, table.data tr, table.data td, table.data tbody th { display: block; width: 100%; }
