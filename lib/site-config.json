@@ -275,9 +275,14 @@
       "title": "IELTS to PTE Converter – Band to PTE Score Table",
       "description": "Convert your IELTS band score to its PTE Academic equivalent using the official Pearson–IELTS concordance table, with band-by-band ranges, CEFR levels and cited sources.",
       "index": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/ielts-to-pte-converter/",
       "navLabel": "IELTS to PTE",
       "lastModified": "2026-12-06",
-      "canonical": "/ielts-to-pte-converter/"
+      "canonical": "/ielts-to-pte-converter/",
+      "verdict": "not_applicable",
+      "publicExposure": true
     }
   ],
   "nav": [

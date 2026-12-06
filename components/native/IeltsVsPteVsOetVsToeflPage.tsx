@@ -42,68 +42,85 @@ function richParas(text: string | undefined) {
 function CompareSection({ section }: { section: Section }) {
   if (section.table) {
     const table = section.table;
+    // A compact table (three columns or fewer) rides beside its prose on the
+    // one shared left edge, so the guide's right half is not an empty column
+    // (QA route-2 desktop-column) and the eye lands on it mid-screen; a wide
+    // table spans the measure below its own intro.
+    const narrow = table.columns.length <= 3;
+    const card = (
+      <div className="table-card">
+        <table className="data">
+          {table.caption ? (
+            <caption>
+              {table.caption}
+              {table.lastCheckedAt ? (
+                <>
+                  {", "}
+                  <time dateTime={table.lastCheckedAt}>checked {table.lastCheckedAt}</time>{"."}
+                </>
+              ) : null}
+            </caption>
+          ) : null}
+          <thead>
+            <tr>
+              {table.columns.map((column) => (
+                <th key={column} scope="col">
+                  {column}
+                  {/* A trailing space keeps any linear read of the page
+                      text row-major instead of gluing cells together. */}
+                  {" "}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row) => (
+              // The test name is the row's stable id — never a join of
+              // the cells, which would leak a mixed-up fact string into
+              // the page's flight payload.
+              <tr key={row.cells[0]}>
+                {/* The first column names the row: a real row header, so
+                    the row reads as one attributed fact wherever the page
+                    is linearised. */}
+                <th scope="row" data-label={table.columns[0]}>
+                  {row.sourceUrl ? (
+                    <a href={row.sourceUrl} target="_blank" rel="noreferrer">
+                      {row.cells[0]}
+                    </a>
+                  ) : (
+                    row.cells[0]
+                  )}
+                  {" "}
+                </th>
+                {row.cells.slice(1).map((cell, index) => (
+                  <td key={index + 1} data-label={table.columns[index + 1]}>
+                    {cell}
+                    {/* A trailing space keeps any linear read of the page
+                        text row-major instead of gluing cells together. */}
+                    {" "}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
     return (
       <section className="band" id={section.id}>
         <div className="container">
           <h2>{section.title}{" "}</h2>
-          {richParas(section.body)}
-          <div className="table-card">
-            <table className="data">
-              {table.caption ? (
-                <caption>
-                  {table.caption}
-                  {table.lastCheckedAt ? (
-                    <>
-                      {", "}
-                      <time dateTime={table.lastCheckedAt}>checked {table.lastCheckedAt}</time>{"."}
-                    </>
-                  ) : null}
-                </caption>
-              ) : null}
-              <thead>
-                <tr>
-                  {table.columns.map((column) => (
-                    <th key={column} scope="col">
-                      {column}
-                      {/* A trailing space keeps any linear read of the page
-                          text row-major instead of gluing cells together. */}
-                      {" "}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {table.rows.map((row) => (
-                  // The test name is the row's stable id — never a join of
-                  // the cells, which would leak a mixed-up fact string into
-                  // the page's flight payload.
-                  <tr key={row.cells[0]}>
-                    {/* The first column names the row: a real row header, so
-                        the row reads as one attributed fact wherever the page
-                        is linearised. */}
-                    <th scope="row" data-label={table.columns[0]}>
-                      {row.sourceUrl ? (
-                        <a href={row.sourceUrl} target="_blank" rel="noreferrer">
-                          {row.cells[0]}
-                        </a>
-                      ) : (
-                        row.cells[0]
-                      )}
-                      {" "}
-                    </th>
-                    {row.cells.slice(1).map((cell, index) => (
-                      <td key={index + 1} data-label={table.columns[index + 1]}>
-                        {cell}
-                        {/* A trailing space keeps any linear read of the page
-                            text row-major instead of gluing cells together. */}
-                        {" "}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {narrow ? (
+            <div className="split-73 table-beside">
+              <div className="doc-col">{richParas(section.body)}</div>
+              {card}
+            </div>
+          ) : (
+            <>
+              {richParas(section.body)}
+              {card}
+            </>
+          )}
         </div>
       </section>
     );
@@ -158,6 +175,19 @@ function CompareSection({ section }: { section: Section }) {
                 ))}
               </ol>
               <p>{renderRich(rest)}{" "}</p>
+              {section.items?.length ? (
+                // The deciding order's companion rows: where each next step
+                // lives on this site, one titled row each. Rendered from the
+                // section's items — never dropped (QA: lost copy).
+                <ul className="src-list">
+                  {section.items.map((item) => (
+                    <li key={item.title} className="src-item">
+                      <h3>{item.title}{" "}</h3>
+                      <p>{renderRich(item.body)}{" "}</p>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
             <Photo
               src="/images/exam-hall.jpg"

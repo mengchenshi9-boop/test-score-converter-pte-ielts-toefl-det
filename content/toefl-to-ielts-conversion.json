@@ -35,7 +35,7 @@
         },
         {
           "title": "The printed value's window closes",
-          "body": "ETS prints the comparable 0–120 value beside the band for two years from the 21 January 2026 switch — into early 2028. A report printed after that carries the 1–6 band alone, so the printed value this page reads is a number with an end date."
+          "body": "The comparable figure stops being printed two years after the switch, in early 2028; a report printed after that carries the 1–6 band alone. The 0–120 value this page reads is a number with an end date."
         }
       ],
       "photo": {
@@ -61,7 +61,7 @@
     },
     {
       "question": "Is the 0–120 table outdated?",
-      "answer": "It is a labelled legacy view: the 0–120 value is the comparable figure ETS itself still prints on score reports during the two-year transition. It is never presented here as a current score."
+      "answer": "Outdated is the wrong word — it is a labelled legacy view. Every row carries its label: pre-2026, comparable, never a current score."
     }
   ],
   "schema": {

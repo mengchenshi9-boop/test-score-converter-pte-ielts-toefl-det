@@ -196,7 +196,7 @@ p, li, dd, dt { text-wrap: pretty; }
 .doc-body { padding-block: var(--space-3) var(--space-5); }
 .doc-body section { margin-top: var(--space-4); }
 .doc-body h2 { margin-bottom: var(--space-2); }
-.doc-col .lede { max-width: 600px; }
+.doc-col .lede { max-width: 540px; }
 
 /* Owner measure (home, orq_r1x5uqsozl): top-level prose paragraphs cap at
    45–75 characters a line; the "independent" paragraph ran ~92. Instrument
@@ -376,10 +376,23 @@ section#faq dl.faq > div:last-child { margin-bottom: 0; }
 /* Side photos beside short text columns: the portrait 3/4 crop left a
    half-screen void under the text. A 4/3 crop balances the columns. */
 .split-73 figure.photo img { aspect-ratio: 4 / 3; }
+/* The by-test section's photo stretches to the reading column's own height —
+   the stage photo's pattern — so no half-column sits empty under the picture
+   (QA column-void, route 2). */
+#by-test .split-73 { align-items: stretch; }
+#by-test .split-73 figure.photo { height: 100%; display: flex; flex-direction: column; margin: 0; }
+#by-test .split-73 figure.photo picture { flex: 1; display: flex; }
+#by-test .split-73 figure.photo img { width: 100%; height: 100%; aspect-ratio: auto; min-height: 320px; object-fit: cover; }
 .contact-help figure.photo img { aspect-ratio: 4 / 3; }
-/* One honest difference per test, one row each: two cramped columns read as a
-   wall. */
+/* One honest difference per test, one row each: the test's name anchors the
+   row and its body reads beside it, the way the slip's own rows scan (QA
+   page-order, route 2). */
 ul.test-cards { grid-template-columns: minmax(0, 1fr); }
+.test-cards li { display: grid; grid-template-columns: minmax(9em, auto) minmax(0, 1fr); gap: 3px 22px; align-items: baseline; }
+.test-cards h3 { margin: 0; }
+@media (max-width: 640px) {
+  .test-cards li { grid-template-columns: minmax(0, 1fr); }
+}
 /* The deciding order: a real sequence numbered plainly at text size. */
 .order-steps { margin: 0 0 16px; padding-left: 24px; display: grid; gap: 10px; }
 .order-steps li::marker { color: var(--text); font-weight: 600; }
@@ -409,8 +422,11 @@ ul.test-cards { grid-template-columns: minmax(0, 1fr); }
    block below the header can hide it: same specificity, later wins.) */
 /* Ordered steps need list-item display: grid hides the numbers. */
 ol.order-steps { display: block; list-style: decimal; }
-.order-steps li { margin-bottom: 10px; }
+.order-steps li { margin-bottom: 14px; }
 .order-steps li:last-child { margin-bottom: 0; }
+/* Each step's title reads as its own line: a stack of titled steps scans
+   instead of running as one wall (QA page-order, route 7). */
+ol.order-steps strong { display: block; margin-bottom: 3px; }
 /* The photo under the contact guidance touched the item text above it. */
 .contact-help figure.photo { margin: 0 0 var(--space-3); }
 /* Prose links should be findable as links at a glance. */
@@ -618,18 +634,17 @@ section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
 /* Bare section-intro paragraphs (comparison and bands pages render their
    leads straight under .container) sit in the same 45–75 measure. */
 .band > .container > p { max-width: 600px; }
-/* Table sections (bands, TOEFL, DET, IELTS→PTE): the lead paragraph sits
-   beside its table, figure or worked-example slip — the split the markup
-   names — and stacks under 900px like the site's other grids. */
+/* Table sections (bands, TOEFL, DET, IELTS→PTE): the lead paragraph leads
+   above its table, figure or worked-example slip — the short part above the
+   long one, so no grid column sits half empty beside a tall table (QA
+   column-void, routes 6, 8, 9, 10). */
 .table-split {
-  display: grid;
-  grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
-  gap: var(--space-4);
-  align-items: start;
+  display: block;
 }
-@media (max-width: 900px) {
-  .table-split { grid-template-columns: minmax(0, 1fr); }
-}
+.table-split > * + * { margin-top: var(--space-3); }
+/* A compact table riding beside its prose keeps its own height — it never
+   stretches to the prose column's full row. */
+.table-beside .table-card { align-self: start; }
 /* The worked-example slip beside the bands page's how-to-read lead: the
    slip surface, and its body in the site's reading measure (it ran one
    ~138-character line at full container width). */
@@ -641,14 +656,30 @@ section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
 }
 .mini-slip h3 { margin: 0; font-size: 17px; }
 .mini-slip p { margin: 6px 0 0; max-width: 540px; }
+/* Stacked table sections: the slip reads as a note under the table, not a
+   full-width band with one narrow line of text in it. */
+.table-split .mini-slip { max-width: 640px; }
 /* Reading text everywhere sits in one measure (45–75 characters a line):
-   doc-col bodies, ordered steps and FAQ answers included. The lede keeps its
-   own wider measure via the .doc-col .lede override below. */
+   doc-col bodies, ordered steps, FAQ answers and every section lede included,
+   so a page's reading blocks share one measure and its headings another. */
 .doc-col p, .order-steps li, .faq dd { max-width: 540px; }
-/* Guide lists: each item's title and body read as one tight block, not a
-   scattered stack (owner orq_r1gt5rpzlb: line spacing read at 3.3, asked ~2.2). */
+/* Guide lists (src-item): each item's title and body read as one tight block,
+   not a scattered stack (owner orq_r1gt5rpzlb), with room between items so
+   each reads as its own point (QA reading-rhythm, routes 7, 8, 9, 10); on
+   wide screens the points sit in two columns. */
 .src-item h3 { margin: 0 0 6px; }
 .src-item p { margin: 0; line-height: 1.55; }
+.src-list { margin: 14px 0 0; padding: 0; }
+.src-list .src-item + .src-item { margin-top: 0.55em; }
+@media (min-width: 1000px) {
+  ul.src-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; }
+  ul.src-list .src-item + .src-item { margin-top: 0; }
+  /* Comparison page table sections: the compact table takes the wide half
+     and its lead the narrow one, so the three columns hold their header
+     words on one line (QA word-per-line: "Duolingo English Test" wrapped
+     to 3 lines at 117px in the 5fr column). */
+  .split-73.table-beside { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
 /* Comparison page cards and the footer's small print sit in the same
    45–75-chars-per-line measure as the rest of the reading text. */
 .test-cards p { max-width: 480px; }

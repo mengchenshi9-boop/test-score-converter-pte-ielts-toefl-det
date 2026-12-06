@@ -21,9 +21,11 @@ function BandsSection({ section }: { section: Section }) {
         <h2>{section.title}{" "}</h2>
         <div className="table-split">
           <p className="section-intro">{renderRich(section.body ?? "")}{" "}</p>
-          {isTable ? (
-            <BandTable scaleId={scaleId} />
-          ) : section.aside ? (
+          {isTable ? <BandTable scaleId={scaleId} /> : null}
+          {/* A table section may carry its own note (how the rows were
+              composed): it renders under the table, so the composition facts
+              stay on the page (QA route-6: the intro's tail moved here). */}
+          {section.aside ? (
             <div className="mini-slip">
               <h3>{section.aside.title}{" "}</h3>
               <p>{renderRich(section.aside.body)}{" "}</p>

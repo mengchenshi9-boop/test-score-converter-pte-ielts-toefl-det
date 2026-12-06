@@ -17,7 +17,7 @@
       "body": "Each row is one IELTS band and the range of scores the publisher gives it on the other test. The converter answers with the low end of the range — the conservative side, the number a minimum requirement is checked against. Still choosing which test to sit? Read our [IELTS vs PTE vs OET vs TOEFL comparison](/ielts-vs-pte-vs-oet-vs-toefl/).",
       "aside": {
         "title": "Worked example",
-        "body": "A PTE 67 sits in Pearson's 7.0 row, 63–70. The converter answers 7.0, and a minimum requirement is checked against 63 — the row's low end."
+        "body": "A PTE 67 sits in Pearson's 7.0 row, 63–70. The converter answers 7.0."
       }
     },
     {
@@ -33,17 +33,18 @@
     {
       "id": "toefl-table",
       "title": "IELTS and TOEFL iBT (pre-2026 scale)",
-      "body": "TOEFL iBT left the 0–120 scale on 21 January 2026 and now scores 1–6 in half-point steps; during a two-year transition, score reports still print the comparable 0–120 value. These rows are that printed value, never a current score. They are composed from ETS's two published tables: the 1–6 scale against the printed 0–120 value, and IELTS bands against the 1–6 scale. Three IELTS bands — 8.0, 8.5 and 9.0 — share the printed 114–120 range, and the site answers 8.0. ETS's tables give no IELTS row for the band-3 range, TOEFL 44–57, so the converter refuses those scores."
+      "body": "TOEFL iBT left the 0–120 scale on 21 January 2026 and now scores 1–6 in half-point steps; during a two-year transition, score reports still print the comparable 0–120 value. These rows are that printed value, never a current score.",
+      "aside": { "title": "How the rows were composed", "body": "Composed from ETS's two published tables: the 1–6 scale against the printed 0–120 value, and IELTS bands against the 1–6 scale. Bands 8.0, 8.5 and 9.0 share the printed 114–120 range, and the site answers 8.0. ETS's tables give no IELTS row for the band-3 range, TOEFL 44–57, so the converter refuses those scores." }
     }
   ],
   "faq": [
     {
-      "question": "Which number should I check a minimum against?",
-      "answer": "The low end of the band's range — it is what the converter answers with. A minimum requirement has to clear the whole published range, and the low end is the side a \"no\" comes from."
+      "question": "Is a converted score an official score?",
+      "answer": "No. Every answer here is a reference reading of a result you already hold: it tells you what the published tables pair your score with. An application takes one official result, on the scale the institution names."
     },
     {
       "question": "Why does the PTE table start at 24?",
-      "answer": "Pearson's July 2025 concordance study, which replaced the 2021 table, publishes its overall comparison from PTE 24 upward. Below 24 the study reports no equivalent, so the site refuses rather than invents one."
+      "answer": "The study's overall comparison starts at PTE 24: below that it reports no equivalent, and the site refuses rather than invents one."
     },
     {
       "question": "Why do three IELTS bands share one TOEFL range?",

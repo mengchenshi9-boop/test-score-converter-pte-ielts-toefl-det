@@ -176,7 +176,13 @@
     {
       "id": "how-to-choose",
       "title": "How to decide",
-      "body": "Work in this order: check which tests your institution accepts and what minimum it sets on each; among the accepted ones, pick the format that plays to your strengths — speaking to a person versus a microphone, home versus test centre; then prepare once and sit that test. Do not pick a test on rumour about difficulty: no ranking holds across every candidate. To see how a minimum on one test reads as a band or a score on another, [browse the band tables](/bands/). Once you have a result on one scale and your application asks for another, [convert it on the home page](/). Holding an IELTS band while an application asks for PTE? The [IELTS to PTE converter](/ielts-to-pte-converter/) gives its PTE equivalent. Questions the comparison above does not answer go to [our contact page](/contact/)."
+      "body": "Work in this order: check which tests your institution accepts and what minimum it sets on each; among the accepted ones, pick the format that plays to your strengths — speaking to a person versus a microphone, home versus test centre; then prepare once and sit that test. Do not pick a test on rumour about difficulty: no ranking holds across every candidate.",
+      "items": [
+        { "title": "See a minimum on another scale", "body": "To see how a minimum on one test reads as a band or a score on another, [browse the band tables](/bands/)." },
+        { "title": "Turn a result you already hold", "body": "Once you have a result on one scale and your application asks for another, [convert it on the home page](/)." },
+        { "title": "Read an IELTS band as PTE", "body": "Holding an IELTS band while an application asks for PTE? The [IELTS to PTE converter](/ielts-to-pte-converter/) gives its PTE equivalent." },
+        { "title": "Ask what this page does not answer", "body": "Questions the comparison above does not answer go to [our contact page](/contact/)." }
+      ]
     }
   ],
   "faq": [

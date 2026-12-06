@@ -19,7 +19,7 @@
     {
       "id": "published-tables",
       "title": "The rule: every number is read off a published table",
-      "body": "Publishers publish concordance tables precisely so scores can be compared across tests. This site reads them and adds nothing: two reads do the whole job, and both go through the IELTS band.",
+      "body": "This site reads them and adds nothing: two reads do the whole job, and both go through the IELTS band.",
       "steps": [
         {
           "title": "Find the published band",
@@ -38,7 +38,17 @@
     {
       "id": "why-bands",
       "title": "Why answers land on band boundaries",
-      "body": "The tests score at different granularities — IELTS in half bands, PTE Academic in whole points, the Duolingo English Test in fives, and TOEFL iBT in whole points on its printed scale. A conversion can only be as fine as its table: the honest answer is a band's range, not a decimal that pretends to be exact. When your input sits between the steps a real score takes, the converter snaps it to the nearest real step and says so on the slip.",
+      "body": "The tests score at different granularities, and a conversion can only be as fine as its table: the honest answer is a band's range, not a decimal that pretends to be exact.",
+      "items": [
+        {
+          "title": "Each test's own step",
+          "body": "IELTS scores in half bands, PTE Academic in whole points, the Duolingo English Test in fives, and TOEFL iBT in whole points on its printed scale."
+        },
+        {
+          "title": "Between two steps",
+          "body": "When your input sits between the steps a real score takes, the converter snaps it to the nearest real step and says so on the slip."
+        }
+      ],
       "photo": {
         "src": "/images/dictionary-entry-closeup.jpg",
         "alt": "Macro of an English dictionary page with one highlighted entry; the surrounding definitions fall out of focus.",
