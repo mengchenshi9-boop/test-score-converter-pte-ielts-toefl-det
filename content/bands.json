@@ -1,7 +1,7 @@
 {
   "title": "Score Conversion Tables for PTE, IELTS, TOEFL & DET",
   "description": "Every published conversion row the converter reads — IELTS bands against PTE, TOEFL iBT and Duolingo scores, with sources and check dates.",
-  "h1": "Score conversion tables",
+  "h1": "Score Conversion Tables",
   "heroText": "The complete published tables this site converts with, read off the publishers' own concordance material. Each one carries its source and the date it was last checked, and the converter on the home page reads these same rows.",
   "ctas": [
     {
@@ -78,7 +78,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Score conversion tables",
+            "name": "Score Conversion Tables",
             "item": "https://site.example/bands/"
           }
         ]
