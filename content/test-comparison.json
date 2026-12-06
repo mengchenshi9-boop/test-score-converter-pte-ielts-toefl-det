@@ -132,40 +132,61 @@
           {
             "cells": [
               "B",
-              "350–440",
-              "7.0–7.5"
-            ]
+              "400–440",
+              "7.5"
+            ],
+            "sourceUrl": "https://oet.com/test/results-and-scoring"
+          },
+          {
+            "cells": [
+              "B",
+              "350–390",
+              "7.0"
+            ],
+            "sourceUrl": "https://oet.com/test/results-and-scoring"
           },
           {
             "cells": [
               "C+",
               "300–340",
               "6.5"
-            ]
+            ],
+            "sourceUrl": "https://oet.com/test/results-and-scoring"
           },
           {
             "cells": [
               "C",
-              "200–290",
-              "5.5–6.0"
-            ]
+              "250–290",
+              "6.0"
+            ],
+            "sourceUrl": "https://oet.com/test/results-and-scoring"
+          },
+          {
+            "cells": [
+              "C",
+              "200–240",
+              "5.5"
+            ],
+            "sourceUrl": "https://oet.com/test/results-and-scoring"
           },
           {
             "cells": [
               "D",
               "100–190",
               "Below 5.5"
-            ]
+            ],
+            "sourceUrl": "https://oet.com/test/results-and-scoring"
           },
           {
             "cells": [
               "E",
               "0–90",
               "Below 5.5"
-            ]
+            ],
+            "sourceUrl": "https://oet.com/test/results-and-scoring"
           }
         ],
-        "lastCheckedAt": "2026-11-29"
+        "lastCheckedAt": "2026-12-06"
       }
     },
     {
