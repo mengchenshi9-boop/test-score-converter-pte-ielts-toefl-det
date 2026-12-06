@@ -32,7 +32,7 @@ import {
   type TestId,
 } from "@/lib/scores";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { track } from "@/lib/track";
+import { newAttemptId, track } from "@/lib/track";
 
 // The published-table read the owner timed at ~700 ms. The busy state spans
 // exactly this window; no added wait on top, and the answer lands as soon as
@@ -110,7 +110,17 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 4000);
-    track("result_download", { tool: "score-converter", from: r.source.id, to: r.target.id });
+    // The contract's export: the visitor takes the finished result with
+    // them (the download is this tool's export — it has no file artifact
+    // beyond the saved slip). Props carry the tool and the pair, never the
+    // score itself.
+    track("export", {
+      tool: "score-converter",
+      from_test: r.source.id,
+      to_test: r.target.id,
+      direction: r.source.id + "_" + r.target.id,
+      format: "txt",
+    });
     setSaved(true);
   }
 
@@ -236,10 +246,22 @@ function FailView({ f, t }: { f: ConversionFail; t: UiStrings }) {
   );
 }
 
-export default function ScoreConverter({ t }: { t: UiStrings }) {
-  const [sourceTest, setSourceTest] = useState<TestId>("pte");
+export default function ScoreConverter({
+  t,
+  // Preset direction of a tool-variant page (the PRD's TOEFL→IELTS variant,
+  // prd.md's /toefl-to-ielts-conversion/ row): it sets the two selects'
+  // starting values at mount only — never a rewrite while the visitor works
+  // (owner decision 2026-12-02). The home tool keeps pte→ielts.
+  defaultFrom = "pte",
+  defaultTo = "ielts",
+}: {
+  t: UiStrings;
+  defaultFrom?: TestId;
+  defaultTo?: TestId;
+}) {
+  const [sourceTest, setSourceTest] = useState<TestId>(defaultFrom);
   const [score, setScore] = useState("");
-  const [targetTest, setTargetTest] = useState<TestId>("ielts");
+  const [targetTest, setTargetTest] = useState<TestId>(defaultTo);
   // The slip always answers the inputs on screen. It opens standing down:
   // empty field, no prefilled sample, no result before the visitor's own
   // press (owner decision 2026-12-02) — the output slot carries the short
@@ -250,6 +272,12 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   const [busy, setBusy] = useState(false);
   const scoreRef = useRef<HTMLInputElement>(null);
   const timerRef = useRef<number | null>(null);
+  // The plan's task events group by attempt (owner-accounts "Events"): one
+  // in-memory attempt id per press, and retry marks every start after the
+  // page load's first — the dashboard reads first start → complete/error by
+  // attempt, never by press. No cookie or storage anywhere.
+  const attemptSeq = useRef(0);
+  const attemptIdRef = useRef("");
   // The delayed read takes the inputs as they are when the window closes, so
   // a quick change mid-read is answered, never overwritten by an older press.
   const latest = useRef({ sourceTest, score, targetTest });
@@ -297,10 +325,21 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
     if (busy) return; // this press is already being answered
     setBusy(true);
     const { sourceTest: from, targetTest: to } = latest.current;
-    // The site's own events: one score_converter_start at the press, one
-    // score_converter_complete when the answer lands — the backend record of
-    // every visitor-driven conversion (props name the tool and the pair).
-    track("score_converter_start", { tool: "score-converter", from, to });
+    // The plan's task events: task_start at the press (the visitor starts
+    // the core action), task_complete when the sourced equivalent is on
+    // screen, task_error on the engine's refusal — the backend record of
+    // every visitor-driven conversion. Props name the tool and the pair,
+    // never the score.
+    attemptSeq.current += 1;
+    attemptIdRef.current = newAttemptId();
+    track("task_start", {
+      tool: "score-converter",
+      from_test: from,
+      to_test: to,
+      direction: from + "_" + to,
+      attempt_id: attemptIdRef.current,
+      ...(attemptSeq.current > 1 ? { retry: true } : {}),
+    });
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(() => {
       timerRef.current = null;
@@ -309,19 +348,31 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
       setAnswer({ r, source: cur.sourceTest, score: cur.score.trim(), target: cur.targetTest });
       setBusy(false);
       if (!r.ok) {
-        // P27: a failed core action leaves a backend record too, with a short
-        // reason code of the site's own — never the score itself.
-        track("task_error", { reason: failReason(r), from: cur.sourceTest, to: cur.targetTest });
+        // P27: a failed core action leaves a backend record too — the plan's
+        // task_error, once per attempt, with a short reason code of the
+        // site's own and never the score itself.
+        track("task_error", {
+          reason: failReason(r),
+          from_test: cur.sourceTest,
+          to_test: cur.targetTest,
+          direction: cur.sourceTest + "_" + cur.targetTest,
+          attempt_id: attemptIdRef.current,
+        });
         pendingJob.current = { outcome: "error", reason: failReason(r), ms: WORK_MS };
       } else {
+        // The sourced equivalent is displayed on the same screen: the plan's
+        // task_complete, once per attempt. has_source is always true — the
+        // engine never shows a success slip without its official source row.
+        track("task_complete", {
+          tool: "score-converter",
+          from_test: cur.sourceTest,
+          to_test: cur.targetTest,
+          direction: cur.sourceTest + "_" + cur.targetTest,
+          has_source: true,
+          attempt_id: attemptIdRef.current,
+        });
         pendingJob.current = { outcome: "ok", reason: "converted", ms: WORK_MS };
       }
-      track("score_converter_complete", {
-        tool: "score-converter",
-        from: cur.sourceTest,
-        to: cur.targetTest,
-        ok: r.ok,
-      });
     }, WORK_MS);
   }
 

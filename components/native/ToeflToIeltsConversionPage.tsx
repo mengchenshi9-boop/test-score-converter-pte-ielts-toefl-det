@@ -7,7 +7,9 @@ import { CHECKED_ON, SCALES } from "@/lib/scores";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { BandTable } from "./BandTable";
 import { Photo } from "./Photo";
+import ScoreConverter from "./ScoreConverter";
 import { renderRich } from "./rich";
+import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
 type Item = { title: string; body: string };
@@ -161,6 +163,7 @@ function ToeflSection({ section }: { section: Section }) {
 }
 
 export default function ToeflToIeltsConversionPage({ content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language || "en");
   const sections = content.sections as unknown as Section[];
   const ctas = content.ctas ?? [];
   const primary = ctas.find((cta) => cta.primary) ?? null;
@@ -190,6 +193,18 @@ export default function ToeflToIeltsConversionPage({ content, config }: NativeRo
               </div>
             </div>
           </div>
+
+          {/* The instant converter, the owner-requested tool variant: the
+              main tool preset to this page's own direction, TOEFL→IELTS, so
+              the visitor converts here instead of walking to the home tool.
+              The form itself carries id="converter" — the stage's CTA anchors
+              to it. It server-renders idle like the home tool (owner
+              decision 2026-12-02). */}
+          <section className="band">
+            <div className="container">
+              <ScoreConverter t={t} defaultFrom="toefl" defaultTo="ielts" />
+            </div>
+          </section>
 
           {sections.map((section) => (
             <ToeflSection key={section.id} section={section} />

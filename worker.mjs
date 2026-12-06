@@ -200,7 +200,7 @@ async function handleContact(request, env) {
 
 // ---- POST /api/_site/events: the site's own metric events -------------------
 // page_view (with its entrance/returning props) and the converter's
-// score_converter_start / score_converter_complete land here from
+// task_start / task_complete / export land here from
 // lib/track.ts (props carry the tool and the test pair). Kept in
 // shipsite_events on the environment's
 // own database; rows older than 90 days are pruned at most once an hour, and
