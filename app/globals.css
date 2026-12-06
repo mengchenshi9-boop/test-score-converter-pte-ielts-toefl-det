@@ -690,3 +690,8 @@ section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
 /* Owner measure (orq_r1gt5rpzlb): the source rows on the home deep band read
    like a paragraph — pin the body line height instead of letting it inherit. */
 .source-list li span { line-height: 1.55; }
+/* The freshness marker the sources section promises: a muted note with the
+   page's update date and the concordance's re-read date, tabular like the
+   slip's other dates. */
+.src-fresh { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: var(--space-2); }
+.src-fresh time { font-variant-numeric: tabular-nums; }

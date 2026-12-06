@@ -12,7 +12,15 @@ import ScoreConverter from "./ScoreConverter";
 import { Photo } from "./Photo";
 import { renderRich } from "./rich";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { CHECKED_ON } from "@/lib/scores";
 import type { NativeRouteProps } from "./registry";
+
+// The freshness line the copy promises ("the date we last checked that
+// table"): the concordance's own re-read date comes from lib/scores (the same
+// CHECKED_ON every page cites), the page's update date from the route record
+// in lib/site-config.json (lastModified 2026-12-06).
+const UPDATED_ON = "2026-12-06";
+const UPDATED_ON_LABEL = "6 December 2026";
 
 // Section imagery, chosen from the site's own library like the home stage
 // photo. The copy contract in content/ielts-to-pte-converter.json carries
@@ -90,6 +98,14 @@ export default function IeltsToPteConverterPage({ content, config }: NativeRoute
                     <p className="section-intro">{renderRich(section.body)}</p>
                     <div className="table-card">
                       <table className="data">
+                        <caption>
+                          IELTS band to PTE Academic —{" "}
+                          <a href="https://www.pearsonpte.com/scoreguide" target="_blank" rel="noreferrer">
+                            Pearson&apos;s concordance table
+                          </a>
+                          {", "}
+                          <time dateTime={CHECKED_ON}>checked {CHECKED_ON}</time>.
+                        </caption>
                         <thead>
                           <tr>
                             <th scope="col">IELTS band</th>
@@ -142,6 +158,13 @@ export default function IeltsToPteConverterPage({ content, config }: NativeRoute
                       {section.title}{" "}
                     </h2>
                     <p>{renderRich(section.body)}</p>
+                    {section.id === "sources" ? (
+                      <p className="src-fresh">
+                        Page last updated <time dateTime={UPDATED_ON}>{UPDATED_ON_LABEL}</time>; every
+                        number here was re-read from Pearson&apos;s published concordance on{" "}
+                        <time dateTime={CHECKED_ON}>29 November 2026</time>.
+                      </p>
+                    ) : null}
                     {section.items && section.items.length > 0 ? (
                       <ul className="src-list">
                         {section.items.map((item) => (
