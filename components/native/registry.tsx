@@ -9,7 +9,6 @@ import ContactPage from "./ContactPage";
 import IeltsVsPteVsOetVsToeflPage from "./IeltsVsPteVsOetVsToeflPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
-import BandsPage from "./BandsPage";
 import DuolingoIeltsEquivalentPage from "./DuolingoIeltsEquivalentPage";
 import HowConversionsWorkPage from "./HowConversionsWorkPage";
 import ToeflToIeltsConversionPage from "./ToeflToIeltsConversionPage";
@@ -31,7 +30,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/ielts-vs-pte-vs-oet-vs-toefl/": IeltsVsPteVsOetVsToeflPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
-  "/bands/": BandsPage,
   "/duolingo-english-test-ielts-equivalent/": DuolingoIeltsEquivalentPage,
   "/how-conversions-work/": HowConversionsWorkPage,
   "/toefl-to-ielts-conversion/": ToeflToIeltsConversionPage,

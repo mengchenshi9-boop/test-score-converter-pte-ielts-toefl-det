@@ -112,7 +112,7 @@
     {
       "id": "oet-guide",
       "title": "OET in detail: grades and what they mean in IELTS terms",
-      "body": "OET (the Occupational English Test) is run by CBLA (Cambridge Boxhill Language Assessment). It is taken almost entirely by healthcare professionals — nurses, doctors, dentists, pharmacists and allied-health staff — because every listening, reading, writing and speaking task is set in a healthcare workplace: a referral letter, a patient consultation.\n\nRegulators and migration authorities in the United Kingdom, Ireland, Australia, New Zealand and beyond accept it for registration.\n\nPick OET when your regulator, employer or visa route names it, and when you would rather be tested on language you already use at work than on general academic English. Pick IELTS, PTE or TOEFL when your institution is a general university that does not accept OET.\n\nThe grades map to IELTS bands like this ([OET](https://oet.com/test/results-and-scoring)), and for the reverse direction of any of these tests [see the band tables](/bands/):",
+      "body": "OET (the Occupational English Test) is run by CBLA (Cambridge Boxhill Language Assessment). It is taken almost entirely by healthcare professionals — nurses, doctors, dentists, pharmacists and allied-health staff — because every listening, reading, writing and speaking task is set in a healthcare workplace: a referral letter, a patient consultation.\n\nRegulators and migration authorities in the United Kingdom, Ireland, Australia, New Zealand and beyond accept it for registration.\n\nPick OET when your regulator, employer or visa route names it, and when you would rather be tested on language you already use at work than on general academic English. Pick IELTS, PTE or TOEFL when your institution is a general university that does not accept OET.\n\nThe grades map to IELTS bands like this ([OET](https://oet.com/test/results-and-scoring)), and for the reverse direction of any of these tests [see the band tables](/ielts-vs-pte-vs-oet-vs-toefl/):",
       "table": {
         "caption": "OET grades and their usual IELTS band equivalents",
         "columns": [
@@ -178,7 +178,7 @@
       "title": "How to decide",
       "body": "Work in this order: check which tests your institution accepts and what minimum it sets on each; among the accepted ones, pick the format that plays to your strengths — speaking to a person versus a microphone, home versus test centre; then prepare once and sit that test. Do not pick a test on rumour about difficulty: no ranking holds across every candidate.",
       "items": [
-        { "title": "See a minimum on another scale", "body": "To see how a minimum on one test reads as a band or a score on another, [browse the band tables](/bands/)." },
+        { "title": "See a minimum on another scale", "body": "To see how a minimum on one test reads as a band or a score on another, [browse the band tables](/ielts-vs-pte-vs-oet-vs-toefl/)." },
         { "title": "Turn a result you already hold", "body": "Once you have a result on one scale and your application asks for another, [convert it on the home page](/)." },
         { "title": "Read an IELTS band as PTE", "body": "Holding an IELTS band while an application asks for PTE? The [IELTS to PTE converter](/ielts-to-pte-converter/) gives its PTE equivalent." },
         { "title": "Ask what this page does not answer", "body": "Questions the comparison above does not answer go to [our contact page](/contact/)." }

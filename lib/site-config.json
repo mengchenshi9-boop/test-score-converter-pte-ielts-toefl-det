@@ -157,34 +157,6 @@
       "lastModified": "2026-11-28"
     },
     {
-      "path": "/bands/",
-      "contentKey": "bands",
-      "title": "Score Conversion Tables for PTE, IELTS, TOEFL & DET",
-      "description": "The full published conversion tables behind the converter: IELTS bands against PTE Academic, TOEFL iBT and Duolingo English Test scores, each with its source and check date.",
-      "index": true,
-      "canonical": "/bands/",
-      "navLabel": "Conversion tables",
-      "role": "reference",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/bands/",
-      "coverageMode": "owned",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": null,
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-29"
-    },
-    {
       "path": "/how-conversions-work/",
       "contentKey": "how-conversions-work",
       "title": "How English Test Score Conversions Work – Method & Sources",
@@ -300,7 +272,7 @@
     },
     {
       "label": "Conversion tables",
-      "href": "/bands/"
+      "href": "/ielts-vs-pte-vs-oet-vs-toefl/"
     }
   ],
   "navGroups": [],
@@ -1381,7 +1353,7 @@
       "links": [
         {
           "label": "Score conversion tables",
-          "href": "/bands/"
+          "href": "/ielts-vs-pte-vs-oet-vs-toefl/"
         },
         {
           "label": "How conversions work",
