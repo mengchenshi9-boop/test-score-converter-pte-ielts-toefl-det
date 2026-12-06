@@ -236,10 +236,22 @@ function FailView({ f, t }: { f: ConversionFail; t: UiStrings }) {
   );
 }
 
-export default function ScoreConverter({ t }: { t: UiStrings }) {
-  const [sourceTest, setSourceTest] = useState<TestId>("pte");
+export default function ScoreConverter({
+  t,
+  defaultSource = "pte",
+  defaultTarget = "ielts",
+}: {
+  t: UiStrings;
+  /** Preset selects for a direction page (tool_variant): the tool opens
+      standing down exactly as always — empty score field, no result — only
+      the two test selects start on the page's own direction. SSR idle is
+      untouched; no select rewrite happens on later interaction. */
+  defaultSource?: TestId;
+  defaultTarget?: TestId;
+}) {
+  const [sourceTest, setSourceTest] = useState<TestId>(defaultSource);
   const [score, setScore] = useState("");
-  const [targetTest, setTargetTest] = useState<TestId>("ielts");
+  const [targetTest, setTargetTest] = useState<TestId>(defaultTarget);
   // The slip always answers the inputs on screen. It opens standing down:
   // empty field, no prefilled sample, no result before the visitor's own
   // press (owner decision 2026-12-02) — the output slot carries the short

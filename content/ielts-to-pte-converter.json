@@ -1,0 +1,124 @@
+{
+  "title": "IELTS to PTE Converter – Band to PTE Score Table",
+  "description": "Convert your IELTS band score to its PTE Academic equivalent using the official Pearson–IELTS concordance table, with band-by-band ranges, CEFR levels and cited sources.",
+  "h1": "IELTS to PTE Converter",
+  "heroText": "You sat IELTS; the application form asks for a PTE Academic score. This page runs the official Pearson–IELTS concordance table in the reverse direction: you enter your band score, and the converter returns the equivalent on PTE's 10–90 scale, with the source table and the date it was checked printed alongside. It is the same free, no-account tool as the home page, preset here for IELTS-in, PTE-out.",
+  "ctas": [
+    {
+      "label": "Convert an IELTS band",
+      "href": "/ielts-to-pte-converter/#converter",
+      "primary": true
+    },
+    {
+      "label": "Browse the band tables",
+      "href": "/bands/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "Band in, PTE score out",
+      "body": "Pearson publishes a concordance table aligning IELTS band scores to PTE Academic scores, and this tool reads it in the IELTS-to-PTE direction. Choose your overall band — half bands included — and the result appears on the same screen as the equivalent PTE score range, the official table it was read from, and the date we last checked that table. Nothing is uploaded and no account is needed. A sample of this direction's output: an IELTS 7.5 converts to PTE 71–78, read from the Pearson–IELTS concordance checked on 29 November 2026. The scores below the chart are the ones institutions actually set thresholds at.",
+      "items": [
+        {
+          "title": "Why a range, not a single number",
+          "body": "One IELTS band is wider than one PTE score point, so each band maps to a range on the 10–90 scale. Every score inside that range is an accepted equivalent of the band."
+        }
+      ]
+    },
+    {
+      "id": "conversion-chart",
+      "title": "IELTS to PTE conversion chart",
+      "body": "The full band-by-band read of the Pearson–IELTS concordance, from IELTS 4.5 to 9.0 ([Pearson](https://www.pearsonpte.com/scoreguide), checked 29 November 2026). The converter above returns the same row for any band you enter.",
+      "items": [
+        {
+          "title": "IELTS 9.0",
+          "body": "PTE 90"
+        },
+        {
+          "title": "IELTS 8.5",
+          "body": "PTE 86–89"
+        },
+        {
+          "title": "IELTS 8.0",
+          "body": "PTE 79–85"
+        },
+        {
+          "title": "IELTS 7.5",
+          "body": "PTE 71–78"
+        },
+        {
+          "title": "IELTS 7.0",
+          "body": "PTE 63–70"
+        },
+        {
+          "title": "IELTS 6.5",
+          "body": "PTE 55–62"
+        },
+        {
+          "title": "IELTS 6.0",
+          "body": "PTE 47–54"
+        },
+        {
+          "title": "IELTS 5.5",
+          "body": "PTE 39–46"
+        },
+        {
+          "title": "IELTS 5.0",
+          "body": "PTE 31–38"
+        },
+        {
+          "title": "IELTS 4.5",
+          "body": "PTE 24–30"
+        }
+      ]
+    },
+    {
+      "id": "common-requirements",
+      "title": "The PTE scores institutions ask for",
+      "body": "University and visa forms usually name a round PTE minimum. Here is the IELTS band each of the most common ones equals, with its CEFR level ([Pearson](https://www.pearsonpte.com/scoreguide), checked 29 November 2026):",
+      "items": [
+        {
+          "title": "PTE 50",
+          "body": "Equals IELTS 6.0 — CEFR B2. A typical undergraduate admissions floor."
+        },
+        {
+          "title": "PTE 58",
+          "body": "Equals IELTS 6.5 — CEFR B2. Common for undergraduate and postgraduate entry."
+        },
+        {
+          "title": "PTE 65",
+          "body": "Equals IELTS 7.0 — CEFR C1. Often required for competitive postgraduate programmes and registration bodies."
+        },
+        {
+          "title": "PTE 79",
+          "body": "Equals IELTS 8.0 — CEFR C1. The high bar for certain professional registration and visa routes."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "Every number names its table",
+      "body": "The same promise the home tool makes applies here: no equivalent on this page is printed without the official table it was read from and the date it was last checked, so you can audit the number before you write it into an application. When Pearson republishes the concordance, we re-verify the dataset and the checked date moves with it. This page covers the IELTS-in direction; the reverse conversion and the other test pairings sit in the home tool, and the per-band reference tables — CEFR levels, skill scores and the other exams — are in [our band tables](/bands/)."
+    },
+    {
+      "id": "use-the-tool",
+      "title": "Convert your band now",
+      "body": "Your band score is one input away from its PTE equivalent, source and checked date included. Scroll back to the converter at the top of this page, pick your IELTS band, and convert it. If you are still weighing which test to sit in the first place, [our four-test comparison](/ielts-vs-pte-vs-oet-vs-toefl/) sets IELTS and PTE alongside OET and TOEFL."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do universities accept IELTS and PTE equally?",
+      "answer": "Most institutions that take international applicants accept both, but acceptance is decided one by one: each university or visa authority publishes its own list of tests and its own minimum on each. Always check the institution's list, because a conversion cannot rescue a score on a test the institution does not take."
+    },
+    {
+      "question": "Is one of the two tests easier?",
+      "answer": "No ranking of difficulty holds across every candidate. IELTS puts its speaking test in a live conversation with an examiner, while PTE scores recorded responses by machine; which format plays to your strengths matters more than any rumour about difficulty. The two tests are aligned by the concordance table precisely so that a given band and its PTE range represent the same level of English."
+    },
+    {
+      "question": "How accurate is the conversion?",
+      "answer": "The equivalent comes from Pearson's own published concordance table, so it is the official alignment rather than an estimate invented by this site. Because each IELTS band maps to a range of PTE scores, treat the bottom of your result range as the safe figure if your application sets a hard minimum. And since official tables are periodically revised, the checked date shown with your result tells you how fresh the alignment is."
+    }
+  ]
+}

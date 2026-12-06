@@ -186,6 +186,9 @@ export default function ToeflToIeltsConversionPage({ content, config }: NativeRo
                       {cta.label}
                     </a>
                   ))}
+                  <a className="quiet-link" href="/ielts-to-pte-converter/">
+                    IELTS to PTE converter
+                  </a>
                 </div>
               </div>
             </div>

@@ -61,6 +61,9 @@ export default function BandsPage({ content, config }: NativeRouteProps) {
                       {cta.label}
                     </a>
                   ))}
+                  <a className="quiet-link" href="/ielts-to-pte-converter/">
+                    IELTS to PTE converter
+                  </a>
                   <div className="jump-links">
                     <a className="quiet-link" href="#pte-table">PTE table</a>
                     <a className="quiet-link" href="#det-table">Duolingo table</a>

@@ -13,6 +13,7 @@ import BandsPage from "./BandsPage";
 import DuolingoIeltsEquivalentPage from "./DuolingoIeltsEquivalentPage";
 import HowConversionsWorkPage from "./HowConversionsWorkPage";
 import ToeflToIeltsConversionPage from "./ToeflToIeltsConversionPage";
+import IeltsToPteConverterPage from "./IeltsToPteConverterPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -34,5 +35,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/duolingo-english-test-ielts-equivalent/": DuolingoIeltsEquivalentPage,
   "/how-conversions-work/": HowConversionsWorkPage,
   "/toefl-to-ielts-conversion/": ToeflToIeltsConversionPage,
+  "/ielts-to-pte-converter/": IeltsToPteConverterPage,
 };
 

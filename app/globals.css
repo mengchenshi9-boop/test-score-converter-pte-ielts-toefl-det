@@ -282,7 +282,9 @@ dl.faq dd { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 
 .contact-help h2 { margin-bottom: var(--space-2); }
 
 /* The converter's slip. */
-.stage-main .lede { max-width: 58ch; }
+/* The stage lede: capped in pixels like every other measure — 58ch
+   overshoots on Instrument Sans and read ~80 characters a line. */
+.stage-main .lede { max-width: 580px; }
 .slip-title { font-size: 13px; font-weight: 600; color: var(--slip-muted); margin: 0; }
 .band-line { font-size: 15px; color: var(--slip-muted); margin: 8px 0 0; }
 
@@ -616,6 +618,29 @@ section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
 /* Bare section-intro paragraphs (comparison and bands pages render their
    leads straight under .container) sit in the same 45–75 measure. */
 .band > .container > p { max-width: 600px; }
+/* Table sections (bands, TOEFL, DET, IELTS→PTE): the lead paragraph sits
+   beside its table, figure or worked-example slip — the split the markup
+   names — and stacks under 900px like the site's other grids. */
+.table-split {
+  display: grid;
+  grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .table-split { grid-template-columns: minmax(0, 1fr); }
+}
+/* The worked-example slip beside the bands page's how-to-read lead: the
+   slip surface, and its body in the site's reading measure (it ran one
+   ~138-character line at full container width). */
+.mini-slip {
+  background: var(--slip);
+  color: var(--ink);
+  border-radius: var(--radius-card);
+  padding: 14px 20px 16px;
+}
+.mini-slip h3 { margin: 0; font-size: 17px; }
+.mini-slip p { margin: 6px 0 0; max-width: 540px; }
 /* Reading text everywhere sits in one measure (45–75 characters a line):
    doc-col bodies, ordered steps and FAQ answers included. The lede keeps its
    own wider measure via the .doc-col .lede override below. */
