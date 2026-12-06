@@ -25,6 +25,20 @@ type Section = {
   table?: TableBlock;
 };
 
+// A blank line in a section body is a paragraph boundary: render each chunk
+// as its own <p> so a long prose block never reads as one wall (QA page-order,
+// run_2: the OET guide ran 136 words over 11 lines).
+function richParas(text: string | undefined) {
+  return (text ?? "")
+    .split(/\n{2,}/)
+    .filter((part) => part.trim().length > 0)
+    .map((part, index) => (
+      <p key={index}>
+        {renderRich(part)}{" "}
+      </p>
+    ));
+}
+
 function CompareSection({ section }: { section: Section }) {
   if (section.table) {
     const table = section.table;
@@ -32,7 +46,7 @@ function CompareSection({ section }: { section: Section }) {
       <section className="band" id={section.id}>
         <div className="container">
           <h2>{section.title}{" "}</h2>
-          <p>{renderRich(section.body)}{" "}</p>
+          {richParas(section.body)}
           <div className="table-card">
             <table className="data">
               {table.caption ? (

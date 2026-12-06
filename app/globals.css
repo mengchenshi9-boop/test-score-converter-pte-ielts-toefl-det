@@ -169,12 +169,21 @@
 .split-58 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-4); align-items: start; }
 .src-col { min-width: 0; }
 .split-73 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-4); align-items: start; }
+/* Photo sections: the reading column starts on the container's left edge
+   (QA block-left-edge, route-8/route-9) — margin-inline:auto centres it
+   inside the grid column and indents it ~37px past the other blocks. */
+.split-73 .doc-col { margin-inline: 0; }
 @media (max-width: 900px) {
   .split-58, .split-73 { grid-template-columns: minmax(0, 1fr); }
 }
 
 .steps strong { display: block; font-size: 16px; }
 .steps li p { margin: 3px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+
+/* Balanced wraps (owner request orq_r1lgvo6cs5): no heading or lead ends on
+   a lonely short line; body text avoids the orphan line. */
+h1, h2, h3, .lede { text-wrap: balance; }
+p, li, dd, dt { text-wrap: pretty; }
 
 /* Reading column for legal and comparison prose. Owner measure: 45–75
    characters a line (the terms paragraphs ran ~92), and the comparison
@@ -187,7 +196,7 @@
 .doc-body { padding-block: var(--space-3) var(--space-5); }
 .doc-body section { margin-top: var(--space-4); }
 .doc-body h2 { margin-bottom: var(--space-2); }
-.doc-col .lede { max-width: none; }
+.doc-col .lede { max-width: 600px; }
 
 /* Owner measure (home, orq_r1x5uqsozl): top-level prose paragraphs cap at
    45–75 characters a line; the "independent" paragraph ran ~92. Instrument
@@ -568,7 +577,8 @@ section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
 }
 .banner-close figure.photo { position: absolute; inset: 0; margin: 0; }
 .banner-close figure.photo img { width: 100%; height: 100%; object-fit: cover; }
-.banner-close .banner-veil {
+.banner-close figure.photo::after {
+  content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg, rgba(10, 26, 32, 0.92) 4%, rgba(10, 26, 32, 0.55) 96%);
@@ -599,9 +609,28 @@ section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
 /* P46: the retention period is stated beside the form it applies to. */
 .form-retention { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-muted); max-width: 460px; }
 /* Footer note: capped so its lines read inside the 45–75 measure. */
-.smallprint { margin: var(--space-4) 0 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); max-width: 560px; }
+.smallprint { margin: var(--space-4) 0 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); max-width: 360px; }
 /* Section intros that render outside a capped column (the DET and TOEFL
    pages' table-split leads) still read inside the 45–75 measure. */
-.section-intro { max-width: 640px; }
+.section-intro { max-width: 540px; }
+/* Bare section-intro paragraphs (comparison and bands pages render their
+   leads straight under .container) sit in the same 45–75 measure. */
+.band > .container > p { max-width: 600px; }
+/* Reading text everywhere sits in one measure (45–75 characters a line):
+   doc-col bodies, ordered steps and FAQ answers included. The lede keeps its
+   own wider measure via the .doc-col .lede override below. */
+.doc-col p, .order-steps li, .faq dd { max-width: 540px; }
+/* Guide lists: each item's title and body read as one tight block, not a
+   scattered stack (owner orq_r1gt5rpzlb: line spacing read at 3.3, asked ~2.2). */
+.src-item h3 { margin: 0 0 6px; }
+.src-item p { margin: 0; line-height: 1.55; }
+/* Comparison page cards and the footer's small print sit in the same
+   45–75-chars-per-line measure as the rest of the reading text. */
+.test-cards p { max-width: 480px; }
+.source-list li span { line-height: 1.55; }
 /* Contact item bodies: one short line each, never a wide run. */
 .help-list p { max-width: 480px; }
+
+/* Owner measure (orq_r1gt5rpzlb): the source rows on the home deep band read
+   like a paragraph — pin the body line height instead of letting it inherit. */
+.source-list li span { line-height: 1.55; }

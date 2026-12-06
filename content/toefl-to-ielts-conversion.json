@@ -37,7 +37,12 @@
           "title": "The printed value's window closes",
           "body": "ETS prints the comparable 0–120 value beside the band for two years from the 21 January 2026 switch — into early 2028. A report printed after that carries the 1–6 band alone, so the printed value this page reads is a number with an end date."
         }
-      ]
+      ],
+      "photo": {
+        "src": "/images/deadline-clock-still.jpg",
+        "alt": "A black analogue alarm clock standing on pale rock in low light, its face sharp against a dark background.",
+        "caption": "The printed 0–120 value carries an end date: ETS prints it beside the new band for two years, into early 2028."
+      }
     },
     {
       "id": "one-to-six",

@@ -240,7 +240,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               src="/images/commute-train.jpg"
               alt="Commuters riding a train at dusk, the windows lit along the carriage."
             />
-            <div className="banner-veil" aria-hidden="true" />
             <div className="container close-row">
               <p>{renderRich(content.closing.line)}{" "}</p>
               <a className="btn-primary" href={content.closing.href}>

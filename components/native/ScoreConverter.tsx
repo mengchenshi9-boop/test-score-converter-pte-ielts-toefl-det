@@ -205,7 +205,12 @@ function FailView({ f, t }: { f: ConversionFail; t: UiStrings }) {
       ? t.errFormat
       : f.reason === "range"
         ? formatMessage(t.errRange, { name: f.name, min: f.min, max: f.max })
-        : formatMessage(t.errBelowTable, { name: f.name, floor: f.floor });
+        : f.reason === "gap"
+          ? // The publisher's own gap: ETS pairs no IELTS row with TOEFL band 3,
+            // so the refusal names the score range the table skips — never the
+            // target's floor, which would read as "IELTS scores below 0".
+            formatMessage(t.errGap, { name: SCALES[f.from].name, low: f.min, high: f.max })
+          : formatMessage(t.errBelowTable, { name: f.name, floor: f.floor });
   return (
     <div className="slip">
       <p className="err" role="alert">
@@ -451,10 +456,11 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
                 setSourceTest(event.target.value as TestId);
               }}
             >
+              {/* Name only: the slip's caption carries the range, and option
+                  lists read into the first screen's word budget (orq_rcd918w92r). */}
               {TEST_ORDER.map((id) => (
                 <option key={id} value={id}>
-                  {SCALES[id].name} ({SCALES[id].min}–{SCALES[id].max}
-                  {SCALES[id].scaleTag ? `, ${SCALES[id].scaleTag}` : ""})
+                  {SCALES[id].name}
                 </option>
               ))}
             </select>
@@ -473,8 +479,7 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
             >
               {TEST_ORDER.map((id) => (
                 <option key={id} value={id}>
-                  {SCALES[id].name} ({SCALES[id].min}–{SCALES[id].max}
-                  {SCALES[id].scaleTag ? `, ${SCALES[id].scaleTag}` : ""})
+                  {SCALES[id].name}
                 </option>
               ))}
             </select>

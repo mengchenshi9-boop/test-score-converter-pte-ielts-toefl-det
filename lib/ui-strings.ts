@@ -63,6 +63,8 @@ const primary = {
   errRange: "Enter a score between {min} and {max} — the range {name} reports.",
   errBelowTable:
     "{name} scores below {floor} have no published equivalent: the comparison table starts there. Ask your university which scores they accept.",
+  errGap:
+    "{name} {low}–{high} is banded score 3 on ETS's 2026 scale, and ETS's current comparisons give band 3 no IELTS row — there is nothing to read it against. Ask your university which scores they accept.",
 
   // Contact form
   formNameLabel: "Your name",
