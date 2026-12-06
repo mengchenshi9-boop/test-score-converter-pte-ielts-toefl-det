@@ -93,6 +93,33 @@ export function httpsRedirectStatus(method) {
   return method === "GET" || method === "HEAD" ? 301 : 308;
 }
 
+// - Once the site has its own domain, this Worker's own *.workers.dev address
+//   (the address the site was live on before the domain connected) must move
+//   every visitor and crawler to the same path and query on the domain, so
+//   the domain keeps the traffic and the search history (deploy check
+//   agent_deploy_workers_dev_not_redirected). GET and HEAD go with 301,
+//   every other method with 308 so a form POST keeps its method and body.
+//   Only a request that arrived on a workers.dev host and whose target
+//   NEXT_PUBLIC_SITE_URL is a different, https host redirects: the preview
+//   and the dev Worker keep their workers.dev addresses (the call site only
+//   fires when the environment is not the preview), and a site whose own
+//   site URL is still a workers.dev address never redirects itself.
+export function workersDevRedirectFor(requestUrl, siteUrl) {
+  let url;
+  let site;
+  try { url = new URL(requestUrl); } catch { return null; }
+  if (!siteUrl) return null;
+  try { site = new URL(siteUrl); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  const siteHost = site.hostname.toLowerCase();
+  if (siteHost === host) return null;
+  if (host !== "workers.dev" && !host.endsWith(".workers.dev")) return null;
+  if (site.protocol !== "https:") return null;
+  site.pathname = url.pathname;
+  site.search = url.search;
+  return site.toString();
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -276,6 +303,11 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // Production answers its own workers.dev address with a 301 to the same
+    // path and query on the site's domain; the preview and the dev Worker
+    // never redirect.
+    const workersDevRedirect = env.SHIPSITE_ENVIRONMENT !== "preview" ? workersDevRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL) : null;
+    if (workersDevRedirect) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: workersDevRedirect, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname === "/api/contact") {
       return handleContact(request, env);
     }

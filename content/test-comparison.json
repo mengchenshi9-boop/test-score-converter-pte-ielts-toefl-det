@@ -24,7 +24,7 @@
     {
       "id": "at-a-glance",
       "title": "The four tests at a glance",
-      "body": "Each test scores on its own scale, which is why a converter exists at all. The scales below are the published ones. OET reports a score out of 500 as one of five grades, A to E ([OET](https://oet.com/test/results-and-scoring)). The Duolingo English Test scores on a 10–160 scale, and TOEFL iBT on the 0–120 scale it used before January 2026 — ETS has since moved it to 1–6 in half-point steps, with the comparable 0–120 value still printed on score reports during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)).",
+      "body": "Each test scores on its own scale, which is why a converter exists at all. The scales below are the published ones. OET reports a score out of 500 as one of six grades: A, B, C+, C, D and E ([OET](https://oet.com/test/results-and-scoring)). The Duolingo English Test scores on a 10–160 scale, and TOEFL iBT on the 0–120 scale it used before January 2026 — ETS has since moved it to 1–6 in half-point steps, with the comparable 0–120 value still printed on score reports during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)).",
       "table": {
         "caption": "The published scales",
         "columns": [
@@ -61,7 +61,7 @@
           {
             "cells": [
               "OET",
-              "0–500, reported as grades A–E",
+              "0–500, reported as six grades, A–E with C+",
               "Published by CBLA (Cambridge Boxhill Language Assessment)."
             ],
             "sourceUrl": "https://oet.com/test/results-and-scoring"
@@ -101,7 +101,7 @@
         },
         {
           "title": "OET",
-          "body": "The Occupational English Test, run by CBLA, is built for healthcare professionals: every task is a healthcare scenario, and nurses, doctors and pharmacists sit it for registration boards. Scored 0–500 as grades A–E ([OET](https://oet.com/test/results-and-scoring)). If your regulator or employer names OET, the other three tests are beside the point."
+          "body": "The Occupational English Test, run by CBLA, is built for healthcare professionals: every task is a healthcare scenario, and nurses, doctors and pharmacists sit it for registration boards. Scored 0–500 across six grades, A–E with C+ ([OET](https://oet.com/test/results-and-scoring)). If your regulator or employer names OET, the other three tests are beside the point."
         },
         {
           "title": "TOEFL iBT",

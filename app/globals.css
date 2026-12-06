@@ -680,11 +680,13 @@ section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
 @media (min-width: 1000px) {
   ul.src-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; }
   ul.src-list .src-item + .src-item { margin-top: 0; }
-  /* Comparison page table sections: the compact table takes the wide half
-     and its lead the narrow one, so the three columns hold their header
-     words on one line (QA word-per-line: "Duolingo English Test" wrapped
-     to 3 lines at 117px in the 5fr column). */
-  .split-73.table-beside { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  /* Comparison page table sections: prose and compact table share the row
+     evenly. The owner's measure (orq_r6lthsknkd / orq_r2a32qs1cm) caps the
+     reading line at 45-75 characters: the prose half needs at least 480px
+     (QA's own floor), and 6fr gives ~526px (~52 characters) while the
+     table's 526px still holds its three header words on one line (the old
+     5fr wrap happened at 117px per column, not 175px). */
+  .split-73.table-beside { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
 }
 /* Comparison page cards and the footer's small print sit in the same
    45–75-chars-per-line measure as the rest of the reading text. */
