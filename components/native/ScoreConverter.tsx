@@ -409,6 +409,7 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
         <button
           type="submit"
           className="primary"
+          data-tool-primary="convert-score"
           data-jtbd-action="convert-score"
           data-busy={busy ? "true" : undefined}
           aria-busy={busy ? "true" : undefined}
@@ -441,8 +442,10 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
           <FailView f={answer.r} t={t} />
         )}
       </div>
-      <div className="tool-more">
-        <p className="tool-more-label">{t.moreOptionsLabel}</p>
+      {/* Collapsed by default (orq_rcd918w92r): before the visitor types, the
+          first screen carries only the score input and the primary button. */}
+      <details className="tool-more">
+        <summary className="tool-more-label">{t.moreOptionsLabel}</summary>
         <div className="tool-more-row">
           <div className="field">
             <label htmlFor="cv-source">{t.sourceTestLabel}</label>
@@ -485,7 +488,7 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
             </select>
           </div>
         </div>
-      </div>
+      </details>
     </form>
   );
 }

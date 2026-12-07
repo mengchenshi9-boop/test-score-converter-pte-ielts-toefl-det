@@ -560,8 +560,28 @@ button.primary:active:not(:disabled) { background: #c88c10; transform: translate
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--slip-muted);
+  /* The label is the <summary> toggle (orq_rcd918w92r): quiet link look, a
+     +/- affordance, and it reads actionable (P6). */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 24px;
+  cursor: pointer;
+  list-style: none;
 }
-.tool-more-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.tool-more-label::-webkit-details-marker { display: none; }
+.tool-more-label::after {
+  content: "+";
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--slip-muted);
+  line-height: 1;
+}
+.tool-more[open] .tool-more-label::after { content: "\2212"; }
+.tool-more-label:hover { color: var(--ink); }
+.tool-more-label:hover::after { color: var(--ink); }
+.tool-more-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding-top: 4px; }
 @media (max-width: 560px) { .tool-more-row { grid-template-columns: minmax(0, 1fr); } }
 /* --- This round's owner asks ---------------------------------------------- */
 /* orq_r1js3mcl12 + orq_r15tvsvlf3: the stage's right column is now the hero's
@@ -583,23 +603,24 @@ button.primary:active:not(:disabled) { background: #c88c10; transform: translate
 .src-col figure.photo { margin: var(--space-3) 0 0; }
 .tone-deep figure.photo img { aspect-ratio: 4 / 3; }
 section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
-/* The one full-width banner: the closing band, photo behind a dark veil so
-   the closing sentence and its button stay readable on it. */
+/* The one full-width banner (orq_r1js3mcl12): the closing photo runs edge
+   to edge in normal flow and the closing line sits below it in the
+   container — no element covers the picture. */
 .band-close.banner-close {
   position: relative;
   overflow: hidden;
-  color: #F7F8F3;
-  padding-block: clamp(96px, 12vw, 150px);
 }
-.banner-close figure.photo { position: absolute; inset: 0; margin: 0; }
-.banner-close figure.photo img { width: 100%; height: 100%; object-fit: cover; }
-.banner-close figure.photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(10, 26, 32, 0.92) 4%, rgba(10, 26, 32, 0.55) 96%);
+.banner-close figure.photo {
+  position: static;
+  margin: 0 calc(50% - 50vw);
 }
-.banner-close .container { position: relative; }
+.banner-close figure.photo img {
+  width: 100%;
+  height: clamp(240px, 30vw, 420px);
+  object-fit: cover;
+}
+.banner-close figure.photo::after { content: none; }
+.banner-close .container { position: static; padding-top: var(--space-4); }
 .banner-close .close-row .btn-primary { justify-self: start; }
 /* orq_ro4eshmkul: the slip's download control (a quiet bordered button so it
    never competes with the primary press). */
