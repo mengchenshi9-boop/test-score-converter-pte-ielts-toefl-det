@@ -92,20 +92,20 @@
       "body": "The honest differences that usually decide it:",
       "items": [
         {
-          "title": "PTE Academic",
-          "body": "Fully computer-based and machine-scored, on a 10–90 scale. Often chosen by applicants who want results quickly and prefer speaking into a microphone to a face-to-face examiner."
+          "body": "Fully computer-based and machine-scored, on a 10–90 scale. Often chosen by applicants who want results quickly and prefer speaking into a microphone to a face-to-face examiner.",
+          "title": "PTE Academic"
         },
         {
-          "title": "IELTS",
-          "body": "Band scores from 0 to 9, with a paper or computer option. Jointly owned by the British Council, IDP and Cambridge. Its speaking test is a live conversation."
+          "body": "Band scores from 0 to 9, with a paper or computer option. Jointly owned by the British Council, IDP and Cambridge. Its speaking test is a live conversation.",
+          "title": "IELTS"
         },
         {
-          "title": "OET",
-          "body": "The Occupational English Test, run by CBLA, is built for healthcare professionals: every task is a healthcare scenario, and nurses, doctors and pharmacists sit it for registration boards. Scored 0–500 as grades A–E ([OET](https://oet.com/test/results-and-scoring)). If your regulator or employer names OET, the other three tests are beside the point."
+          "body": "The Occupational English Test, run by CBLA, is built for healthcare professionals: every task is a healthcare scenario, and nurses, doctors and pharmacists sit it for registration boards. Scored 0–500 as grades A–E ([OET](https://oet.com/test/results-and-scoring)). If your regulator or employer names OET, the other three tests are beside the point.",
+          "title": "OET"
         },
         {
-          "title": "TOEFL iBT",
-          "body": "Scored on a 0–120 scale until 21 January 2026, when ETS moved it to 1–6 in half-point steps; score reports keep the comparable 0–120 value during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)). A long-standing standard for United States universities, entirely computer-based, with recorded speaking responses."
+          "body": "ETS moved TOEFL iBT to a 1–6 scale in half-point steps on 21 January 2026; score reports keep printing the comparable 0–120 value during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)). A long-standing standard for United States universities, entirely computer-based, with recorded speaking responses.",
+          "title": "TOEFL iBT"
         }
       ]
     },
