@@ -248,6 +248,10 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [nudged, setNudged] = useState(false);
   const [busy, setBusy] = useState(false);
+  // The return-visit prompt (growth strat-2026-12-07-c1d22972): one quiet
+  // line below the result slip, shown only once a press has converted —
+  // never on the idle screen, never on a failure, never instead of the slip.
+  const [hasConverted, setHasConverted] = useState(false);
   const scoreRef = useRef<HTMLInputElement>(null);
   const timerRef = useRef<number | null>(null);
   // The delayed read takes the inputs as they are when the window closes, so
@@ -315,6 +319,7 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
         pendingJob.current = { outcome: "error", reason: failReason(r), ms: WORK_MS };
       } else {
         pendingJob.current = { outcome: "ok", reason: "converted", ms: WORK_MS };
+        setHasConverted(true);
       }
       track("score_converter_complete", {
         tool: "score-converter",
@@ -437,7 +442,12 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
             {t.errEmpty}
           </p>
         ) : answer.r.ok ? (
-          <SlipView r={answer.r} t={t} />
+          <>
+            <SlipView r={answer.r} t={t} />
+            {hasConverted ? (
+              <p className="bookmark-note">{t.slipBookmark}</p>
+            ) : null}
+          </>
         ) : (
           <FailView f={answer.r} t={t} />
         )}

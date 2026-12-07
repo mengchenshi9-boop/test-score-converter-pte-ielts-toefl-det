@@ -57,6 +57,8 @@ const primary = {
   slipPrivacy: "Runs in your browser: your score never leaves this page.",
   slipDownload: "Download the result (.txt)",
   slipDownloadSaved: "Saved — check your downloads",
+  slipBookmark:
+    "Useful? Bookmark this converter — your next score converts in one click.",
 
   // Score converter — error states
   errFormat: "Type the score as a number, like 79.",

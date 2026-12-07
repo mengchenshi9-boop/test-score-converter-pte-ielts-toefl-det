@@ -361,6 +361,10 @@ dl.faq dd { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 
   border-radius: 999px;
 }
 .recheck-note { font-size: 13px; color: var(--slip-muted); margin: 8px 0 0; }
+/* The return-visit prompt (growth strat-2026-12-07-c1d22972): one quiet line
+   below the result slip after a press has converted, in the slip's own muted
+   voice — never a popup, never in place of the slip. */
+.bookmark-note { font-size: 13px; color: var(--slip-muted); margin: 14px 0 0; }
 .err { color: #8f2f2c; font-weight: 600; font-size: 16px; margin: 0; }
 
 /* The slip's arrival. */
