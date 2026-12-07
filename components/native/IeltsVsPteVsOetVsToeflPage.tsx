@@ -25,14 +25,28 @@ type Section = {
   table?: TableBlock;
 };
 
+// A blank line in a section body is a paragraph boundary: render each chunk
+// as its own <p> so a long prose block never reads as one wall (QA page-order,
+// run_2: the OET guide ran 136 words over 11 lines).
+function richParas(text: string | undefined) {
+  return (text ?? "")
+    .split(/\n{2,}/)
+    .filter((part) => part.trim().length > 0)
+    .map((part, index) => (
+      <p key={index}>
+        {renderRich(part)}{" "}
+      </p>
+    ));
+}
+
 function CompareSection({ section }: { section: Section }) {
-  if (section.id === "at-a-glance" && section.table) {
+  if (section.table) {
     const table = section.table;
     return (
       <section className="band" id={section.id}>
         <div className="container">
           <h2>{section.title}{" "}</h2>
-          <p>{renderRich(section.body)}{" "}</p>
+          {richParas(section.body)}
           <div className="table-card">
             <table className="data">
               {table.caption ? (
@@ -135,8 +149,8 @@ function CompareSection({ section }: { section: Section }) {
       const rest = section.body.slice(end);
       return (
         <section className="band" id={section.id}>
-          <div className="container">
-            <div className="doc-col">
+          <div className="container split-73">
+            <div>
               <h2>{section.title}{" "}</h2>
               <ol className="order-steps">
                 {steps.map((step) => (
@@ -145,10 +159,35 @@ function CompareSection({ section }: { section: Section }) {
               </ol>
               <p>{renderRich(rest)}{" "}</p>
             </div>
+            <Photo
+              src="/images/exam-hall.jpg"
+              alt="Rows of single desks and green chairs set out in an examination hall."
+              caption="Prepare once, then sit the one test your list names: one hall, one seat, one result."
+            />
           </div>
         </section>
       );
     }
+  }
+  if (section.id === "det-also") {
+    // The also-considering test carries its own picture: the prose that runs
+    // after the four-test list needs a landing point per screen (owner
+    // request orq_r5dteqt1z0).
+    return (
+      <section className="band" id={section.id}>
+        <div className="container split-73">
+          <div>
+            <h2>{section.title}{" "}</h2>
+            <p>{renderRich(section.body)}{" "}</p>
+          </div>
+          <Photo
+            src="/images/classroom-writing.jpg"
+            alt="A student writes in a workbook with a pencil at a classroom desk, a water bottle at hand."
+            caption="The at-home option: Duolingo's test runs on any quiet desk with a browser — a real sit, a real score."
+          />
+        </div>
+      </section>
+    );
   }
   return (
     <section className="band" id={section.id}>

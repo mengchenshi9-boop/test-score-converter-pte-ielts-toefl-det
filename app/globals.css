@@ -169,12 +169,21 @@
 .split-58 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-4); align-items: start; }
 .src-col { min-width: 0; }
 .split-73 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-4); align-items: start; }
+/* Photo sections: the reading column starts on the container's left edge
+   (QA block-left-edge, route-8/route-9) — margin-inline:auto centres it
+   inside the grid column and indents it ~37px past the other blocks. */
+.split-73 .doc-col { margin-inline: 0; }
 @media (max-width: 900px) {
   .split-58, .split-73 { grid-template-columns: minmax(0, 1fr); }
 }
 
 .steps strong { display: block; font-size: 16px; }
 .steps li p { margin: 3px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+
+/* Balanced wraps (owner request orq_r1lgvo6cs5): no heading or lead ends on
+   a lonely short line; body text avoids the orphan line. */
+h1, h2, h3, .lede { text-wrap: balance; }
+p, li, dd, dt { text-wrap: pretty; }
 
 /* Reading column for legal and comparison prose. Owner measure: 45–75
    characters a line (the terms paragraphs ran ~92), and the comparison
@@ -187,11 +196,13 @@
 .doc-body { padding-block: var(--space-3) var(--space-5); }
 .doc-body section { margin-top: var(--space-4); }
 .doc-body h2 { margin-bottom: var(--space-2); }
-.doc-col .lede { max-width: none; }
+.doc-col .lede { max-width: 600px; }
 
 /* Owner measure (home, orq_r1x5uqsozl): top-level prose paragraphs cap at
-   45–75 characters a line; the "independent" paragraph ran ~92. */
-.band .container > p { max-width: 66ch; }
+   45–75 characters a line; the "independent" paragraph ran ~92. Instrument
+   Sans overshoots ch, so cap in pixels: 660 px at the 16 px body size reads
+   ~74 characters. */
+.band .container > p { max-width: 660px; }
 
 /* Data table, on a slip. */
 .table-card {
@@ -234,7 +245,7 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
 }
 
 /* FAQ, quiet. */
-dl.faq { display: grid; gap: var(--space-3); max-width: 76ch; margin: 0; }
+dl.faq { display: grid; gap: var(--space-3); max-width: 660px; margin: 0; }
 dl.faq dt { font-weight: 600; font-size: 17px; }
 dl.faq dd { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
 
@@ -285,7 +296,7 @@ dl.faq dd { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 
   gap: var(--space-4);
   align-items: center;
 }
-.band-close p { margin: 0; max-width: 60ch; }
+.band-close p { margin: 0; max-width: 600px; }
 @media (max-width: 900px) {
   .band-close .close-row { grid-template-columns: minmax(0, 1fr); }
 }
@@ -309,9 +320,18 @@ dl.faq dd { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 
   color: var(--secondary);
   margin-top: 4px;
 }
+.scale-ends .scale-mid { margin-inline: auto; opacity: 0.8; }
 .det-scale figcaption { font-size: 14px; color: var(--secondary); margin-top: 8px; }
 .ruler-cap { font-size: 13px; color: var(--slip-muted); margin: 0 0 6px; }
 .ruler + .ruler { margin-top: 16px; }
+/* The scale's two ends: flex min and max apart so "10" and "160" never read
+   as one number (the stuck-label note on the DET slip). */
+.ruler .scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--slip-muted); font-variant-numeric: tabular-nums; margin-top: 3px; }
+/* The published band drawn as a track: the band's span in the accent, the
+   entered score as a pin on it. */
+.ruler .bar { position: relative; height: 10px; border-radius: 999px; background: var(--bar-track, rgba(31, 26, 19, 0.1)); }
+.ruler .bar .band { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--accent, #b8862c); }
+.ruler .bar .pin { position: absolute; top: -3px; bottom: -3px; width: 2px; color: var(--ink, #1f1a13); background: currentColor; }
 .recheck { margin-top: 16px; }
 .flag {
   display: inline-flex;
@@ -527,5 +547,90 @@ button.primary:active:not(:disabled) { background: #c88c10; transform: translate
 }
 .tool-more-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 @media (max-width: 560px) { .tool-more-row { grid-template-columns: minmax(0, 1fr); } }
-/* The scales as a real table — the compare-link screen's landing point. */
-.scale-card { margin-top: 14px; }
+/* --- This round's owner asks ---------------------------------------------- */
+/* orq_r1js3mcl12 + orq_r15tvsvlf3: the stage's right column is now the hero's
+   own large photograph — as tall as the tool beside it, so the picture is a
+   real 主图 without pushing the converter below the first screen. It replaces
+   the drawn papers figure, whose tags above the score the owner asked gone:
+   the report/form information lives in the photo's caption instead. */
+.stage-grid figure.photo { margin: 0; height: 100%; display: flex; flex-direction: column; }
+.stage-grid figure.photo picture { flex: 1; display: flex; }
+.stage-grid figure.photo img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; }
+@media (max-width: 900px) {
+  .stage-grid figure.photo img { min-height: 260px; }
+}
+/* The slip's own download action (orq_ro4eshmkul): a quiet secondary button
+   in the slip, carrying the site's button language and size. */
+.slip-actions { margin-top: 14px; }
+.slip-download { font: inherit; cursor: pointer; }
+/* A photo of its own for the sources band and the questions band. */
+.src-col figure.photo { margin: var(--space-3) 0 0; }
+.tone-deep figure.photo img { aspect-ratio: 4 / 3; }
+section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
+/* The one full-width banner: the closing band, photo behind a dark veil so
+   the closing sentence and its button stay readable on it. */
+.band-close.banner-close {
+  position: relative;
+  overflow: hidden;
+  color: #F7F8F3;
+  padding-block: clamp(96px, 12vw, 150px);
+}
+.banner-close figure.photo { position: absolute; inset: 0; margin: 0; }
+.banner-close figure.photo img { width: 100%; height: 100%; object-fit: cover; }
+.banner-close figure.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 26, 32, 0.92) 4%, rgba(10, 26, 32, 0.55) 96%);
+}
+.banner-close .container { position: relative; }
+.banner-close .close-row .btn-primary { justify-self: start; }
+/* orq_ro4eshmkul: the slip's download control (a quiet bordered button so it
+   never competes with the primary press). */
+.slip-actions { margin: 14px 0 0; display: flex; }
+.slip-download {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1.5px solid #3f565b;
+  border-radius: var(--radius-field);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.slip-download:hover { background: rgba(47, 111, 95, 0.08); border-color: #2f6f5f; }
+.slip-download:active { background: rgba(47, 111, 95, 0.16); }
+/* P46: the retention period is stated beside the form it applies to. */
+.form-retention { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-muted); max-width: 460px; }
+/* Footer note: capped so its lines read inside the 45–75 measure. */
+.smallprint { margin: var(--space-4) 0 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); max-width: 360px; }
+/* Section intros that render outside a capped column (the DET and TOEFL
+   pages' table-split leads) still read inside the 45–75 measure. */
+.section-intro { max-width: 540px; }
+/* Bare section-intro paragraphs (comparison and bands pages render their
+   leads straight under .container) sit in the same 45–75 measure. */
+.band > .container > p { max-width: 600px; }
+/* Reading text everywhere sits in one measure (45–75 characters a line):
+   doc-col bodies, ordered steps and FAQ answers included. The lede keeps its
+   own wider measure via the .doc-col .lede override below. */
+.doc-col p, .order-steps li, .faq dd { max-width: 540px; }
+/* Guide lists: each item's title and body read as one tight block, not a
+   scattered stack (owner orq_r1gt5rpzlb: line spacing read at 3.3, asked ~2.2). */
+.src-item h3 { margin: 0 0 6px; }
+.src-item p { margin: 0; line-height: 1.55; }
+/* Comparison page cards and the footer's small print sit in the same
+   45–75-chars-per-line measure as the rest of the reading text. */
+.test-cards p { max-width: 480px; }
+.source-list li span { line-height: 1.55; }
+/* Contact item bodies: one short line each, never a wide run. */
+.help-list p { max-width: 480px; }
+
+/* Owner measure (orq_r1gt5rpzlb): the source rows on the home deep band read
+   like a paragraph — pin the body line height instead of letting it inherit. */
+.source-list li span { line-height: 1.55; }

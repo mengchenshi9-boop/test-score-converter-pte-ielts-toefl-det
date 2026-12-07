@@ -133,6 +133,20 @@ assert(out.includes("8.0"), "pte 79 to ielts", out.includes("8.0") ? "slip shows
 const srcHref = await page.getAttribute('[data-tool-output] a[href*="pearsonpte.com"]', "href").catch(() => null);
 assert(!!srcHref, "result names its official source", String(srcHref).slice(0, 60));
 
+// The slip's own download (owner request orq_ro4eshmkul, owner principle
+// P27): a finished conversion can be saved as a file, and the download is a
+// key visitor action that must leave a record in the backend — the click
+// posts result_download to /api/_site/events and the browser receives the
+// .txt file. Both waits are registered before the click.
+const dlEvent = page
+  .waitForResponse((r) => r.url().includes("/api/_site/events") && r.request().method() === "POST", { timeout: 10000 })
+  .catch(() => null);
+const dlFile = page.waitForEvent("download", { timeout: 10000 }).catch(() => null);
+await page.click('[data-tool-action="download-result"]');
+const [evDl, dlGot] = await Promise.all([dlEvent, dlFile]);
+assert(!!evDl && evDl.ok(), "download recorded in the event log", evDl ? "POST /api/_site/events status " + evDl.status() : "no events request seen");
+assert(!!dlGot, "download produces the result file", dlGot ? dlGot.suggestedFilename() : "no download event");
+
 out = await convertTo(page, "ielts", "7", "pte");
 // Pearson's July 2025 concordance puts IELTS 7.0 at PTE 63–70 (the
 // superseded 2021 table read 65–72).

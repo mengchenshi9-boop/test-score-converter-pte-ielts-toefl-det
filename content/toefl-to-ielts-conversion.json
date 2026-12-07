@@ -26,18 +26,23 @@
       "title": "The rows worth knowing",
       "items": [
         {
-          "title": "TOEFL 44–57 is refused",
-          "body": "ETS's Table B1 gives no IELTS row for its band 3, so there is no honest equivalent. The converter refuses rather than invent one."
+          "title": "The table's floor is 12",
+          "body": "The lowest row ETS publishes is 12–23, worth IELTS 4.0. A printed score below 12 has no row at all, so the converter refuses it as out of table."
         },
         {
           "title": "114–120 carries three bands",
           "body": "ETS ties IELTS 8.0, 8.5 and 9.0 to the same printed range. The site answers 8.0 — the lowest band the range can back."
         },
         {
-          "title": "95–106 is band 7.0",
-          "body": "On the current scale, a 5 maps to the same band: ETS pairs IELTS 7.0 with a 1–6 score of 5."
+          "title": "The printed value's window closes",
+          "body": "ETS prints the comparable 0–120 value beside the band for two years from the 21 January 2026 switch — into early 2028. A report printed after that carries the 1–6 band alone, so the printed value this page reads is a number with an end date."
         }
-      ]
+      ],
+      "photo": {
+        "src": "/images/deadline-clock-still.jpg",
+        "alt": "A black analogue alarm clock standing on pale rock in low light, its face sharp against a dark background.",
+        "caption": "The printed 0–120 value carries an end date: ETS prints it beside the new band for two years, into early 2028."
+      }
     },
     {
       "id": "one-to-six",

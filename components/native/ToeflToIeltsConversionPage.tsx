@@ -6,11 +6,18 @@
 import { CHECKED_ON, SCALES } from "@/lib/scores";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { BandTable } from "./BandTable";
+import { Photo } from "./Photo";
 import { renderRich } from "./rich";
 import type { NativeRouteProps } from "./registry";
 
 type Item = { title: string; body: string };
-type Section = { id: string; title?: string; body?: string; items?: Item[] };
+type Section = {
+  id: string;
+  title?: string;
+  body?: string;
+  items?: Item[];
+  photo?: { src: string; alt: string; caption?: string };
+};
 
 // ETS research report Table B1, read backwards: each current 1–6 score and
 // the IELTS band it carries. Band 3 has no published IELTS row — the empty
@@ -121,20 +128,33 @@ function ToeflSection({ section }: { section: Section }) {
       </section>
     );
   }
+  const rows = (
+    <ul className="src-list">
+      {(section.items ?? []).map((item) => (
+        <li key={item.title} className="src-item">
+          <h3>{item.title}{" "}</h3>
+          <p>{renderRich(item.body)}{" "}</p>
+        </li>
+      ))}
+    </ul>
+  );
   return (
     <section className="band" id={section.id}>
       <div className="container">
-        <div className="doc-col">
-          <h2>{section.title}{" "}</h2>
-          <ul className="src-list">
-            {(section.items ?? []).map((item) => (
-              <li key={item.title} className="src-item">
-                <h3>{item.title}{" "}</h3>
-                <p>{renderRich(item.body)}{" "}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {section.photo ? (
+          <div className="split-73">
+            <div className="doc-col">
+              <h2>{section.title}{" "}</h2>
+              {rows}
+            </div>
+            <Photo src={section.photo.src} alt={section.photo.alt} caption={section.photo.caption} />
+          </div>
+        ) : (
+          <div className="doc-col">
+            <h2>{section.title}{" "}</h2>
+            {rows}
+          </div>
+        )}
       </div>
     </section>
   );

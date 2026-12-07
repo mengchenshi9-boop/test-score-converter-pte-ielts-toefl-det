@@ -1,8 +1,8 @@
 {
-  "title": "IELTS vs PTE vs TOEFL vs Duolingo: Which English Test?",
-  "description": "Compare IELTS, PTE Academic, TOEFL iBT and the Duolingo English Test: scales, what each suits, and how to convert a score you already have.",
-  "h1": "Which English test should you take?",
-  "heroText": "The test you take is usually decided for you: the institution you are applying to names the tests it accepts and the minimum score on each. What you can choose is which of the accepted tests fits your situation best. Here is the short version of how they differ.",
+  "title": "IELTS vs PTE vs OET vs TOEFL: Which English Test?",
+  "description": "Compare IELTS, PTE Academic, OET and TOEFL iBT: scales, OET grades and their IELTS equivalents, what each test suits, and how to convert a score you already have.",
+  "h1": "IELTS vs PTE vs OET vs TOEFL: which English test should you take?",
+  "heroText": "The test you take is usually decided for you: the institution you are applying to names the tests it accepts and the minimum score on each. What you can choose is which of the accepted tests fits your situation best. This page compares IELTS, PTE Academic, OET and TOEFL iBT side by side, with the Duolingo English Test as an also-considering option at the end. Here is the short version of how they differ.",
   "ctas": [
     {
       "label": "Convert a score you already have",
@@ -24,7 +24,7 @@
     {
       "id": "at-a-glance",
       "title": "The four tests at a glance",
-      "body": "Each test scores on its own scale, which is why a converter exists at all. The scales below are the published ones; the Duolingo English Test scores on a 10–160 scale, and TOEFL iBT on the 0–120 scale it used before January 2026 — ETS has since moved it to 1–6 in half-point steps, with the comparable 0–120 value still printed on score reports during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)).",
+      "body": "Each test scores on its own scale, which is why a converter exists at all. The scales below are the published ones. OET reports a score out of 500 as one of five grades, A to E ([OET](https://oet.com/test/results-and-scoring)). The Duolingo English Test scores on a 10–160 scale, and TOEFL iBT on the 0–120 scale it used before January 2026 — ETS has since moved it to 1–6 in half-point steps, with the comparable 0–120 value still printed on score reports during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)).",
       "table": {
         "caption": "The published scales",
         "columns": [
@@ -44,7 +44,7 @@
             "evidenceRefs": [
               "ev_021"
             ],
-            "observedAt": "2026-11-28",
+            "observedAt": "2026-11-29",
             "sourceUrl": "https://www.pearsonpte.com/scoreguide"
           },
           {
@@ -55,8 +55,16 @@
             ],
             "status": "working",
             "recordKey": "test-ielts",
-            "observedAt": "2026-11-28",
+            "observedAt": "2026-11-29",
             "sourceUrl": "https://www.ielts.org/"
+          },
+          {
+            "cells": [
+              "OET",
+              "0–500, reported as grades A–E",
+              "Published by CBLA (Cambridge Boxhill Language Assessment)."
+            ],
+            "sourceUrl": "https://oet.com/test/results-and-scoring"
           },
           {
             "cells": [
@@ -75,7 +83,7 @@
             "sourceUrl": "https://englishtest.duolingo.com/"
           }
         ],
-        "lastCheckedAt": "2026-11-28"
+        "lastCheckedAt": "2026-11-29"
       }
     },
     {
@@ -92,25 +100,93 @@
           "body": "Band scores from 0 to 9, with a paper or computer option. Jointly owned by the British Council, IDP and Cambridge. Its speaking test is a live conversation."
         },
         {
-          "title": "TOEFL iBT",
-          "body": "Scored on a 0–120 scale until 21 January 2026, when ETS moved it to 1–6 in half-point steps; score reports keep the comparable 0–120 value during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)). A long-standing standard for United States universities, entirely computer-based, with recorded speaking responses."
+          "title": "OET",
+          "body": "The Occupational English Test, run by CBLA, is built for healthcare professionals: every task is a healthcare scenario, and nurses, doctors and pharmacists sit it for registration boards. Scored 0–500 as grades A–E ([OET](https://oet.com/test/results-and-scoring)). If your regulator or employer names OET, the other three tests are beside the point."
         },
         {
-          "title": "Duolingo English Test",
-          "body": "Scored from 10 to 160 and taken online from home, which keeps the cost and logistics down. Acceptance is broader than it used to be, but always check the institution's list first."
+          "title": "TOEFL iBT",
+          "body": "Scored on a 0–120 scale until 21 January 2026, when ETS moved it to 1–6 in half-point steps; score reports keep the comparable 0–120 value during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)). A long-standing standard for United States universities, entirely computer-based, with recorded speaking responses."
         }
       ]
     },
     {
+      "id": "oet-guide",
+      "title": "OET in detail: grades and what they mean in IELTS terms",
+      "body": "OET (the Occupational English Test) is run by CBLA (Cambridge Boxhill Language Assessment). It is taken almost entirely by healthcare professionals — nurses, doctors, dentists, pharmacists and allied-health staff — because every listening, reading, writing and speaking task is set in a healthcare workplace: a referral letter, a patient consultation.\n\nRegulators and migration authorities in the United Kingdom, Ireland, Australia, New Zealand and beyond accept it for registration.\n\nPick OET when your regulator, employer or visa route names it, and when you would rather be tested on language you already use at work than on general academic English. Pick IELTS, PTE or TOEFL when your institution is a general university that does not accept OET.\n\nThe grades map to IELTS bands like this ([OET](https://oet.com/test/results-and-scoring)), and for the reverse direction of any of these tests [see the band tables](/bands/):",
+      "table": {
+        "caption": "OET grades and their usual IELTS band equivalents",
+        "columns": [
+          "OET grade",
+          "OET score",
+          "Usual IELTS band"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A",
+              "450–500",
+              "8.0–9.0"
+            ],
+            "sourceUrl": "https://oet.com/test/results-and-scoring"
+          },
+          {
+            "cells": [
+              "B",
+              "350–440",
+              "7.0–7.5"
+            ]
+          },
+          {
+            "cells": [
+              "C+",
+              "300–340",
+              "6.5"
+            ]
+          },
+          {
+            "cells": [
+              "C",
+              "200–290",
+              "5.5–6.0"
+            ]
+          },
+          {
+            "cells": [
+              "D",
+              "100–190",
+              "Below 5.5"
+            ]
+          },
+          {
+            "cells": [
+              "E",
+              "0–90",
+              "Below 5.5"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-11-29"
+      }
+    },
+    {
+      "id": "det-also",
+      "title": "Also considering: the Duolingo English Test",
+      "body": "The Duolingo English Test scores from 10 to 160 and is taken online from home, which keeps the cost and logistics down. Acceptance is broader than it used to be, but always check the institution's list first — it is the one of the five most likely to be missing."
+    },
+    {
       "id": "how-to-choose",
       "title": "How to decide",
-      "body": "Work in this order: check which tests your institution accepts and what minimum it sets on each; among the accepted ones, pick the format that plays to your strengths — speaking to a person versus a microphone, home versus test centre; then prepare once and sit that test. Do not pick a test on rumour about difficulty: no ranking holds across every candidate. Once you have a result on one scale and your application asks for another, [convert it on the home page](/). Questions the comparison above does not answer go to [our contact page](/contact/)."
+      "body": "Work in this order: check which tests your institution accepts and what minimum it sets on each; among the accepted ones, pick the format that plays to your strengths — speaking to a person versus a microphone, home versus test centre; then prepare once and sit that test. Do not pick a test on rumour about difficulty: no ranking holds across every candidate. To see how a minimum on one test reads as a band or a score on another, [browse the band tables](/bands/). Once you have a result on one scale and your application asks for another, [convert it on the home page](/). Questions the comparison above does not answer go to [our contact page](/contact/)."
     }
   ],
   "faq": [
     {
       "question": "Do universities accept all four tests?",
-      "answer": "All four are widely accepted, but acceptance is decided institution by institution: each university or visa authority publishes the tests it takes and the minimum score on each. Check that list before you book, because a test your school does not accept cannot be fixed by a conversion."
+      "answer": "Universities accept all four widely, but acceptance is decided institution by institution: each university or visa authority publishes the tests it takes and the minimum score on each. OET is the exception in shape: it is accepted mainly by healthcare regulators, boards and migration routes rather than general admissions offices. Check the list before you book, because a test your school does not accept cannot be fixed by a conversion."
+    },
+    {
+      "question": "What OET grade do I need for an IELTS 7.0 requirement?",
+      "answer": "Read it off the grades table above: OET grade B (350–440) is the grade whose usual IELTS equivalent covers band 7.0. But a converter cannot substitute for the institution's rule — healthcare regulators often set a minimum on each OET sub-test as well as an overall grade, which an overall-only comparison cannot answer."
     },
     {
       "question": "Which test is the easiest?",
@@ -118,7 +194,7 @@
     },
     {
       "question": "I already have a score. How do I compare it with another test's scale?",
-      "answer": "Convert it. The converter on our home page maps a score between PTE Academic, IELTS, TOEFL iBT and the Duolingo English Test and shows the official source behind each number."
+      "answer": "Convert it. The home page's converter answers from the same published tables this page quotes — type your score, and it names the exact row it read, so you can check its work against the tables above."
     },
     {
       "question": "Can I use two scores from different tests in one application?",
@@ -130,10 +206,11 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "IELTS vs PTE vs TOEFL vs Duolingo: Which English Test?",
+        "headline": "IELTS vs PTE vs OET vs TOEFL: Which English Test?",
         "about": [
           "IELTS",
           "PTE Academic",
+          "OET",
           "TOEFL iBT",
           "Duolingo English Test"
         ],

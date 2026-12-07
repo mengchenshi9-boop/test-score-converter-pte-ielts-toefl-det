@@ -38,7 +38,12 @@
     {
       "id": "why-bands",
       "title": "Why answers land on band boundaries",
-      "body": "The tests score at different granularities — IELTS in half bands, PTE Academic in whole points, the Duolingo English Test in fives, and TOEFL iBT in whole points on its printed scale. A conversion can only be as fine as its table: the honest answer is a band's range, not a decimal that pretends to be exact. When your input sits between the steps a real score takes, the converter snaps it to the nearest real step and says so on the slip."
+      "body": "The tests score at different granularities — IELTS in half bands, PTE Academic in whole points, the Duolingo English Test in fives, and TOEFL iBT in whole points on its printed scale. A conversion can only be as fine as its table: the honest answer is a band's range, not a decimal that pretends to be exact. When your input sits between the steps a real score takes, the converter snaps it to the nearest real step and says so on the slip.",
+      "photo": {
+        "src": "/images/dictionary-entry-closeup.jpg",
+        "alt": "Macro of an English dictionary page with one highlighted entry; the surrounding definitions fall out of focus.",
+        "caption": "The published tables speak in bands and half bands — the converter answers inside the row the publisher printed, never between two rows."
+      }
     },
     {
       "id": "limits",
@@ -65,7 +70,7 @@
     {
       "id": "sources",
       "title": "Sources, and when they were last checked",
-      "body": "Every table on this site is read from the publisher's own page. All four were re-read on 2026-12-04.",
+      "body": "Every table on this site is read from the publisher's own page. All four were re-read on 2026-11-29.",
       "items": [
         {
           "title": "Pearson — PTE Academic",
@@ -83,13 +88,18 @@
           "title": "IELTS — band scale",
           "body": "How band scores run from 0 to 9, published by the test's owners. [ielts.org](https://ielts.org/)"
         }
-      ]
+      ],
+      "photo": {
+        "src": "/images/proficiency-certificate.jpg",
+        "alt": "A 1932 university Certificate of Proficiency examination document photographed flat: printed headings, handwritten name and subjects, a red crest.",
+        "caption": "Every figure above traces to a page a publisher keeps — each source below carries the date this site last checked it."
+      }
     }
   ],
   "faq": [
     {
       "question": "Is this how the official bodies convert scores themselves?",
-      "answer": "The publishers publish concordance tables so that scores can be compared; reading them at band level is what they are for. This site adds nothing of its own — which is also why some scores are refused: where a table has no row, this site says so instead of estimating."
+      "answer": "No. The tables are reference material, not a service: none of the four bodies converts an applicant's score or publishes cross-test arithmetic — each pairs whole bands, and the institution that receives a score does the reading. This site follows the same reading; where a table has no row there is nothing to read, and the converter refuses rather than estimate."
     },
     {
       "question": "Why does the converter refuse some scores?",

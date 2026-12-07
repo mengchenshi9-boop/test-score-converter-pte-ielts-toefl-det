@@ -180,10 +180,17 @@ async function handleContact(request, env) {
       : "/contact/";
   try {
     await ensureTables(env);
-    await env.DB
-      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
-      .bind(messageId(), path, JSON.stringify({ name, email, message }), new Date().toISOString())
-      .run();
+    // P28: the contact page promises "kept 12 months, then deleted" — make the
+    // store keep that promise on every write (ISO stamps compare as strings,
+    // so a plain < works).
+    await env.DB.batch([
+      env.DB
+        .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+        .bind(messageId(), path, JSON.stringify({ name, email, message }), new Date().toISOString()),
+      env.DB
+        .prepare("DELETE FROM shipsite_contact_messages WHERE created_at < ?")
+        .bind(new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString()),
+    ]);
     return jsonResponse({ ok: true });
   } catch (error) {
     console.error("contact-store-failed:", error && typeof error === "object" && "message" in error ? error.message : error);

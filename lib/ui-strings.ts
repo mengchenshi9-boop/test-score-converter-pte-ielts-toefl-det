@@ -55,12 +55,16 @@ const primary = {
   slipRecheckNote:
     "Couldn't re-verify this one against the original this round. Treat it as indicative and confirm with your university.",
   slipPrivacy: "Runs in your browser: your score never leaves this page.",
+  slipDownload: "Download the result (.txt)",
+  slipDownloadSaved: "Saved — check your downloads",
 
   // Score converter — error states
   errFormat: "Type the score as a number, like 79.",
   errRange: "Enter a score between {min} and {max} — the range {name} reports.",
   errBelowTable:
     "{name} scores below {floor} have no published equivalent: the comparison table starts there. Ask your university which scores they accept.",
+  errGap:
+    "{name} {low}–{high} is banded score 3 on ETS's 2026 scale, and ETS's current comparisons give band 3 no IELTS row — there is nothing to read it against. Ask your university which scores they accept.",
 
   // Contact form
   formNameLabel: "Your name",
