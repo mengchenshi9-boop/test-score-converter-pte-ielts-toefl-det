@@ -86,6 +86,29 @@ export function httpsRedirectFor(requestUrl) {
   return url.toString();
 }
 
+// - A production request that does not arrive on the site's own canonical
+//   host (its workers.dev address, before the domain attaches and for anyone
+//   holding an old link after) is moved once, permanently, to the same path
+//   and query on NEXT_PUBLIC_SITE_URL, so search ranking and visitors gather
+//   on one origin. The preview never redirects, local hosts never redirect,
+//   and a request already on the canonical host (the www. variant included,
+//   which moves to the apex) passes through untouched.
+export function canonicalRedirectFor(requestUrl, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  let canonical;
+  try { canonical = new URL(String(env.NEXT_PUBLIC_SITE_URL ?? "")); } catch { return null; }
+  if (canonical.protocol !== "https:" || !canonical.hostname) return null;
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  const canonicalHost = canonical.hostname.toLowerCase();
+  if (host === canonicalHost) return null;
+  if (host === "localhost" || host.endsWith(".localhost") || /^[\d.]+$/.test(host) || host.startsWith("[")) return null;
+  url.protocol = "https:";
+  url.host = canonical.host;
+  return url.toString();
+}
+
 // - A page or crawler request is moved with 301. Any other method (a
 //   webhook or form POST sent to http) gets 308, because a 301 lets the
 //   client resend it as a GET without its body.
@@ -276,6 +299,8 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const canonicalUrl = canonicalRedirectFor(request.url, env);
+    if (canonicalUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname === "/api/contact") {
       return handleContact(request, env);
     }

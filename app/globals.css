@@ -244,6 +244,22 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
   .test-cards { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Source rows (how-conversions-work, TOEFL and DET pages): each item reads as
+   one scannable block in a card grid, never a packed wall of text. */
+.src-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.src-item { background: var(--surface); border-radius: 14px; padding: 16px 18px; }
+.src-item h3 { font-size: 16px; margin: 0 0 6px; }
+.src-item p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+@media (max-width: 900px) {
+  .src-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Worked-example aside on the tables page: a quiet card that sits in the
+   same 45–75-chars-per-line measure as the rest of the reading text. */
+.mini-slip { background: var(--surface); border-radius: 14px; padding: 16px 18px; max-width: 540px; margin-top: var(--space-3); }
+.mini-slip h3 { font-size: 16px; margin: 0 0 6px; }
+.mini-slip p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+
 /* FAQ, quiet. */
 dl.faq { display: grid; gap: var(--space-3); max-width: 660px; margin: 0; }
 dl.faq dt { font-weight: 600; font-size: 17px; }
@@ -620,10 +636,7 @@ section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
    doc-col bodies, ordered steps and FAQ answers included. The lede keeps its
    own wider measure via the .doc-col .lede override below. */
 .doc-col p, .order-steps li, .faq dd { max-width: 540px; }
-/* Guide lists: each item's title and body read as one tight block, not a
-   scattered stack (owner orq_r1gt5rpzlb: line spacing read at 3.3, asked ~2.2). */
-.src-item h3 { margin: 0 0 6px; }
-.src-item p { margin: 0; line-height: 1.55; }
+/* (src-item title/body rules now live with the .src-list block above.) */
 /* Comparison page cards and the footer's small print sit in the same
    45–75-chars-per-line measure as the rest of the reading text. */
 .test-cards p { max-width: 480px; }
