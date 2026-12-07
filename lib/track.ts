@@ -6,6 +6,17 @@
 
 export type EventProps = Record<string, string | number | boolean>;
 
+// The attempt id the plan's Events contract asks every task event to carry:
+// generated once per page load, held in memory only (never a cookie or
+// storage), so the dashboard can group a task_start with the task_complete /
+// task_error that ended it.
+let attempt: string | null = null;
+
+export function attemptId(): string {
+  if (attempt === null) attempt = crypto.randomUUID();
+  return attempt;
+}
+
 export function track(name: string, props: EventProps = {}): void {
   if (typeof window === "undefined") return;
   const path = window.location.pathname;

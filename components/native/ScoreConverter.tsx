@@ -32,7 +32,7 @@ import {
   type TestId,
 } from "@/lib/scores";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { track } from "@/lib/track";
+import { attemptId, track } from "@/lib/track";
 
 // The published-table read the owner timed at ~700 ms. The busy state spans
 // exactly this window; no added wait on top, and the answer lands as soon as
@@ -110,7 +110,14 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 4000);
-    track("result_download", { tool: "score-converter", from: r.source.id, to: r.target.id });
+    // Plan contract: a download or copy of the finished result is an "export",
+    // the same attempt_id the task events carry.
+    track("export", {
+      tool: "score-converter",
+      from: r.source.id,
+      to: r.target.id,
+      attempt_id: attemptId(),
+    });
     setSaved(true);
   }
 
@@ -264,6 +271,9 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   // edit an input), retry (they convert again) or leave (pagehide).
   type Job = { outcome: "ok" | "error"; reason: string; ms: number };
   const pendingJob = useRef<Job | null>(null);
+  // Starts on this page load: the first task_start is a fresh attempt, later
+  // ones carry retry: true (the plan's Events contract).
+  const starts = useRef(0);
 
   function emitJob(next: "adjust" | "retry" | "leave") {
     const job = pendingJob.current;
@@ -297,10 +307,18 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
     if (busy) return; // this press is already being answered
     setBusy(true);
     const { sourceTest: from, targetTest: to } = latest.current;
-    // The site's own events: one score_converter_start at the press, one
-    // score_converter_complete when the answer lands — the backend record of
-    // every visitor-driven conversion (props name the tool and the pair).
-    track("score_converter_start", { tool: "score-converter", from, to });
+    // The site's own events (plan contract): one task_start at the press,
+    // one task_complete when the answer lands — the backend record of every
+    // visitor-driven conversion (props name the tool, the pair and the
+    // attempt id; retry marks a convert-again on this page load).
+    track("task_start", {
+      tool: "score-converter",
+      from,
+      to,
+      attempt_id: attemptId(),
+      ...(starts.current > 0 ? { retry: true } : {}),
+    });
+    starts.current += 1;
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(() => {
       timerRef.current = null;
@@ -311,16 +329,22 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
       if (!r.ok) {
         // P27: a failed core action leaves a backend record too, with a short
         // reason code of the site's own — never the score itself.
-        track("task_error", { reason: failReason(r), from: cur.sourceTest, to: cur.targetTest });
+        track("task_error", {
+          reason: failReason(r),
+          from: cur.sourceTest,
+          to: cur.targetTest,
+          attempt_id: attemptId(),
+        });
         pendingJob.current = { outcome: "error", reason: failReason(r), ms: WORK_MS };
       } else {
         pendingJob.current = { outcome: "ok", reason: "converted", ms: WORK_MS };
       }
-      track("score_converter_complete", {
+      track("task_complete", {
         tool: "score-converter",
         from: cur.sourceTest,
         to: cur.targetTest,
         ok: r.ok,
+        attempt_id: attemptId(),
       });
     }, WORK_MS);
   }
