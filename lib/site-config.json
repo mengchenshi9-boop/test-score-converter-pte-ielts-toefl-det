@@ -267,6 +267,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/pte-ielts-concordance/",
+      "contentKey": "pte-ielts-concordance",
+      "role": "tool_adjacent",
+      "title": "PTE to IELTS Concordance – Official Table, Source & Date",
+      "description": "The official Pearson PTE Academic to IELTS concordance table in full, with the source named, the date checked, and how to read it correctly.",
+      "index": true,
+      "navLabel": "PTE–IELTS concordance",
+      "lastModified": "2026-12-07",
+      "canonical": "/pte-ielts-concordance/"
     }
   ],
   "nav": [
@@ -281,6 +292,10 @@
     {
       "label": "Conversion tables",
       "href": "/bands/"
+    },
+    {
+      "label": "PTE–IELTS concordance",
+      "href": "/pte-ielts-concordance/"
     }
   ],
   "navGroups": [],

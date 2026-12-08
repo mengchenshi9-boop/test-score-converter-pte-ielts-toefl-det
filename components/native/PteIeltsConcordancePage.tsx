@@ -1,0 +1,169 @@
+// PTE–IELTS concordance (tool_adjacent): Pearson's official PTE Academic →
+// IELTS table in full, the direction the searcher for "pte ielts concordance"
+// asks for. The table renders live from lib/scores — the same July 2025 rows
+// the converter reads — with the range on the left and the IELTS band it
+// concords to on the right. The working tool is the site's own converter,
+// whose defaults are already PTE in, IELTS band out.
+import { BANDS, CHECKED_ON, SCALES } from "@/lib/scores";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import ScoreConverter from "./ScoreConverter";
+import { renderRich } from "./rich";
+import type { NativeRouteProps } from "./registry";
+
+type Item = { title: string; body: string };
+type Section = {
+  id: string;
+  title?: string;
+  body?: string;
+  items?: Item[];
+};
+
+// The concordance itself, read in the page's direction: a PTE range on the
+// left, the IELTS band Pearson concords it to on the right. Same rows, same
+// source and check date as the converter's answer slip.
+function PteConcordanceTable() {
+  const scale = SCALES.pte;
+  const rows = BANDS.pte;
+  return (
+    <div className="table-card">
+      <table className="data">
+        <caption>
+          PTE Academic score and IELTS band —{" "}
+          <a href={scale.sourceUrl} target="_blank" rel="noreferrer">
+            {scale.sourceLinkLabel}
+          </a>
+          {", "}
+          <time dateTime={CHECKED_ON}>checked {CHECKED_ON}</time>.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">PTE Academic score </th>
+            <th scope="col">IELTS band </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.band}>
+              <th scope="row" data-label="PTE Academic score">
+                {row.low === row.high ? `${row.low}` : `${row.low}–${row.high}`}{" "}
+              </th>
+              <td data-label="IELTS band">{row.display ?? row.band.toFixed(1)}{" "}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function paragraphs(text: string): string[] {
+  return text.split("\n\n");
+}
+
+function PteSection({ section }: { section: Section }) {
+  if (section.id === "the-official-table") {
+    const paras = paragraphs(section.body ?? "");
+    return (
+      <section className="band" id={section.id}>
+        <div className="container">
+          <h2>{section.title}{" "}</h2>
+          <div className="table-split">
+            <p className="section-intro">{renderRich(paras[0] ?? "")}{" "}</p>
+            <PteConcordanceTable />
+          </div>
+          {paras.slice(1).map((para) => (
+            <p key={para.slice(0, 24)}>{renderRich(para)}{" "}</p>
+          ))}
+        </div>
+      </section>
+    );
+  }
+  if (section.id === "converter") {
+    return (
+      <section className="band" id={section.id}>
+        <div className="container">
+          <h2>{section.title}{" "}</h2>
+          <p className="section-intro">{renderRich(section.body ?? "")}{" "}</p>
+          <ScoreConverter t={uiStringsFor("en")} />
+          <ul className="src-list">
+            {(section.items ?? []).map((item) => (
+              <li key={item.title} className="src-item">
+                <h3>{item.title}{" "}</h3>
+                <p>{renderRich(item.body)}{" "}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    );
+  }
+  return (
+    <section className="band" id={section.id}>
+      <div className="container">
+        <div className="doc-col">
+          <h2>{section.title}{" "}</h2>
+          {paragraphs(section.body ?? "").map((para) => (
+            <p key={para.slice(0, 24)}>{renderRich(para)}{" "}</p>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function PteIeltsConcordancePage({ content, config }: NativeRouteProps) {
+  const sections = content.sections as unknown as Section[];
+  const ctas = content.ctas ?? [];
+  const primary = ctas.find((cta) => cta.primary) ?? null;
+  const quiet = ctas.filter((cta) => !cta.primary);
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main">
+        <article>
+          <div className="stage stage-slim">
+            <div className="container">
+              <div className="doc-col doc-left">
+                <h1>{content.h1}{" "}</h1>
+                <p className="lede">{renderRich(content.heroText)}{" "}</p>
+                <div className="section-actions">
+                  {primary ? (
+                    <a className="btn-primary" href={primary.href}>
+                      {primary.label}
+                    </a>
+                  ) : null}
+                  {quiet.map((cta) => (
+                    <a key={cta.href} className="quiet-link" href={cta.href}>
+                      {cta.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {sections.map((section) => (
+            <PteSection key={section.id} section={section} />
+          ))}
+
+          {content.faq?.length ? (
+            <section className="band" id="faq">
+              <div className="container">
+                <dl className="faq">
+                  {content.faq.map((entry) => (
+                    <div key={entry.question}>
+                      <dt>{entry.question}{" "}</dt>
+                      <dd>{renderRich(entry.answer)}{" "}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </section>
+          ) : null}
+        </article>
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

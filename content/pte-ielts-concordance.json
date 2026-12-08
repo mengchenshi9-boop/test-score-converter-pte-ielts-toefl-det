@@ -1,0 +1,55 @@
+{
+  "title": "PTE to IELTS Concordance – Official Table, Source & Date",
+  "description": "The official Pearson PTE Academic to IELTS concordance table in full, with the source named, the date checked, and how to read it correctly.",
+  "h1": "PTE to IELTS Concordance: The Official Pearson Table",
+  "heroText": "A concordance is the score correspondence a test owner publishes between its own test and another — here, Pearson's official mapping between PTE Academic scores on the 10–90 scale and IELTS bands on the 0–9 scale. It is not a guess, a forum estimate or an agency's rule of thumb. This page gives the full official table with the source named and the date we checked it, explains how reading the concordance differs from converting a single score, and then hands you to the converter below for your own number.",
+  "ctas": [
+    {
+      "label": "All four tests' band tables",
+      "href": "/bands/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-concordance-means",
+      "title": "What a concordance actually is",
+      "body": "When two tests score on different scales, someone has to say which score on one means the same level of English as which band on the other. That statement is a concordance. Pearson produced its PTE Academic–IELTS concordance by studying how the two tests' scores align, and published the resulting table as the official correspondence between the two. That makes it a different kind of object from the conversion charts scattered across study-abroad blogs: those are someone's interpretation, while a concordance is the test owner's own answer, and it is the table institutions and admissions staff are referring to when they talk about 'the official comparison'."
+    },
+    {
+      "id": "the-official-table",
+      "title": "The official Pearson concordance table",
+      "body": "The table below is the concordance Pearson published in its July 2025 report, taken from [pearsonpte.com](https://www.pearsonpte.com/). We last checked it against that source on 29 November 2026. Read a PTE score range on the left to find the IELTS band it concords to on the right.\n\nOne part of the table deserves a note before you scan it: Pearson's study concords PTE scores from 24 upward. Below 24, no IELTS equivalence is defined — not because the level is untested, but because the concordance does not extend that far down. A PTE score in that range simply has no official IELTS reading."
+    },
+    {
+      "id": "concordance-vs-conversion",
+      "title": "Reading the concordance vs converting one score",
+      "body": "The concordance and a conversion answer different questions with the same underlying table.\n\nThe concordance is the whole-range statement: it maps every band on one scale to its range on the other, and you read it when you need the correspondence as a rule — checking whether a PTE 65 'counts as' an IELTS 7.0, comparing two requirement lists written on different scales, or setting an expectation before results arrive.\n\nA conversion is the single-score act: you have one PTE result on your score report and you want its IELTS reading right now, for one form.\n\nWhich one an application form wants is usually obvious from its wording. If the form asks 'what is the IELTS equivalent of your PTE score?', it wants a converted figure — read your row off the table above. If it asks whether you meet 'IELTS 7.0 or equivalent', it wants you to check the concordance row for band 7.0 — 63–70. And if the institution publishes its own minimum PTE score directly, that stated requirement governs your application: institutions are free to set their own PTE cutoffs, and theirs outrank the concordance in their own forms."
+    },
+    {
+      "id": "how-this-page-fits",
+      "title": "This page, the band tables and the converter",
+      "body": "This site carries three overlapping things, and it helps to know which one you are on. The [band tables for all four tests](/bands/) are the reference hub: PTE, IELTS, TOEFL and the Duolingo English Test side by side, plus CEFR levels. The converter on the [home page](/) takes a score in any direction among the four tests and returns the equivalent with its source and check date attached. This page is narrower and deeper on purpose: it is the PTE–IELTS concordance itself — the one official table, its provenance, and how to read it — for the visitor who searched for that word. If you want to know why two tests on different scales can be linked at all, and what a concordance table is statistically doing, [how conversions work](/how-conversions-work/) covers that."
+    },
+    {
+      "id": "converter",
+      "title": "Convert your own score",
+      "body": "The converter below runs on the same engine as the rest of the site, pointed at the PTE–IELTS table you have just read. Enter your PTE score and it returns the IELTS band with the source and check date shown beside the result — the same figures as the table above, applied to your number.",
+      "items": [
+        {
+          "title": "Ready when you are",
+          "body": "Type your PTE score into the converter on this page to convert it to an IELTS band now."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the Pearson concordance a joint agreement with IELTS?",
+      "answer": "No. The concordance is published by Pearson alone, from its own comparison study, as the official statement of how PTE Academic scores correspond to IELTS bands. IELTS's co-owners do not publish the table themselves. That is why some institutions quote it and others set their own minimum scores on each test instead — both practices are common, and the institution's own published requirement is the one that governs your application."
+    },
+    {
+      "question": "What if Pearson publishes a newer concordance?",
+      "answer": "The July 2025 table is the version currently published at pearsonpte.com as of the check date shown above the table. If Pearson replaces it, the figures here would be out of date — which is why every number on this site carries a named source and a check date: you can see exactly how fresh the table you are relying on is, and the converter reads from the same checked dataset."
+    }
+  ]
+}
