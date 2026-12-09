@@ -32,7 +32,7 @@ import {
   type TestId,
 } from "@/lib/scores";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { track } from "@/lib/track";
+import { track, trackWait } from "@/lib/track";
 
 // The published-table read the owner timed at ~700 ms. The busy state spans
 // exactly this window; no added wait on top, and the answer lands as soon as
@@ -91,7 +91,7 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
   // travels, the score never does (props name the pair, not the number).
   const [saved, setSaved] = useState(false);
 
-  function downloadResult() {
+  async function downloadResult() {
     const lines = [
       "Score conversion — " + r.source.name + " to " + r.target.name,
       "Entered score: " + fmtValue(r.sourceValue, r.source.decimals) + " (" + r.source.name + ")",
@@ -103,6 +103,16 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
     ];
     const blob = new Blob([lines.join("\n") + "\n"], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
+    // Report and let the POST land before the click: the download can hand
+    // the page over the instant it starts, and an event merely queued then
+    // races the unload and loses (QA saw result_download go missing that
+    // way twice). trackWait keeps the page here until the request is sent
+    // (keepalive), at most 1.5s, so an offline visitor still gets the file.
+    await trackWait("result_download", {
+      tool: "score-converter",
+      from: r.source.id,
+      to: r.target.id,
+    });
     const link = document.createElement("a");
     link.href = url;
     link.download = "conversion-" + r.source.id + "-to-" + r.target.id + ".txt";
@@ -110,7 +120,6 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 4000);
-    track("result_download", { tool: "score-converter", from: r.source.id, to: r.target.id });
     setSaved(true);
   }
 

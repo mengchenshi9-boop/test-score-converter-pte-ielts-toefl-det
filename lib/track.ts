@@ -16,20 +16,60 @@ export function track(name: string, props: EventProps = {}): void {
   w.__shipsiteEvents.push({ name, path, at: new Date().toISOString() });
   try {
     const body = JSON.stringify({ name, path, props });
+    let queued = false;
     if (navigator.sendBeacon) {
-      navigator.sendBeacon(
+      // sendBeacon can refuse to queue (e.g. the page is mid-unload after a
+      // download click) — it reports that in its return value.
+      queued = navigator.sendBeacon(
         "/api/_site/events",
         new Blob([body], { type: "application/json" }),
       );
-    } else {
+    }
+    if (!queued) {
       void fetch("/api/_site/events", {
         method: "POST",
         body,
         headers: { "content-type": "application/json" },
         keepalive: true,
-      });
+      }).catch(() => {});
     }
   } catch {
     // Reporting must never break the page.
   }
+}
+
+// For the events that must survive what happens the instant after them — the
+// download click that can hand the page over while a beacon is still in
+// flight. It records like track() but the caller can await it: the promise
+// settles when the POST has been sent (keepalive, so it outlives the page),
+// or after ms, so an offline visitor still gets their file.
+export async function trackWait(
+  name: string,
+  props: EventProps = {},
+  ms = 1500,
+): Promise<void> {
+  if (typeof window === "undefined") return;
+  const path = window.location.pathname;
+  const w = window as typeof window & {
+    __shipsiteEvents?: Array<{ name: string; path: string; at: string }>;
+  };
+  w.__shipsiteEvents = w.__shipsiteEvents ?? [];
+  w.__shipsiteEvents.push({ name, path, at: new Date().toISOString() });
+  const body = JSON.stringify({ name, path, props });
+  const sent = new Promise<void>((resolve) => {
+    try {
+      fetch("/api/_site/events", {
+        method: "POST",
+        body,
+        headers: { "content-type": "application/json" },
+        keepalive: true,
+      }).then(
+        () => resolve(),
+        () => resolve(),
+      );
+    } catch {
+      resolve();
+    }
+  });
+  await Promise.race([sent, new Promise<void>((r) => setTimeout(r, ms))]);
 }
