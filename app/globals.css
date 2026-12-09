@@ -605,7 +605,9 @@ button.primary:active:not(:disabled) { background: #c88c10; transform: translate
 .slip-download { font: inherit; cursor: pointer; }
 /* A photo of its own for the sources band and the questions band. */
 .src-col figure.photo { margin: var(--space-3) 0 0; }
-.tone-deep figure.photo img { aspect-ratio: 4 / 3; }
+/* Page-length fix (route-1:page-length): the sources band's second photo
+   runs widescreen so the band stays one screen deep. */
+.tone-deep figure.photo img { aspect-ratio: 16 / 9; }
 section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
 /* The one full-width banner (orq_r1js3mcl12): the closing photo runs edge
    to edge in normal flow and the closing line sits below it in the
@@ -620,7 +622,7 @@ section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
 }
 .banner-close figure.photo img {
   width: 100%;
-  height: clamp(240px, 30vw, 420px);
+  height: clamp(200px, 21vw, 300px);
   object-fit: cover;
 }
 .banner-close figure.photo::after { content: none; }

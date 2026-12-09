@@ -33,34 +33,6 @@ function sourceParas(section: Section, start: number): ReactNode[] {
 }
 
 function HomeSection({ section, actions }: { section: Section; actions?: ReactNode }) {
-  if (section.id === "how-to-use") {
-    return (
-      <section className="band" id={section.id}>
-        <div className="container split">
-          <div>
-            <h2>{section.title}{" "}</h2>
-            <p>{renderRich(section.body)}{" "}</p>
-            <ol className="steps">
-              {(section.steps ?? []).map((step) => (
-                <li key={step.title}>
-                  <div>
-                    <strong>{step.title}{" "}</strong>
-                    <p>{renderRich(step.body)}{" "}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <Photo
-            eager
-            src="/images/how-to-use-phone.png"
-            alt="A person seen from behind at a wooden table, holding a smartphone; books and a notebook lie beside it."
-            caption="One hand, one phone: the same conversion works between two stops on a commute."
-          />
-        </div>
-      </section>
-    );
-  }
   if (section.id === "data-sources") {
     return (
       <section className="band tone-deep" id={section.id}>
