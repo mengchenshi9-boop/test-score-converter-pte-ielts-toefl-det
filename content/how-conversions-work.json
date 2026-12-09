@@ -19,7 +19,7 @@
     {
       "id": "published-tables",
       "title": "The rule: every number is read off a published table",
-      "body": "Publishers publish concordance tables precisely so scores can be compared across tests. This site reads them and adds nothing: two reads do the whole job, and both go through the IELTS band.",
+      "body": "Publishers publish concordance tables precisely so scores can be compared across tests. This site reads them and adds nothing: two reads do the whole job, and both go through the IELTS band. For the PTE–IELTS pairing in particular, the [official Pearson concordance table](/pte-ielts-concordance/) is on its own page.",
       "steps": [
         {
           "title": "Find the published band",
