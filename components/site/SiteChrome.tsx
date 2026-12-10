@@ -109,7 +109,7 @@ export function SiteHeader({ config, currentPath }: ChromeProps) {
 
 export function SiteFooter({ config }: ChromeProps) {
   return (
-    <footer className="site foot">
+    <footer className="site foot" id="footer">
       <div className="container">
         <div className="cols">
           <div className="foot-brand">

@@ -73,6 +73,10 @@
 }
 .skip:focus-visible { transform: translateY(0); }
 
+/* A landed anchor clears the sticky chrome header (P25: an in-page link must
+   visibly reach its target): every id stops below the bar, never under it. */
+[id] { scroll-margin-top: 96px; }
+
 /* Header: brand left, links grouped close, main action far right. The bar
    itself is chrome — header.site (the recipe) paints it a tone deeper than
    the page ground and sticks it to the top while the page scrolls. */
