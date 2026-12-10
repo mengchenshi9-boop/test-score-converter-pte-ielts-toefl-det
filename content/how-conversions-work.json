@@ -38,7 +38,7 @@
     {
       "id": "why-bands",
       "title": "Why answers land on band boundaries",
-      "body": "The tests score at different granularities — IELTS in half bands, PTE Academic in whole points, the Duolingo English Test in fives, and TOEFL iBT in whole points on its printed scale. A conversion can only be as fine as its table: the honest answer is a band's range, not a decimal that pretends to be exact. When your input sits between the steps a real score takes, the converter snaps it to the nearest real step and says so on the slip.",
+      "body": "The tests score at different granularities — IELTS in half bands, PTE Academic in whole points, the Duolingo English Test in fives, and TOEFL iBT in whole points on its printed scale. A conversion can only be as fine as its table: the honest answer is a band's range, not a decimal that pretends to be exact. When your input sits between the steps a real score takes, the converter snaps it to the nearest real step and says so on the slip. The [full conversion tables](/bands/) list every row, each with its publisher and check date.",
       "photo": {
         "src": "/images/dictionary-entry-closeup.jpg",
         "alt": "Macro of an English dictionary page with one highlighted entry; the surrounding definitions fall out of focus.",

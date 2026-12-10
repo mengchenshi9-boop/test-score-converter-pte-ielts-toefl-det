@@ -38,6 +38,10 @@
   ],
   "faq": [
     {
+      "question": "What PTE score is IELTS 6.5?",
+      "answer": "Converting IELTS 6.5 to PTE Academic, Pearson's July 2025 concordance table gives 55–62. The converter on the [home page](/) answers the conservative low end of that range, 55. The neighbouring rows read IELTS 6.0 as PTE 47–54 and IELTS 7.0 as PTE 63–70 — the tables above list every band with its source and check date."
+    },
+    {
       "question": "Which number should I check a minimum against?",
       "answer": "The low end of the band's range — it is what the converter answers with. A minimum requirement has to clear the whole published range, and the low end is the side a \"no\" comes from."
     },
