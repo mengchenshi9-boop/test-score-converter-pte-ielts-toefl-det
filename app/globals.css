@@ -375,6 +375,9 @@ dl.faq dd { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 
    below the result slip after a press has converted, in the slip's own muted
    voice — never a popup, never in place of the slip. */
 .bookmark-note { font-size: 13px; color: var(--slip-muted); margin: 14px 0 0; }
+/* The trust line (conversion check step 6): the offer's own free terms and
+   the real 7-day count, in the tool's muted voice under the answer slot. */
+.tool-trust { font-size: 13px; color: var(--slip-muted); margin: 12px 0 0; }
 .err { color: #8f2f2c; font-weight: 600; font-size: 16px; margin: 0; }
 
 /* The slip's arrival. */

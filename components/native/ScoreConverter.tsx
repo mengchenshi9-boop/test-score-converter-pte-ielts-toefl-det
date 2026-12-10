@@ -262,6 +262,10 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   // line below the result slip, shown only once a press has converted —
   // never on the idle screen, never on a failure, never instead of the slip.
   const [hasConverted, setHasConverted] = useState(false);
+  // The trust line's real count (orq_rdaka5a1ji): fetched once on mount from
+  // the site's own events log. A missed or failed read simply leaves the
+  // count out — the number shown is the recorded one or none at all.
+  const [results7d, setResults7d] = useState<number | null>(null);
   const scoreRef = useRef<HTMLInputElement>(null);
   const timerRef = useRef<number | null>(null);
   // The delayed read takes the inputs as they are when the window closes, so
@@ -401,6 +405,29 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
     return () => window.removeEventListener("pagehide", onHide);
   }, []);
 
+  // The trust line's count, read once from the site's own stats endpoint.
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/_site/stats")
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (data: unknown) => {
+          if (
+            alive &&
+            data &&
+            typeof data === "object" &&
+            typeof (data as { results7d?: unknown }).results7d === "number"
+          ) {
+            setResults7d((data as { results7d: number }).results7d);
+          }
+        },
+        () => {},
+      );
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   // No dangling window when the page goes away.
   useEffect(
     () => () => {
@@ -485,6 +512,15 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
           <FailView f={answer.r} t={t} />
         )}
       </div>
+      {/* Trust line beside the offer (orq_rdaka5a1ji): the free terms with
+          their refund-and-cancel answer, plus the real result count when the
+          site's own events log has answered — never an invented number. */}
+      <p className="tool-trust">
+        {t.trustFree}
+        {results7d !== null
+          ? " " + formatMessage(t.trustResults7d, { count: results7d })
+          : ""}
+      </p>
       {/* Collapsed by default (orq_rcd918w92r): before the visitor types, the
           first screen carries only the score input and the primary button. */}
       <details className="tool-more">
