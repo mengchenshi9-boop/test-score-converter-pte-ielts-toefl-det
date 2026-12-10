@@ -273,6 +273,13 @@ async function handleEvents(request, env) {
   const path = String(record.path ?? "/").slice(0, 256);
   const props = record.props;
   if (!EVENT_NAME.test(name)) return jsonResponse({ ok: false, error: "bad_name" }, 400);
+  // The events log measures the free tool only. Purchase, refund and
+  // checkout events are the payment platform's and the Worker's own to
+  // write; a client-pushed one would fabricate exactly the record the
+  // trust copy must never invent (and the events contract refuses them).
+  if (/^(purchase|refund|checkout_)/.test(name)) {
+    return jsonResponse({ ok: false, error: "forbidden_name" }, 400);
+  }
   if (!path.startsWith("/")) return jsonResponse({ ok: false, error: "bad_path" }, 400);
   if (typeof props !== "object" || props === null || Array.isArray(props)) {
     return jsonResponse({ ok: false, error: "bad_props" }, 400);
@@ -297,6 +304,34 @@ async function handleEvents(request, env) {
   }
 }
 
+// ---- GET /api/_site/stats: the trust line's real counts ---------------------
+// The only source is the events log itself — the numbers the site shows are
+// the ones it recorded, never invented. Two counts, seven days back.
+async function handleStats(request, env) {
+  if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
+  if (!env.DB) return jsonResponse({ ok: false, error: "storage_missing" }, 503);
+  try {
+    await ensureTables(env);
+    const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const uses = await env.DB
+      .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_start' AND occurred_at >= ?")
+      .bind(since)
+      .first();
+    const results = await env.DB
+      .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at >= ?")
+      .bind(since)
+      .first();
+    return jsonResponse({
+      ok: true,
+      uses7d: uses ? Number(uses.n) : 0,
+      results7d: results ? Number(results.n) : 0,
+    });
+  } catch (error) {
+    console.error("stats-failed:", error && typeof error === "object" && "message" in error ? error.message : error);
+    return jsonResponse({ ok: false, error: "stats_failed" }, 500);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -308,6 +343,9 @@ export default {
     }
     if (new URL(request.url).pathname === "/api/_site/events") {
       return handleEvents(request, env);
+    }
+    if (new URL(request.url).pathname === "/api/_site/stats") {
+      return handleStats(request, env);
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

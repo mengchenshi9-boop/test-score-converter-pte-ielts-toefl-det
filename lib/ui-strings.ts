@@ -60,6 +60,13 @@ const primary = {
   slipBookmark:
     "Useful? Bookmark this converter — your next score converts in one click.",
 
+  // Trust line beside the offer (conversion check step 6): the honest
+  // refund-and-cancel answer and the real result count from the events log.
+  // Nothing invented — no reviews, no user totals, no promises.
+  trustFree:
+    "Free to use — no card is ever taken, so there is nothing to cancel and nothing to refund.",
+  trustResults7d: "Scores converted here in the last 7 days: {count}.",
+
   // Score converter — error states
   errFormat: "Type the score as a number, like 79.",
   errRange: "Enter a score between {min} and {max} — the range {name} reports.",
