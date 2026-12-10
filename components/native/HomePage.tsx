@@ -164,7 +164,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <div className="stage">
+        <div className="stage" id="stage">
           <div className="container">
             <div className="stage-grid">
               <div className="stage-main">
