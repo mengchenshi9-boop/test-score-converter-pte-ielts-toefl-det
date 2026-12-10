@@ -168,6 +168,12 @@
 }
 
 /* Sections. */
+/* One spacing token for every pair of same-level sections (route-1
+   reading-rhythm): the recipe's space-5 ran a 152px median with a 332px
+   outlier; space-4 spaces every band alike and keeps the page's depth down
+   on the home (route-1 page-length). body raises the specificity over the
+   recipe sheet, which loads after this file. */
+body section.band { padding-block: var(--space-4); }
 .band h2 { margin-bottom: var(--space-3); }
 .tone-deep { background: #0e2e36; }
 .split-58 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-4); align-items: start; }
@@ -433,6 +439,12 @@ ul.test-cards { grid-template-columns: minmax(0, 1fr); }
 ol.order-steps { display: block; list-style: decimal; }
 .order-steps li { margin-bottom: 10px; }
 .order-steps li:last-child { margin-bottom: 0; }
+/* Wide split sections set the numbered steps in two columns: full-width
+   items read as a wall and run the band deep (route-1 page-length). */
+@media (min-width: 901px) {
+  .split-73 ol.order-steps { columns: 2; column-gap: var(--space-4); }
+  .split-73 ol.order-steps li { break-inside: avoid; }
+}
 /* The photo under the contact guidance touched the item text above it. */
 .contact-help figure.photo { margin: 0 0 var(--space-3); }
 /* Prose links should be findable as links at a glance. */
@@ -626,7 +638,7 @@ section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
 }
 .banner-close figure.photo img {
   width: 100%;
-  height: clamp(200px, 21vw, 300px);
+  height: clamp(170px, 15vw, 216px);
   object-fit: cover;
 }
 .banner-close figure.photo::after { content: none; }
