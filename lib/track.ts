@@ -73,3 +73,24 @@ export async function trackWait(
   });
   await Promise.race([sent, new Promise<void>((r) => setTimeout(r, ms))]);
 }
+
+// One attempt id per page load, kept in memory only (never persisted, never
+// sent anywhere else): the task events of one conversion attempt —
+// task_start, task_complete, export, task_error — all carry it, so the
+// backend can group one visitor's attempt without ever seeing the score.
+let attempt = "";
+export function attemptId(): string {
+  if (typeof window === "undefined") return "";
+  if (attempt.length === 0) {
+    const c = globalThis.crypto;
+    attempt =
+      c && typeof c.randomUUID === "function"
+        ? c.randomUUID()
+        : Array.from({ length: 2 }, () =>
+            Math.floor(Math.random() * 0xffffffff)
+              .toString(16)
+              .padStart(8, "0"),
+          ).join("");
+  }
+  return attempt;
+}
