@@ -32,7 +32,7 @@ import {
   type TestId,
 } from "@/lib/scores";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { track, trackWait } from "@/lib/track";
+import { attemptId, track, trackWait } from "@/lib/track";
 
 // The published-table read the owner timed at ~700 ms. The busy state spans
 // exactly this window; no added wait on top, and the answer lands as soon as
@@ -103,15 +103,16 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
     ];
     const blob = new Blob([lines.join("\n") + "\n"], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
-    // Report and let the POST land before the click: the download can hand
-    // the page over the instant it starts, and an event merely queued then
-    // races the unload and loses (QA saw result_download go missing that
-    // way twice). trackWait keeps the page here until the request is sent
-    // (keepalive), at most 1.5s, so an offline visitor still gets the file.
-    await trackWait("result_download", {
+    // Report the export and let the POST land before the click: the download
+    // can hand the page over the instant it starts, and an event merely
+    // queued then races the unload and loses (QA saw an export go missing
+    // that way twice). trackWait keeps the page here until the request is
+    // sent (keepalive), at most 1.5s, so an offline visitor still gets the
+    // file.
+    await trackWait("export", {
       tool: "score-converter",
-      from: r.source.id,
-      to: r.target.id,
+      direction: r.source.id + "_" + r.target.id,
+      attempt_id: attemptId(),
     });
     const link = document.createElement("a");
     link.href = url;
@@ -267,6 +268,9 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
   // a quick change mid-read is answered, never overwritten by an older press.
   const latest = useRef({ sourceTest, score, targetTest });
   latest.current = { sourceTest, score, targetTest };
+  // task_start names the attempt's first start only; a later start in the
+  // same page load carries retry:true (the events contract).
+  const startedRef = useRef(false);
 
   const typed = score.trim().length > 0;
   const state: "idle" | "busy" | "success" | "error" =
@@ -310,10 +314,19 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
     if (busy) return; // this press is already being answered
     setBusy(true);
     const { sourceTest: from, targetTest: to } = latest.current;
-    // The site's own events: one score_converter_start at the press, one
-    // score_converter_complete when the answer lands — the backend record of
-    // every visitor-driven conversion (props name the tool and the pair).
-    track("score_converter_start", { tool: "score-converter", from, to });
+    // The site's own events: one task_start at the press (a later start in
+    // this attempt carries retry:true), one task_complete when the answer
+    // lands — the backend record of every visitor-driven conversion (props
+    // name the tool, the pair and the attempt, never the score).
+    track("task_start", {
+      tool: "score-converter",
+      from_test: from,
+      to_test: to,
+      direction: from + "_" + to,
+      attempt_id: attemptId(),
+      ...(startedRef.current ? { retry: true } : {}),
+    });
+    startedRef.current = true;
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(() => {
       timerRef.current = null;
@@ -323,19 +336,30 @@ export default function ScoreConverter({ t }: { t: UiStrings }) {
       setBusy(false);
       if (!r.ok) {
         // P27: a failed core action leaves a backend record too, with a short
-        // reason code of the site's own — never the score itself.
-        track("task_error", { reason: failReason(r), from: cur.sourceTest, to: cur.targetTest });
+        // reason code of the site's own — never the score itself. A failed
+        // attempt ends in task_error, not task_complete.
+        track("task_error", {
+          reason: failReason(r),
+          from_test: cur.sourceTest,
+          to_test: cur.targetTest,
+          direction: cur.sourceTest + "_" + cur.targetTest,
+          attempt_id: attemptId(),
+        });
         pendingJob.current = { outcome: "error", reason: failReason(r), ms: WORK_MS };
       } else {
         pendingJob.current = { outcome: "ok", reason: "converted", ms: WORK_MS };
         setHasConverted(true);
+        // The answer has landed: the task's backend record, carrying the same
+        // attempt_id its task_start did.
+        track("task_complete", {
+          tool: "score-converter",
+          from_test: cur.sourceTest,
+          to_test: cur.targetTest,
+          direction: cur.sourceTest + "_" + cur.targetTest,
+          has_source: true,
+          attempt_id: attemptId(),
+        });
       }
-      track("score_converter_complete", {
-        tool: "score-converter",
-        from: cur.sourceTest,
-        to: cur.targetTest,
-        ok: r.ok,
-      });
     }, WORK_MS);
   }
 

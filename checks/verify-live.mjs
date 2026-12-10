@@ -136,7 +136,7 @@ assert(!!srcHref, "result names its official source", String(srcHref).slice(0, 6
 // The slip's own download (owner request orq_ro4eshmkul, owner principle
 // P27): a finished conversion can be saved as a file, and the download is a
 // key visitor action that must leave a record in the backend — the click
-// posts result_download to /api/_site/events and the browser receives the
+// posts export to /api/_site/events and the browser receives the
 // .txt file. Both waits are registered before the click.
 const dlEvent = page
   .waitForResponse((r) => r.url().includes("/api/_site/events") && r.request().method() === "POST", { timeout: 10000 })

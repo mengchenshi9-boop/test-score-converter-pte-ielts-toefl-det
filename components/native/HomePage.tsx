@@ -62,6 +62,34 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
       </section>
     );
   }
+  if (section.id === "how-to-use") {
+    // The four frozen steps, as the one ordered list the steps' own rhythm
+    // uses (ol.order-steps); the phone photo the drawing pairs with this
+    // section keeps the column's right half real.
+    return (
+      <section className="band" id={section.id}>
+        <div className="container split-73">
+          <div>
+            <h2>{section.title}{" "}</h2>
+            <p>{renderRich(section.body)}{" "}</p>
+            <ol className="order-steps">
+              {(section.steps ?? []).map((step) => (
+                <li key={step.title}>
+                  <strong>{step.title}{" "}</strong>
+                  <span>{renderRich(step.body)}{" "}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <Photo
+            src="/images/how-to-use-phone.png"
+            alt="A phone held in one hand shows a score result; a printed score report and a pen lie on the desk beside it."
+            caption="Four inputs, one answer: the equivalent score, its table and its check date, on the screen you already carry."
+          />
+        </div>
+      </section>
+    );
+  }
   if (section.id === "compare-link") {
     // The exit to the comparison page, with the four scales at a glance so the
     // column carries real content beside its photo.

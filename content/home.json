@@ -17,6 +17,29 @@
   ],
   "sections": [
     {
+      "id": "how-to-use",
+      "title": "How to use it",
+      "body": "The whole job is a few inputs and one answer.",
+      "steps": [
+        {
+          "title": "Pick your test",
+          "body": "Choose which of the four scales your score is on: PTE Academic, IELTS, TOEFL iBT or the Duolingo English Test."
+        },
+        {
+          "title": "Enter your score",
+          "body": "Type the overall score from your results, in that test's own range."
+        },
+        {
+          "title": "Choose the target scale",
+          "body": "Pick the test your institution asks for, in either direction."
+        },
+        {
+          "title": "Read the equivalent",
+          "body": "You get the equivalent score, the official table it comes from, and the date that table was last checked."
+        }
+      ]
+    },
+    {
       "id": "data-sources",
       "title": "Where the numbers come from",
       "body": "Every conversion is read off the test publishers' own concordance tables — the published comparisons that map one test's scale onto another's.\n\nInstitutions set their own minimum scores, so treat every equivalent as indicative and confirm it with the place you are applying to.\n\nWhen the publishers update a table, the check date shown with every result moves with it.\n\nThis site is independent and not affiliated with Pearson, IELTS, ETS or Duolingo — see our [Terms of Use](/terms/).",
