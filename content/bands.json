@@ -1,6 +1,6 @@
 {
-  "title": "Score Conversion Tables for PTE, IELTS, TOEFL & DET",
-  "description": "Every published conversion row the converter reads — IELTS bands against PTE, TOEFL iBT and Duolingo scores, with sources and check dates.",
+  "title": "PTE to IELTS Conversion Table (TOEFL & Duolingo too)",
+  "description": "Every published PTE–IELTS row, plus TOEFL iBT and Duolingo equivalents, with sources and check dates. What IELTS 6.5, 6.0 or 7.0 means in PTE terms.",
   "h1": "Score conversion tables",
   "heroText": "The complete published tables this site converts with, read off the publishers' own concordance material. Each one carries its source and the date it was last checked, and the converter on the home page reads these same rows.",
   "ctas": [
@@ -34,6 +34,36 @@
       "id": "toefl-table",
       "title": "IELTS and TOEFL iBT (pre-2026 scale)",
       "body": "TOEFL iBT left the 0–120 scale on 21 January 2026 and now scores 1–6 in half-point steps; during a two-year transition, score reports still print the comparable 0–120 value. These rows are that printed value, never a current score. They are composed from ETS's two published tables: the 1–6 scale against the printed 0–120 value, and IELTS bands against the 1–6 scale. Three IELTS bands — 8.0, 8.5 and 9.0 — share the printed 114–120 range, and the site answers 8.0. ETS's tables give no IELTS row for the band-3 range, TOEFL 44–57, so the converter refuses those scores."
+    },
+    {
+      "id": "ielts-6-5-to-pte",
+      "title": "What is IELTS 6.5 in PTE? 55–62 — the converter answers 55",
+      "body": "Pearson's July 2025 PTE Academic concordance study maps IELTS 6.5 to PTE 55–62. Read the way the converter reads it, IELTS 6.5 is a PTE 55."
+    },
+    {
+      "id": "common-bands",
+      "title": "Common bands, answered straight: 5.5, 6.0, 7.0, 7.5",
+      "body": "**IELTS 5.5** → PTE 39–46, answer 39. **IELTS 6.0** → PTE 47–54, answer 47. **IELTS 7.0** → PTE 63–70, answer 63. **IELTS 7.5** → PTE 71–78, answer 71."
+    },
+    {
+      "id": "why-a-range",
+      "title": "Why a range, not a single score",
+      "body": "The tests score at different grains: IELTS moves in half-band steps, PTE Academic in whole points. A concordance can only be exact to the band — one IELTS band maps onto a range of PTE scores — so the honest answer is a range, not a single number pretending to precision. IELTS 7.0 maps to PTE 63–70: a 63 and a 70 sit in the same band."
+    },
+    {
+      "id": "conservative-low",
+      "title": "How the low end answers a minimum requirement",
+      "body": "A university or a visa body checks your score against one minimum. Checking against the band's low end is the safe side: if your PTE score reaches the mapped band's low end (55 for the 6.5 band, say), your score sits inside the band with room to spare; below it, nobody can promise the band."
+    },
+    {
+      "id": "use-the-converter",
+      "title": "Check your own score",
+      "body": "Type your PTE score and choose IELTS as the target in the [converter on the home page](/): the answer comes back with the row's source and check date printed on it. The converter reads exactly the checked rows listed on this page."
+    },
+    {
+      "id": "sources-check-date",
+      "title": "Sources and check date",
+      "body": "This section and the rows the converter reads come from Pearson's July 2025 PTE Academic concordance study summary (PDF, [pearsonpte.com](https://www.pearsonpte.com/content/dam/ELL/pte/pearsonpte/pdfs/Concordance-study-summary-pte-academic-july-2025.pdf)). Last checked: 2026-12-11."
     }
   ],
   "faq": [

@@ -8,15 +8,20 @@ import { BANDS, CHECKED_ON, SCALES } from "@/lib/scores";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import ScoreConverter from "./ScoreConverter";
+import { Photo } from "./Photo";
 import { renderRich } from "./rich";
 import type { NativeRouteProps } from "./registry";
 
 type Item = { title: string; body: string };
+type PhotoSpec = { src: string; alt: string; caption?: string };
 type Section = {
   id: string;
   title?: string;
   body?: string;
   items?: Item[];
+  steps?: Item[];
+  photo?: PhotoSpec;
+  sources?: { title?: string; body?: string; items?: Item[]; photo?: PhotoSpec };
 };
 
 // The concordance itself, read in the page's direction: a PTE range on the
@@ -94,6 +99,67 @@ function PteSection({ section }: { section: Section }) {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+    );
+  }
+  if (section.id === "how-conversions-work") {
+    // Merged in from the retired /how-conversions-work page: the three-step
+    // method as the sequence it is, each limit a scannable row, then the
+    // sources block with its own photograph — the way the old page laid it out.
+    const src = section.sources;
+    return (
+      <section className="band" id={section.id}>
+        <div className="container">
+          {section.photo ? (
+            <div className="split-73">
+              <div className="doc-col">
+                <h2>{section.title}{" "}</h2>
+                <p className="section-intro">{renderRich(section.body ?? "")}{" "}</p>
+                {section.steps?.length ? (
+                  <ol className="order-steps">
+                    {section.steps.map((step) => (
+                      <li key={step.title}>
+                        <strong>{step.title}.</strong> {renderRich(step.body)}{" "}
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+                {section.items?.length ? (
+                  <ul className="src-list">
+                    {section.items.map((item) => (
+                      <li key={item.title} className="src-item">
+                        <h3>{item.title}{" "}</h3>
+                        <p>{renderRich(item.body)}{" "}</p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+              <Photo src={section.photo.src} alt={section.photo.alt} caption={section.photo.caption} />
+            </div>
+          ) : null}
+          {src ? (
+            <div className="split-73">
+              <div className="doc-col">
+                <h3>{src.title}{" "}</h3>
+                {src.body ? (
+                  <p className="section-intro">{renderRich(src.body)}{" "}</p>
+                ) : null}
+                <ul className="src-list">
+                  {(src.items ?? []).map((item) => (
+                    <li key={item.title} className="src-item">
+                      <h4>{item.title}{" "}</h4>
+                      <p>{renderRich(item.body)}{" "}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {src.photo ? (
+                <Photo src={src.photo.src} alt={src.photo.alt} caption={src.photo.caption} />
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </section>
     );

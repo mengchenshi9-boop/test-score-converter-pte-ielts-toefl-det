@@ -11,7 +11,6 @@ import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import BandsPage from "./BandsPage";
 import DuolingoIeltsEquivalentPage from "./DuolingoIeltsEquivalentPage";
-import HowConversionsWorkPage from "./HowConversionsWorkPage";
 import ToeflToIeltsConversionPage from "./ToeflToIeltsConversionPage";
 import PteIeltsConcordancePage from "./PteIeltsConcordancePage";
 
@@ -33,7 +32,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/bands/": BandsPage,
   "/duolingo-english-test-ielts-equivalent/": DuolingoIeltsEquivalentPage,
-  "/how-conversions-work/": HowConversionsWorkPage,
   "/toefl-to-ielts-conversion/": ToeflToIeltsConversionPage,
   "/pte-ielts-concordance/": PteIeltsConcordancePage,
 };

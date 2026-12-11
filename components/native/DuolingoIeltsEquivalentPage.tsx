@@ -92,6 +92,9 @@ function DetSection({ section }: { section: Section }) {
           <div className="split-73">
             <div className="doc-col">
               <h2>{section.title}{" "}</h2>
+              {section.body ? (
+                <p className="section-intro">{renderRich(section.body)}{" "}</p>
+              ) : null}
               {rows}
             </div>
             <Photo src={section.photo.src} alt={section.photo.alt} caption={section.photo.caption} />
@@ -99,6 +102,9 @@ function DetSection({ section }: { section: Section }) {
         ) : (
           <div className="doc-col">
             <h2>{section.title}{" "}</h2>
+            {section.body ? (
+              <p className="section-intro">{renderRich(section.body)}{" "}</p>
+            ) : null}
             {rows}
           </div>
         )}
