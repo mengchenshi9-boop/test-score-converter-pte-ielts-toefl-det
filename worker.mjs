@@ -116,6 +116,24 @@ export function httpsRedirectStatus(method) {
   return method === "GET" || method === "HEAD" ? 301 : 308;
 }
 
+// - Retired routes keep working for old links: a pathname that no longer
+//   serves a page is moved once, permanently, to the page that now carries
+//   its content (301 for GET/HEAD like the other permanent moves; 308 for
+//   any other method so a body is kept). The query string survives the move.
+// Merged content: /how-conversions-work moved into /pte-ielts-concordance.
+const LEGACY_PAGE_REDIRECTS = {
+  "/how-conversions-work": "/pte-ielts-concordance/",
+  "/how-conversions-work/": "/pte-ielts-concordance/",
+};
+export function legacyRedirectFor(requestUrl) {
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  const target = LEGACY_PAGE_REDIRECTS[url.pathname];
+  if (!target) return null;
+  url.pathname = target;
+  return url.toString();
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -338,6 +356,8 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonicalUrl = canonicalRedirectFor(request.url, env);
     if (canonicalUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" } });
+    const legacyUrl = legacyRedirectFor(request.url);
+    if (legacyUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: legacyUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname === "/api/contact") {
       return handleContact(request, env);
     }

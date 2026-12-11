@@ -159,8 +159,8 @@
     {
       "path": "/bands/",
       "contentKey": "bands",
-      "title": "Score Conversion Tables for PTE, IELTS, TOEFL & DET",
-      "description": "The full published conversion tables behind the converter: IELTS bands against PTE Academic, TOEFL iBT and Duolingo English Test scores, each with its source and check date.",
+      "title": "PTE to IELTS Conversion Table (TOEFL & Duolingo too)",
+      "description": "Every published PTE–IELTS row, plus TOEFL iBT and Duolingo equivalents, with sources and check dates. What IELTS 6.5, 6.0 or 7.0 means in PTE terms.",
       "index": true,
       "canonical": "/bands/",
       "navLabel": "Conversion tables",
@@ -183,34 +183,6 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-10"
-    },
-    {
-      "path": "/how-conversions-work/",
-      "contentKey": "how-conversions-work",
-      "title": "How English Test Score Conversions Work – Method & Sources",
-      "description": "How this site converts a score: read off the publishers' own concordance tables at band level, with every source and check date named — and what a conversion cannot do.",
-      "index": true,
-      "canonical": "/how-conversions-work/",
-      "navLabel": null,
-      "role": "reference",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/how-conversions-work/",
-      "coverageMode": "owned",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": null,
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-29"
     },
     {
       "path": "/toefl-to-ielts-conversion/",
@@ -1291,7 +1263,7 @@
       "alt": "Macro of an English dictionary page with one highlighted entry; the surrounding definitions fall out of focus.",
       "kind": "photograph",
       "role": "section-media",
-      "route": "/how-conversions-work/",
+      "route": "/pte-ielts-concordance/",
       "sectionId": "why-bands",
       "recordKey": null,
       "generatedSvg": null,
@@ -1305,7 +1277,7 @@
       "alt": "A 1932 university Certificate of Proficiency examination document photographed flat: printed headings, handwritten name and subjects, a red crest.",
       "kind": "photograph",
       "role": "section-media",
-      "route": "/how-conversions-work/",
+      "route": "/pte-ielts-concordance/",
       "sectionId": "sources",
       "recordKey": null,
       "generatedSvg": null,
@@ -1380,7 +1352,7 @@
         },
         {
           "label": "How conversions work",
-          "href": "/how-conversions-work/"
+          "href": "/pte-ielts-concordance/"
         },
         {
           "label": "Duolingo to IELTS",

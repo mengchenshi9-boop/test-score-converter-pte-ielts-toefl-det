@@ -1,6 +1,6 @@
 {
-  "title": "Score Conversion Tables for PTE, IELTS, TOEFL & DET",
-  "description": "Every published conversion row the converter reads — IELTS bands against PTE, TOEFL iBT and Duolingo scores, with sources and check dates.",
+  "title": "PTE to IELTS Conversion Table (TOEFL & Duolingo too)",
+  "description": "Every published PTE–IELTS row, plus TOEFL iBT and Duolingo equivalents, with sources and check dates. What IELTS 6.5, 6.0 or 7.0 means in PTE terms.",
   "h1": "Score conversion tables",
   "heroText": "The complete published tables this site converts with, read off the publishers' own concordance material. Each one carries its source and the date it was last checked, and the converter on the home page reads these same rows.",
   "ctas": [
@@ -34,6 +34,36 @@
       "id": "toefl-table",
       "title": "IELTS and TOEFL iBT (pre-2026 scale)",
       "body": "TOEFL iBT left the 0–120 scale on 21 January 2026 and now scores 1–6 in half-point steps; during a two-year transition, score reports still print the comparable 0–120 value. These rows are that printed value, never a current score. They are composed from ETS's two published tables: the 1–6 scale against the printed 0–120 value, and IELTS bands against the 1–6 scale. Three IELTS bands — 8.0, 8.5 and 9.0 — share the printed 114–120 range, and the site answers 8.0. ETS's tables give no IELTS row for the band-3 range, TOEFL 44–57, so the converter refuses those scores."
+    },
+    {
+      "id": "ielts-6-5-to-pte",
+      "title": "雅思 6.5 在 PTE 是多少：55–62，答 55",
+      "body": "根据培生（Pearson）2025 年 7 月发布的 PTE Academic 对照研究，雅思 6.5 对应 PTE 55–62。本站换算器回答 55——区间里保守的低值，用来核对最低分要求。核对日期：2026-12-11。"
+    },
+    {
+      "id": "common-bands",
+      "title": "常见档位直答：5.5、6.0、7.0、7.5",
+      "body": "雅思 5.5 → PTE 39–46，答 39。\n\n雅思 6.0 → PTE 47–54，答 47。\n\n雅思 7.0 → PTE 63–70，答 63。\n\n雅思 7.5 → PTE 71–78，答 71。"
+    },
+    {
+      "id": "why-a-range",
+      "title": "为什么是区间不是单分",
+      "body": "各考试的计分粒度不同：雅思按 0.5 分一档，PTE Academic 按整分计分。对照表只能精确到档位——一个雅思档位对应一段 PTE 分数区间，所以诚实的答案是一段区间，而不是一个假装精确的单一分数。例如雅思 7.0 对应 PTE 63–70：63 分和 70 分落在同一档。"
+    },
+    {
+      "id": "conservative-low",
+      "title": "保守低值怎么用在最低要求核对上",
+      "body": "学校或签证机构通常拿你的成绩核对一个最低分要求。用区间低值核对是保守做法：如果你的 PTE 分数达到对应雅思档位的低值（例如 6.5 档的 55），你的成绩有把握落在该档之内；低于低值则不能确定。换算器给出的正是这个低值。"
+    },
+    {
+      "id": "use-the-converter",
+      "title": "用换算器核对自己的分数",
+      "body": "在[首页换算器](/)输入你的 PTE 分数、选择雅思作为目标，就能得到对应答案。换算器读取的正是本页各表里已核对的数据，结果上会标出来源与核对日期。"
+    },
+    {
+      "id": "sources-check-date",
+      "title": "来源与核对日期",
+      "body": "本节与换算器读取的数据来自培生 2025 年 7 月发布的 PTE Academic 对照研究摘要（PDF，[pearsonpte.com](https://www.pearsonpte.com/content/dam/ELL/pte/pearsonpte/pdfs/Concordance-study-summary-pte-academic-july-2025.pdf)）。核对日期：2026-12-11。"
     }
   ],
   "faq": [
