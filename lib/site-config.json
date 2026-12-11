@@ -54,7 +54,7 @@
       "navLabel": "Which Test?",
       "role": "compare",
       "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
+      "indexPolicy": "index",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/ielts-vs-pte-vs-oet-vs-toefl/",
       "coverageMode": "inherited_template",
