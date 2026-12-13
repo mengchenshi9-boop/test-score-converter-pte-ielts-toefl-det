@@ -14,7 +14,7 @@
     {
       "id": "det-table",
       "title": "The published rows, DET to IELTS",
-      "body": "The converter answers with the low end of each published range — the side a minimum requirement is checked against. Read from [Duolingo's own comparison chart](https://englishtest.duolingo.com/test_takers/scores). DET pairs with the other tests through the same IELTS pivot; Pearson's own PTE–IELTS table, for instance, is published in full on the [official concordance page](/pte-ielts-concordance/)."
+      "body": "The converter answers with the low end of each published range — the side a minimum requirement is checked against. Read from [Duolingo's own comparison chart](https://englishtest.duolingo.com/test_takers/scores). DET pairs with the other tests through the same IELTS pivot; Pearson's own PTE–IELTS table, for instance, is published in full on the [official concordance page](/pte-ielts-concordance/). For the band people ask about most, the [ielts 6.5 to pte](/bands/#ielts-6-5-to-pte) answer — PTE 55–62 — sits with its neighbouring bands on the conversion-tables page."
     },
     {
       "id": "at-a-glance",
@@ -29,8 +29,7 @@
           "body": "Duolingo's chart puts DET 140–145 in band 7.5. Answering the low end, the site reads a 140 as IELTS 7.5 — enter it in the converter above."
         },
         {
-          "title": "DET 120 → IELTS 6.5",
-          "body": ""
+          "title": "DET 120 → IELTS 6.5"
         },
         {
           "title": "DET 105 → IELTS 6.0",
