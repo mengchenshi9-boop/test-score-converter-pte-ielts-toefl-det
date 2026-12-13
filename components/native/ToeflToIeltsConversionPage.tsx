@@ -16,6 +16,11 @@ type Section = {
   title?: string;
   body?: string;
   items?: Item[];
+  /** "one-to-six" renders the 1–6 ↔ IELTS table from the research report. */
+  table?: "one-to-six";
+  /** Renders the 2026 scale-change timeline figure full-width below the prose. */
+  timeline?: boolean;
+  cta?: { label: string; href: string };
   photo?: { src: string; alt: string; caption?: string };
 };
 
@@ -61,15 +66,25 @@ function ScaleTimeline() {
 }
 
 function ToeflSection({ section }: { section: Section }) {
-  if (section.id === "scale-change") {
+  if (section.timeline) {
+    const inner = (
+      <>
+        <h2>{section.title}</h2>
+        <p className="section-intro">{renderRich(section.body ?? "")}</p>
+      </>
+    );
     return (
       <section className="band" id={section.id}>
         <div className="container">
-          <h2>{section.title}{" "}</h2>
-          <div className="table-split">
-            <p className="section-intro">{renderRich(section.body ?? "")}{" "}</p>
-            <ScaleTimeline />
-          </div>
+          {section.photo ? (
+            <div className="split-73">
+              <div className="doc-col">{inner}</div>
+              <Photo src={section.photo.src} alt={section.photo.alt} caption={section.photo.caption} />
+            </div>
+          ) : (
+            <div className="doc-col">{inner}</div>
+          )}
+          <ScaleTimeline />
         </div>
       </section>
     );
@@ -87,14 +102,20 @@ function ToeflSection({ section }: { section: Section }) {
       </section>
     );
   }
-  if (section.id === "one-to-six") {
+  if (section.table === "one-to-six") {
     const scale = SCALES.toefl;
     return (
       <section className="band" id={section.id}>
         <div className="container">
           <h2>{section.title}{" "}</h2>
           <div className="table-split">
-            <p className="section-intro">{renderRich(section.body ?? "")}{" "}</p>
+            <div>
+              {(section.body ?? "").split("\n\n").filter((part) => part.trim().length > 0).map((part) => (
+                <p className="section-intro" key={part.slice(0, 32)}>
+                  {renderRich(part)}{" "}
+                </p>
+              ))}
+            </div>
             <div className="table-card">
             <table className="data">
               <caption>
@@ -128,6 +149,8 @@ function ToeflSection({ section }: { section: Section }) {
       </section>
     );
   }
+  const body = section.body ?? "";
+  const paragraphs = body.split("\n\n").filter((part) => part.trim().length > 0);
   const rows = (
     <ul className="src-list">
       {(section.items ?? []).map((item) => (
@@ -138,22 +161,32 @@ function ToeflSection({ section }: { section: Section }) {
       ))}
     </ul>
   );
+  const inner = (
+    <>
+      <h2>{section.title}{" "}</h2>
+      {paragraphs.map((part) => (
+        <p key={part.slice(0, 32)}>{renderRich(part)}{" "}</p>
+      ))}
+      {rows}
+      {section.cta ? (
+        <div className="section-actions">
+          <a className="btn-primary" href={section.cta.href}>
+            {section.cta.label}
+          </a>
+        </div>
+      ) : null}
+    </>
+  );
   return (
     <section className="band" id={section.id}>
       <div className="container">
         {section.photo ? (
           <div className="split-73">
-            <div className="doc-col">
-              <h2>{section.title}{" "}</h2>
-              {rows}
-            </div>
+            <div className="doc-col">{inner}</div>
             <Photo src={section.photo.src} alt={section.photo.alt} caption={section.photo.caption} />
           </div>
         ) : (
-          <div className="doc-col">
-            <h2>{section.title}{" "}</h2>
-            {rows}
-          </div>
+          <div className="doc-col">{inner}</div>
         )}
       </div>
     </section>
