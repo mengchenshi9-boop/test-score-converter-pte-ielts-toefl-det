@@ -62,6 +62,48 @@ function PteConcordanceTable() {
   );
 }
 
+// The same concordance read the other direction: an IELTS band on the left,
+// the PTE range it concords to, and the figure the converter answers with.
+// Live from lib/scores, like the score-to-band table above it.
+function BandRangeTable() {
+  const scale = SCALES.pte;
+  return (
+    <div className="table-card">
+      <table className="data">
+        <caption>
+          IELTS band and the PTE Academic range it concords to — same rows as
+          the table above,{" "}
+          <a href={scale.sourceUrl} target="_blank" rel="noreferrer">
+            {scale.sourceLinkLabel}
+          </a>
+          {", "}
+          <time dateTime={CHECKED_ON}>checked {CHECKED_ON}</time>.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">IELTS band </th>
+            <th scope="col">PTE Academic range </th>
+            <th scope="col">The converter answers </th>
+          </tr>
+        </thead>
+        <tbody>
+          {BANDS.pte.map((row) => (
+            <tr key={row.band}>
+              <th scope="row" data-label="IELTS band">
+                {row.display ?? row.band.toFixed(1)}{" "}
+              </th>
+              <td data-label="PTE Academic range">
+                {row.low === row.high ? `${row.low}` : `${row.low}–${row.high}`}
+              </td>
+              <td data-label="The converter answers">{row.low}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function paragraphs(text: string): string[] {
   return text.split("\n\n");
 }
@@ -160,6 +202,37 @@ function PteSection({ section }: { section: Section }) {
               ) : null}
             </div>
           ) : null}
+        </div>
+      </section>
+    );
+  }
+  if (section.id === "direct-answers") {
+    return (
+      <section className="band" id={section.id}>
+        <div className="container">
+          <div className="doc-col">
+            <h2>{section.title}{" "}</h2>
+            <p className="section-intro">{renderRich(section.body ?? "")}{" "}</p>
+            <ul className="src-list">
+              {(section.items ?? []).map((item) => (
+                <li key={item.title} className="src-item">
+                  <h3>{item.title}{" "}</h3>
+                  <p>{renderRich(item.body)}{" "}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    );
+  }
+  if (section.id === "comparison-table") {
+    return (
+      <section className="band" id={section.id}>
+        <div className="container">
+          <h2>{section.title}{" "}</h2>
+          <p className="section-intro">{renderRich(section.body ?? "")}{" "}</p>
+          <BandRangeTable />
         </div>
       </section>
     );
