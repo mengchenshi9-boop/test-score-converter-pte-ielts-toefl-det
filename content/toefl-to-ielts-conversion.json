@@ -48,7 +48,15 @@
     {
       "id": "scale-change",
       "title": "The scale changed on 21 January 2026",
-      "body": "ETS moved TOEFL iBT from the 0–120 scale to 1–6 in half-point steps. During a two-year transition every score report also prints the comparable 0–120 value ([ETS's score scale update](https://www.ets.org/toefl/institutions/ibt/score-scale-update.html)). This site treats 0–120 as exactly that — a printed comparable value, labelled pre-2026, never a current score."
+      "body": "ETS moved TOEFL iBT from the 0–120 scale to 1–6 in half-point steps. During a two-year transition every score report also prints the comparable 0–120 value ([ETS's score scale update](https://www.ets.org/toefl/institutions/ibt/score-scale-update.html)). This site treats 0–120 as exactly that — a printed comparable value, labelled pre-2026, never a current score.",
+      "figure": {
+        "label": "The two TOEFL iBT scales side by side: the old 0–120 total of four section scores; the new 1–6 scale, their average rounded to half points; and the 0–120 value still printed beside the band during the two-year transition.",
+        "segs": [
+          { "b": "0–120", "small": "the old total — four section scores added together" },
+          { "b": "1–6", "small": "the new scale — their average, rounded to half points" },
+          { "b": "0–120", "small": "still printed beside the band during the two-year transition" }
+        ]
+      }
     },
     {
       "id": "scale-comparison",
@@ -64,7 +72,15 @@
     {
       "id": "ranges",
       "title": "Why the answer is a range — and why the low end",
-      "body": "The published rows never tie one exact TOEFL score to one band: ETS's comparisons map ranges, so 72–85 all carry IELTS 6.0, and at the top a single range, 114–120, backs three bands at once (8.0, 8.5 and 9.0). Any converter has to pick one number out of every range, and this site picks the low end — the conservative side, the figure a minimum requirement is checked against. That is also why a printed score between 44 and 57 has no row: ETS's current comparisons pair no IELTS band with TOEFL band 3, and the site refuses the input rather than invent one."
+      "body": "The published rows never tie one exact TOEFL score to one band: ETS's comparisons map ranges, so 72–85 all carry IELTS 6.0, and at the top a single range, 114–120, backs three bands at once (8.0, 8.5 and 9.0). Any converter has to pick one number out of every range, and this site picks the low end — the conservative side, the figure a minimum requirement is checked against. That is also why a printed score between 44 and 57 has no row: ETS's current comparisons pair no IELTS band with TOEFL band 3, and the site refuses the input rather than invent one.",
+      "figure": {
+        "label": "How the published rows shape the answers: 72–85 is one range carrying one band, IELTS 6.0; 114–120 is one range backing three bands, 8.0, 8.5 and 9.0; 44–57 has no row at all, so the site refuses it.",
+        "segs": [
+          { "b": "72–85", "small": "one range, one band — IELTS 6.0" },
+          { "b": "114–120", "small": "one range, three bands — 8.0 · 8.5 · 9.0" },
+          { "b": "44–57", "small": "no row — band 3, refused" }
+        ]
+      }
     },
     {
       "id": "worked-example",

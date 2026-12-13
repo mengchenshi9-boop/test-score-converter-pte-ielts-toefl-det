@@ -179,7 +179,7 @@ body section.band { padding-block: var(--space-4); }
    headings one, on every page, so block edges stop jumping. The doc pages'
    736px column stays the owner's own ask. */
 :root { --measure-prose: 600px; --measure-head: 736px; }
-main :is(p, li, dd) { max-width: var(--measure-prose); }
+main :is(p, li, dd, dt) { max-width: var(--measure-prose); }
 main :is(h1, h2, h3, h4) { max-width: var(--measure-head); }
 .band h2 { margin-bottom: var(--space-3); }
 .tone-deep { background: #0e2e36; }

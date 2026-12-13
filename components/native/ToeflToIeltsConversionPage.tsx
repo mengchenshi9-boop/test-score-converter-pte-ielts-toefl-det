@@ -22,6 +22,8 @@ type Section = {
   timeline?: boolean;
   cta?: { label: string; href: string };
   photo?: { src: string; alt: string; caption?: string };
+  /** A code-drawn scale strip that shows what the prose says. */
+  figure?: { label: string; segs: { b: string; small: string }[] };
 };
 
 // ETS research report Table B1, read backwards: each current 1–6 score and
@@ -62,6 +64,21 @@ function ScaleTimeline() {
         ))}
       </div>
     </figure>
+  );
+}
+
+// Route-7 text-run: a code-drawn scale strip (the tables page's ruler kit)
+// so a prose stretch has something the eye can land on.
+function ScaleFigure({ figure }: { figure: NonNullable<Section["figure"]> }) {
+  return (
+    <div className="scale-strip" role="img" aria-label={figure.label}>
+      {figure.segs.map((seg) => (
+        <span key={seg.b + seg.small} className="scale-seg">
+          <b>{seg.b}</b>
+          <small>{seg.small}</small>
+        </span>
+      ))}
+    </div>
   );
 }
 
@@ -167,6 +184,7 @@ function ToeflSection({ section }: { section: Section }) {
       {paragraphs.map((part) => (
         <p key={part.slice(0, 32)}>{renderRich(part)}{" "}</p>
       ))}
+      {section.figure ? <ScaleFigure figure={section.figure} /> : null}
       {rows}
       {section.cta ? (
         <div className="section-actions">

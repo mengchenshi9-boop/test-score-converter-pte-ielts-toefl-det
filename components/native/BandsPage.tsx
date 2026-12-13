@@ -10,7 +10,8 @@ import { BANDS } from "../../lib/scores";
 import type { NativeRouteProps } from "./registry";
 
 type Aside = { title: string; body: string };
-type Section = { id: string; title?: string; body?: string; aside?: Aside };
+type Item = { title: string; body: string };
+type Section = { id: string; title?: string; body?: string; aside?: Aside; items?: Item[] };
 const TABLE_IDS = new Set(["pte-table", "det-table", "toefl-table"]);
 
 // Route-6 text-run (A11): the 6.5 section's prose sits beside its own
@@ -104,20 +105,39 @@ function BandsSection({ section }: { section: Section }) {
       </section>
     );
   }
+  // Route-6 desktop-column: a section's worked-example aside sits beside its
+  // prose on the split kit, never stacked below it in a half-empty column;
+  // section items render as the shared scannable card grid.
+  const asideBlock = section.aside ? (
+    <div className="mini-slip">
+      <h3>{section.aside.title}{" "}</h3>
+      <p>{renderRich(section.aside.body)}{" "}</p>
+    </div>
+  ) : null;
+  const itemsBlock = section.items?.length ? (
+    <ul className="src-list">
+      {section.items.map((item) => (
+        <li key={item.title} className="src-item">
+          <h3>{item.title}{" "}</h3>
+          <p>{renderRich(item.body)}{" "}</p>
+        </li>
+      ))}
+    </ul>
+  ) : null;
   return (
     <section className="band" id={section.id}>
       <div className="container">
         <h2>{section.title}{" "}</h2>
-        <div className="table-split">
+        <div className={"table-split" + (asideBlock ? " split-73" : "")}>
           <p className="section-intro">{renderRich(section.body ?? "")}{" "}</p>
           {isTable ? (
-            <BandTable scaleId={scaleId} />
-          ) : section.aside ? (
-            <div className="mini-slip">
-              <h3>{section.aside.title}{" "}</h3>
-              <p>{renderRich(section.aside.body)}{" "}</p>
-            </div>
-          ) : null}
+            <>
+              {itemsBlock}
+              <BandTable scaleId={scaleId} />
+            </>
+          ) : (
+            asideBlock
+          )}
         </div>
       </div>
     </section>
