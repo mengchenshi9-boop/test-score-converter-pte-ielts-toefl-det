@@ -233,20 +233,22 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             with an action in the tool's own verb that jumps back to it. */}
         {content.closing ? (
           <section className="band band-close banner-close" id="close">
-            {/* The one full-width banner (orq_r1js3mcl12): the closing photo
-                runs edge to edge behind the dark veil, so the sentence and its
-                button stay readable on it. */}
-            <Photo
-              sizes="100vw"
-              src="/images/commute-train.jpg"
-              alt="Commuters riding a train at dusk, the windows lit along the carriage."
-            />
             <div className="container close-row">
               <p>{renderRich(content.closing.line)}{" "}</p>
               <a className="btn-primary" href={content.closing.href}>
                 {content.closing.action}
               </a>
             </div>
+            {/* The one full-width banner (orq_r1js3mcl12): the closing photo
+                still runs edge to edge below the closing row — the sentence
+                and its button stay readable, and nothing covers the picture,
+                while the band's spacing to the section above stays the one
+                token (route-1 reading-rhythm). */}
+            <Photo
+              sizes="100vw"
+              src="/images/commute-train.jpg"
+              alt="Commuters riding a train at dusk, the windows lit along the carriage."
+            />
           </section>
         ) : null}
       </main>

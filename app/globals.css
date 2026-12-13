@@ -670,19 +670,24 @@ button.primary:active:not(:disabled) { background: #c88c10; transform: translate
 /* A photo of its own for the sources band and the questions band. */
 .src-col figure.photo { margin: var(--space-3) 0 0; }
 /* Page-length fix (route-1:page-length): the sources band's second photo
-   runs widescreen so the band stays one screen deep. */
-.tone-deep figure.photo img { aspect-ratio: 16 / 9; }
+   runs widescreen so the band stays one screen deep; the questions band's
+   photo takes the same shape so the reading column, not the photo, sets
+   the band's depth (route-1 reading-rhythm). */
+.tone-deep figure.photo img,
+section#faq figure.photo img { aspect-ratio: 16 / 9; }
 section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
 /* The one full-width banner (orq_r1js3mcl12): the closing photo runs edge
-   to edge in normal flow and the closing line sits below it in the
-   container — no element covers the picture. */
+   to edge in normal flow BELOW the closing row in the container — no
+   element covers the picture, and the photo no longer sits between the
+   band and the section above, so the band keeps the one spacing token
+   (route-1 reading-rhythm). */
 .band-close.banner-close {
   position: relative;
   overflow: hidden;
 }
 .banner-close figure.photo {
   position: static;
-  margin: 0 calc(50% - 50vw);
+  margin: var(--space-3) calc(50% - 50vw) 0;
 }
 .banner-close figure.photo img {
   width: 100%;
