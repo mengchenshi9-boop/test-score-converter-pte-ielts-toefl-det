@@ -39,15 +39,21 @@ function richParas(text: string | undefined) {
     ));
 }
 
+// A test card's body is 2–4 short sentences: set each as its own line so the
+// card scans as separate facts instead of one 41-word wall (route-2 A8).
+function sentences(text: string) {
+  return text
+    .split(/(?<=[.!?)])\s+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
 function CompareSection({ section }: { section: Section }) {
   if (section.table) {
     const table = section.table;
-    return (
-      <section className="band" id={section.id}>
-        <div className="container">
-          <h2>{section.title}{" "}</h2>
-          {richParas(section.body)}
-          <div className="table-card">
+    const paras = richParas(section.body);
+    const tableEl = (
+      <div className="table-card">
             <table className="data">
               {table.caption ? (
                 <caption>
@@ -104,6 +110,31 @@ function CompareSection({ section }: { section: Section }) {
               </tbody>
             </table>
           </div>
+    );
+    if (paras.length > 1) {
+      // A guide with several paragraphs never leaves its right half empty:
+      // its own table sits beside the prose as the aside (route-2 A6, and the
+      // OET stretch gets its landing point within a screen — route-2 A7).
+      return (
+        <section className="band" id={section.id}>
+          <div className="container">
+            <div className="split-73">
+              <div>
+                <h2>{section.title}{" "}</h2>
+                {paras}
+              </div>
+              <aside className="table-aside">{tableEl}</aside>
+            </div>
+          </div>
+        </section>
+      );
+    }
+    return (
+      <section className="band" id={section.id}>
+        <div className="container">
+          <h2>{section.title}{" "}</h2>
+          {paras}
+          {tableEl}
         </div>
       </section>
     );
@@ -111,25 +142,29 @@ function CompareSection({ section }: { section: Section }) {
   if (section.id === "by-test") {
     return (
       <section className="band" id={section.id}>
-        <div className="container split-73">
-          <div>
-            <h2>{section.title}{" "}</h2>
-            <p>{renderRich(section.body)}{" "}</p>
-            <ul className="test-cards">
-              {(section.items ?? []).map((item) => (
-                <li key={item.title}>
-                  <h3>{item.title}{" "}</h3>
-                  <p>{renderRich(item.body)}{" "}</p>
-                </li>
-              ))}
-            </ul>
+        <div className="container">
+          {/* Route-2 A5: the cards lead; the photo runs full width below as
+              its own strip instead of floating beside a half-empty column. */}
+          <h2>{section.title}{" "}</h2>
+          <p>{renderRich(section.body)}{" "}</p>
+          <ul className="test-cards">
+            {(section.items ?? []).map((item) => (
+              <li key={item.title}>
+                <h3>{item.title}{" "}</h3>
+                {sentences(item.body).map((line, index) => (
+                  <p key={index}>{renderRich(line)}{" "}</p>
+                ))}
+              </li>
+            ))}
+          </ul>
+          <div className="by-test-photo">
+            <Photo
+              eager
+              src="/images/four-tests-compare.png"
+              alt="Rows of empty school desks; the nearest holds a test paper, an answer sheet and a yellow pencil."
+              caption="One exam hall, one seat per candidate: the four tests differ in form, not in rank."
+            />
           </div>
-          <Photo
-            eager
-            src="/images/four-tests-compare.png"
-            alt="Rows of empty school desks; the nearest holds a test paper, an answer sheet and a yellow pencil."
-            caption="One exam hall, one seat per candidate: the four tests differ in form, not in rank."
-          />
         </div>
       </section>
     );

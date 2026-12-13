@@ -174,6 +174,13 @@
    on the home (route-1 page-length). body raises the specificity over the
    recipe sheet, which loads after this file. */
 body section.band { padding-block: var(--space-4); }
+
+/* One measure (route-3/4/6/7/8 page-order): reading text takes one width and
+   headings one, on every page, so block edges stop jumping. The doc pages'
+   736px column stays the owner's own ask. */
+:root { --measure-prose: 600px; --measure-head: 736px; }
+main :is(p, li, dd) { max-width: var(--measure-prose); }
+main :is(h1, h2, h3, h4) { max-width: var(--measure-head); }
 .band h2 { margin-bottom: var(--space-3); }
 .tone-deep { background: #0e2e36; }
 .split-58 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-4); align-items: start; }
@@ -212,7 +219,6 @@ p, li, dd, dt { text-wrap: pretty; }
    45–75 characters a line; the "independent" paragraph ran ~92. Instrument
    Sans overshoots ch, so cap in pixels: 660 px at the 16 px body size reads
    ~74 characters. */
-.band .container > p { max-width: 660px; }
 
 /* Data table, on a slip. */
 .table-card {
@@ -322,7 +328,6 @@ dl.faq dd { margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 
   gap: var(--space-4);
   align-items: center;
 }
-.band-close p { margin: 0; max-width: 600px; }
 @media (max-width: 900px) {
   .band-close .close-row { grid-template-columns: minmax(0, 1fr); }
 }
@@ -400,7 +405,6 @@ section#faq dl.faq > div:last-child { margin-bottom: 0; }
 @media (max-width: 700px) {
   section#faq dl.faq { columns: 1; max-width: 560px; }
 }
-.split-58 p, .split-73 p { max-width: 540px; }
 /* Footer link columns: the stacked links' boxes touched and read as one word;
    give each group a real gap. */
 .foot-col { display: grid; justify-items: start; gap: 8px; }
@@ -410,7 +414,12 @@ section#faq dl.faq > div:last-child { margin-bottom: 0; }
 .contact-help figure.photo img { aspect-ratio: 4 / 3; }
 /* One honest difference per test, one row each: two cramped columns read as a
    wall. */
-ul.test-cards { grid-template-columns: minmax(0, 1fr); }
+/* Scannable cards (route-2 page-order): two columns again, and each card's
+   sentences set as separate short lines, so a 41-word item reads as three
+   facts instead of one wall. */
+ul.test-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { ul.test-cards { grid-template-columns: minmax(0, 1fr); } }
+.test-cards li p + p { margin-top: 7px; }
 /* The deciding order: a real sequence numbered plainly at text size. */
 .order-steps { margin: 0 0 16px; padding-left: 24px; display: grid; gap: 10px; }
 .order-steps li::marker { color: var(--text); font-weight: 600; }
@@ -615,6 +624,42 @@ button.primary:active:not(:disabled) { background: #c88c10; transform: translate
 .stage-grid figure.photo { margin: 0; height: 100%; display: flex; flex-direction: column; }
 .stage-grid figure.photo picture { flex: 1; display: flex; }
 .stage-grid figure.photo img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; }
+/* by-test (route-2 A5): the photo keeps its place under the full-width cards
+   as a wide strip, not a half-empty side column. */
+.by-test-photo { margin-top: var(--space-4); }
+.by-test-photo figure.photo img { aspect-ratio: auto; width: 100%; height: clamp(180px, 20vw, 260px); object-fit: cover; }
+@media (max-width: 640px) { .by-test-photo figure.photo img { height: 200px; } }
+
+/* table-aside (route-2 A6/A7): a guide's own table sits beside its prose. */
+.table-aside .table-card { margin-top: 0; }
+.table-aside table.data { font-size: 14px; }
+.table-aside th, .table-aside td { padding: 8px 10px; }
+/* scale-strip (route-6 text-run): a code-drawn ruler of the common band
+   ranges gives the concordance prose a landing point every screen. */
+.scale-strip { display: flex; gap: 4px; margin: var(--space-3) 0 0; max-width: var(--measure-head); }
+.scale-strip .scale-seg { flex: 1; text-align: center; padding: 8px 4px; background: var(--surface); border-radius: 10px; }
+.scale-strip b { display: block; font-size: 15px; }
+.scale-strip small { color: var(--muted); font-size: 13px; }
+
+/* stage-under (route-1 instrument-share): the lede and the desk photo sit
+   below the converter, which owns the first screen; photo gets its own
+   comfortable height instead of the stage's full-bleed one. */
+.stage-under { margin-top: var(--space-3); align-items: start; }
+.stage-under .lede { margin: 0; max-width: 58ch; }
+.stage-under figure.photo img { min-height: 220px; }
+/* route-1 instrument-share: the converter is the home page's subject — give it
+   the centre of the first screen under the one-line headline instead of a
+   shallow strip. */
+@media (min-width: 901px) {
+  .stage .tool {
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: var(--space-3);
+  }
+}
+@media (max-width: 900px) { .stage-under figure.photo img { min-height: 240px; } }
 @media (max-width: 900px) {
   .stage-grid figure.photo img { min-height: 260px; }
 }
@@ -645,7 +690,9 @@ section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
   object-fit: cover;
 }
 .banner-close figure.photo::after { content: none; }
-.banner-close .container { position: static; padding-top: var(--space-4); }
+.banner-close .container { position: static; padding-top: 0; }
+/* The close is spaced like every other pair of bands by the one token
+   (route-1 reading-rhythm): no padding of its own on top of the band's. */
 .banner-close .close-row .btn-primary { justify-self: start; }
 /* orq_ro4eshmkul: the slip's download control (a quiet bordered button so it
    never competes with the primary press). */
@@ -673,19 +720,17 @@ section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
 /* Footer note: capped so its lines read inside the 45–75 measure. */
 .smallprint { margin: var(--space-4) 0 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); max-width: 360px; }
 /* Section intros that render outside a capped column (the DET and TOEFL
-   pages' table-split leads) still read inside the 45–75 measure. */
-.section-intro { max-width: 540px; }
+   pages' table-split leads) still read inside the 45–75 measure.
+   (.section-intro needs no rule of its own: the global measure caps it.) */
 /* Bare section-intro paragraphs (comparison and bands pages render their
    leads straight under .container) sit in the same 45–75 measure. */
-.band > .container > p { max-width: 600px; }
 /* Reading text everywhere sits in one measure (45–75 characters a line):
    doc-col bodies, ordered steps and FAQ answers included. The lede keeps its
    own wider measure via the .doc-col .lede override below. */
-.doc-col p, .order-steps li, .faq dd { max-width: 540px; }
 /* (src-item title/body rules now live with the .src-list block above.) */
 /* Comparison page cards and the footer's small print sit in the same
    45–75-chars-per-line measure as the rest of the reading text. */
-.test-cards p { max-width: 480px; }
+.test-cards p { max-width: var(--measure-prose); }
 .source-list li span { line-height: 1.55; }
 /* Contact item bodies: one short line each, never a wide run. */
 .help-list p { max-width: 480px; }

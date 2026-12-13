@@ -166,12 +166,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <main id="main">
         <div className="stage" id="stage">
           <div className="container">
-            <div className="stage-grid">
-              <div className="stage-main">
-                <h1>{content.h1}{" "}</h1>
-                <ScoreConverter t={t} />{" "}
-                <p className="lede">{renderRich(content.heroText)}{" "}</p>
-              </div>
+            {/* HeroTool (route-1 instrument-share): the converter takes the
+                container's full width directly under the one-line h1; the
+                lede and the desk photo move below it, words kept. */}
+            <h1>{content.h1}{" "}</h1>
+            <ScoreConverter t={t} />{" "}
+            <div className="stage-grid stage-under">
+              <p className="lede">{renderRich(content.heroText)}{" "}</p>
               <Photo
                 eager
                 sizes="(max-width: 900px) 92vw, 460px"
