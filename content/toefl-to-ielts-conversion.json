@@ -2,7 +2,7 @@
   "title": "TOEFL to IELTS Conversion – Score Table & Instant Converter",
   "description": "Convert a TOEFL iBT score to its IELTS equivalent — the printed 0–120 value and the new 1–6 scale, read off ETS's published comparisons.",
   "h1": "TOEFL to IELTS conversion",
-  "heroText": "TOEFL iBT changed scales in January 2026, so the first thing is knowing which number you are holding. Both scales are tabled here — the printed 0–120 value still on score reports, and the current 1–6 scale — read off ETS's own published comparisons.",
+  "heroText": "To convert a TOEFL score to an IELTS band, start with the number your report actually shows: since January 2026 TOEFL iBT prints a 1–6 band with a comparable 0–120 value beside it, and older reports carry a 0–120 total alone. Both scales are tabled on this page, read off ETS's own published comparisons — and every row names its source and the date it was checked.",
   "ctas": [
     {
       "label": "Convert your TOEFL score",
@@ -12,14 +12,9 @@
   ],
   "sections": [
     {
-      "id": "scale-change",
-      "title": "The scale changed on 21 January 2026",
-      "body": "ETS moved TOEFL iBT from the 0–120 scale to 1–6 in half-point steps. During a two-year transition every score report also prints the comparable 0–120 value ([ETS's score scale update](https://www.ets.org/toefl/institutions/ibt/score-scale-update.html)). This site treats 0–120 as exactly that — a printed comparable value, labelled pre-2026, never a current score."
-    },
-    {
       "id": "toefl-table",
-      "title": "IELTS equivalents for the printed 0–120 score",
-      "body": "Composed from ETS's two published tables: the 1–6 scale against the printed 0–120 value, and IELTS bands against the 1–6 scale (the linked research report, Table B1). The converter on the home page takes the printed 0–120 value."
+      "title": "The TOEFL to IELTS band table, with source and check date",
+      "body": "Find your printed 0–120 value in the first column and read your TOEFL ielts band equivalent off the second. The rows are composed from ETS's two published comparisons — the 1–6 scale against the printed 0–120 value, and IELTS bands against the 1–6 scale (Table B1 in the research report the update page links). The caption carries the source and the date this site checked it, and the converter on the home page reads these same rows."
     },
     {
       "id": "gaps",
@@ -37,23 +32,94 @@
           "title": "The printed value's window closes",
           "body": "ETS prints the comparable 0–120 value beside the band for two years from the 21 January 2026 switch — into early 2028. A report printed after that carries the 1–6 band alone, so the printed value this page reads is a number with an end date."
         }
-      ],
+      ]
+    },
+    {
+      "id": "old-reports",
+      "timeline": true,
+      "title": "How to read a score report printed before January 2026",
+      "body": "Every report dated before 21 January 2026 shows a TOEFL iBT total on the 0–120 scale — the four section scores added together, with no band beside it. That number sits on the same scale the table above reads, so to convert toefl to ielts from an old report you use the same rows as for a current one.\n\nThe timeline below marks the change of scale and the window in which the printed value keeps its meaning; the section after it asks whether a new-scale score and an old one can be compared directly.",
       "photo": {
         "src": "/images/deadline-clock-still.jpg",
         "alt": "A black analogue alarm clock standing on pale rock in low light, its face sharp against a dark background.",
-        "caption": "The printed 0–120 value carries an end date: ETS prints it beside the new band for two years, into early 2028."
+        "caption": "One report, two numbers: the current 1–6 band and the comparable 0–120 value printed beside it while the transition runs."
       }
+    },
+    {
+      "id": "scale-change",
+      "title": "The scale changed on 21 January 2026",
+      "body": "ETS moved TOEFL iBT from the 0–120 scale to 1–6 in half-point steps. During a two-year transition every score report also prints the comparable 0–120 value ([ETS's score scale update](https://www.ets.org/toefl/institutions/ibt/score-scale-update.html)). This site treats 0–120 as exactly that — a printed comparable value, labelled pre-2026, never a current score."
+    },
+    {
+      "id": "scale-comparison",
+      "title": "Can the new 1–6 score and the old 0–120 score be compared directly?",
+      "body": "Not by arithmetic. The new overall is the average of the four 1–6 section scores rounded to the nearest half band — not their sum, the way the old 0–120 total worked — so no formula turns one into the other. The bridge is ETS's own published mapping: the table below pairs each 1–6 score with its IELTS band straight from the research report, so a new-scale report converts without the 0–120 value at all. If you want the converter's cited answer instead, enter the comparable 0–120 value your report prints."
     },
     {
       "id": "one-to-six",
       "title": "If your score is on the new 1–6 scale",
+      "table": "one-to-six",
       "body": "ETS's published table pairs each 1–6 score with an IELTS band. To convert in the tool, enter the printed 0–120 value from your report; read the new scale straight off this table.\n\nDeciding between tests? The [ielts vs pte vs oet vs toefl](/ielts-vs-pte-vs-oet-vs-toefl/) comparison covers scales, who accepts each and which test suits which goal."
+    },
+    {
+      "id": "ranges",
+      "title": "Why the answer is a range — and why the low end",
+      "body": "The published rows never tie one exact TOEFL score to one band: ETS's comparisons map ranges, so 72–85 all carry IELTS 6.0, and at the top a single range, 114–120, backs three bands at once (8.0, 8.5 and 9.0). Any converter has to pick one number out of every range, and this site picks the low end — the conservative side, the figure a minimum requirement is checked against. That is also why a printed score between 44 and 57 has no row: ETS's current comparisons pair no IELTS band with TOEFL band 3, and the site refuses the input rather than invent one."
+    },
+    {
+      "id": "worked-example",
+      "title": "Example: converting a TOEFL score into an IELTS band",
+      "items": [
+        {
+          "title": "The report prints 79",
+          "body": "A TOEFL iBT report shows a total of 79 on the 0–120 scale — the printed comparable value, whatever the year."
+        },
+        {
+          "title": "Find the row",
+          "body": "79 falls in the published row 72–85, which carries IELTS 6.0. One band covers the whole range, so there is nothing to choose between."
+        },
+        {
+          "title": "Read the answer",
+          "body": "The toefl to ielts score answer is IELTS 6.0 — the band the row backs, at the only level it supports."
+        },
+        {
+          "title": "A top-range score reads lower",
+          "body": "A 116 falls in 114–120, the one range backing three bands. Reading the low end, the site answers IELTS 8.0 — never higher than the row can guarantee."
+        }
+      ]
+    },
+    {
+      "id": "check-your-score",
+      "title": "Check your own score",
+      "body": "The converter on the home page does this for any score: pick TOEFL iBT, enter the printed 0–120 value, and it answers with the band read off the official rows above — at the low end of the range, with the source and check date on the slip.",
+      "cta": {
+        "label": "Convert your TOEFL score",
+        "href": "/#converter"
+      }
+    },
+    {
+      "id": "sources",
+      "title": "Sources",
+      "items": [
+        {
+          "title": "ETS, TOEFL iBT score scale update",
+          "body": "The change of scale, the two-year transition and the 1–6 mapping against the printed 0–120 value — [ets.org/toefl/institutions/ibt/score-scale-update.html](https://www.ets.org/toefl/institutions/ibt/score-scale-update.html), checked 2026-11-29."
+        },
+        {
+          "title": "ETS, compare TOEFL iBT scores",
+          "body": "ETS's page for score users on how the new scale compares with other tests — [ets.org/toefl/score-users/ibt/compare-scores.html](https://www.ets.org/toefl/score-users/ibt/compare-scores.html), checked 2026-11-29."
+        },
+        {
+          "title": "ETS research report, Table B1",
+          "body": "IELTS band against the 1–6 overall score — the table the rows above compose with the scale mapping. Linked from the score scale update page, checked 2026-11-29."
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "Which TOEFL score should I convert?",
-      "answer": "Whichever your report prints. If it shows the 0–120 value, use the first table and the converter; if you only hold a 1–6 score, read the second table. Both come from ETS's own published comparisons."
+      "answer": "Whichever your report prints. If it shows the 0–120 value, use the band table and the converter; if you only hold a 1–6 score, read the new-scale table. Both come from ETS's own published comparisons."
     },
     {
       "question": "Why is a TOEFL 50 refused?",
