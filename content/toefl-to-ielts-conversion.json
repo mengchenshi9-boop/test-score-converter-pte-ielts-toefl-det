@@ -61,7 +61,7 @@
     {
       "id": "scale-comparison",
       "title": "Can the new 1–6 score and the old 0–120 score be compared directly?",
-      "body": "Not by arithmetic. The new overall is the average of the four 1–6 section scores rounded to the nearest half band — not their sum, the way the old 0–120 total worked — so no formula turns one into the other. The bridge is ETS's own published mapping: the table below pairs each 1–6 score with its IELTS band straight from the research report, so a new-scale report converts without the 0–120 value at all. If you want the converter's cited answer instead, enter the comparable 0–120 value your report prints."
+      "body": "**Not by arithmetic.** The new overall is the average of the four 1–6 section scores rounded to the nearest half band — not their sum, the way the old 0–120 total worked — so no formula turns one into the other.\n\n**The bridge is ETS's own published mapping.** The table below pairs each 1–6 score with its IELTS band straight from the research report, so a new-scale report converts without the 0–120 value at all.\n\n**Want the converter's cited answer instead?** Enter the comparable 0–120 value your report prints."
     },
     {
       "id": "one-to-six",
