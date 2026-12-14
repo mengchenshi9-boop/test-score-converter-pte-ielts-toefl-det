@@ -23,6 +23,7 @@ type Section = {
   body?: string;
   items?: Item[];
   table?: TableBlock;
+  figure?: { label: string; segs: { b: string; small: string }[] };
 };
 
 // A blank line in a section body is a paragraph boundary: render each chunk
@@ -229,7 +230,27 @@ function CompareSection({ section }: { section: Section }) {
       <div className="container">
         <div className="doc-col">
           <h2>{section.title}{" "}</h2>
-          <p>{renderRich(section.body)}{" "}</p>
+          {section.body ? richParas(section.body) : null}
+          {(section.items ?? []).length ? (
+            <ul className="source-list" aria-label={section.title}>
+              {section.items!.map((item) => (
+                <li key={item.title}>
+                  <strong>{item.title}{" "}</strong>
+                  <span>{renderRich(item.body)}{" "}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {section.figure ? (
+            <div className="scale-strip" role="img" aria-label={section.figure.label}>
+              {section.figure.segs.map((seg) => (
+                <span key={seg.b} className="scale-seg">
+                  <b>{seg.b}</b>
+                  <small>{seg.small}</small>
+                </span>
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

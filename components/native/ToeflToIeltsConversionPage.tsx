@@ -45,7 +45,7 @@ const ONE_TO_SIX: [string, string][] = [
 const STOPS = [
   { left: "12%", when: "Before 21 January 2026", what: "Scored on the 0–120 scale only" },
   { left: "50%", when: "21 January 2026", what: "ETS moves TOEFL iBT to 1–6 in half-point steps" },
-  { left: "88%", when: "For two years after", what: "Reports also print the comparable 0–120 value" },
+  { left: "88%", when: "From early 2028", what: "Reports carry the 1–6 band alone" },
 ];
 
 function ScaleTimeline() {

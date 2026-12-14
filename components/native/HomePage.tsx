@@ -98,7 +98,17 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
         <div className="container split-73">
           <div>
             <h2>{section.title}{" "}</h2>
-            <p>{renderRich(section.body)}{" "}</p>
+            {section.body ? <p>{renderRich(section.body)}{" "}</p> : null}
+            {(section.items ?? []).length ? (
+              <ul className="source-list" aria-label="Where to go next">
+                {section.items!.map((item) => (
+                  <li key={item.label}>
+                    <strong>{item.label}{" "}</strong>
+                    <span>{renderRich(item.body)}{" "}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             {/* The scales as a real table: one small landing point per screen
                 between the excerpt table above and the questions below. */}
             <div className="table-card scale-card">
@@ -175,7 +185,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <p className="lede">{renderRich(content.heroText)}{" "}</p>
               <Photo
                 eager
-                sizes="(max-width: 900px) 92vw, 460px"
+                sizes="(max-width: 900px) 92vw, 1096px"
                 src="/images/study-desk.jpg"
                 alt="A person works at a bright desk on a laptop, a letterboard sign reading Make it happen and a desk lamp beside them."
                 caption="A printed score report and the application form it feeds: the band the tool answers is the one those forms ask for, read off the publisher's own table — never guessed."

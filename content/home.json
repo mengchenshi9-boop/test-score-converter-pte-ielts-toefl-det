@@ -63,9 +63,31 @@
       ]
     },
     {
-      "body": "Still choosing? [ielts vs pte vs oet vs toefl](/ielts-vs-pte-vs-oet-vs-toefl/). Holding a TOEFL report? The [toefl to ielts conversion](/toefl-to-ielts-conversion/) page tables both of its scales — the printed 0–120 value and the new 1–6 band — with the source and check date on every row. Already converted one score? The [full conversion tables](/bands/) and [how the conversions work](/pte-ielts-concordance/) are one click away — and for the band people ask about most, the [ielts 6.5 to pte](/bands/#ielts-6-5-to-pte) answer is laid out with its neighbouring bands. Bookmark the page and come back whenever the next score lands.",
+      "body": "Each case below has a page of its own — pick the one that matches where you are.",
       "id": "compare-link",
-      "title": "Not sure which test to take?"
+      "title": "Not sure which test to take?",
+      "items": [
+        {
+          "label": "Still choosing?",
+          "body": "The [ielts vs pte vs oet vs toefl](/ielts-vs-pte-vs-oet-vs-toefl/) comparison lays the four tests side by side."
+        },
+        {
+          "label": "Holding a TOEFL report?",
+          "body": "The [toefl to ielts conversion](/toefl-to-ielts-conversion/) page tables both of its scales — the printed 0–120 value and the new 1–6 band — with the source and check date on every row."
+        },
+        {
+          "label": "Already converted one score?",
+          "body": "The [full conversion tables](/bands/) and [how the conversions work](/pte-ielts-concordance/) are one click away."
+        },
+        {
+          "label": "The band people ask about most",
+          "body": "The [ielts 6.5 to pte](/bands/#ielts-6-5-to-pte) answer is laid out with its neighbouring bands."
+        },
+        {
+          "label": "Come back to it",
+          "body": "Bookmark the page and return whenever the next score lands."
+        }
+      ]
     }
   ],
   "closing": {

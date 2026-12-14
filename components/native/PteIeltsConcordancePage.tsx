@@ -160,7 +160,18 @@ function PteSection({ section }: { section: Section }) {
       <section className="band" id={section.id}>
         <div className="container">
           {section.photo ? (
-            <div className="split-73">
+            // A26 (route-9 column-void): the photo leads as a full-width strip
+            // above the long text instead of sitting in a 3fr column beside
+            // 1093px of text with 691px of empty column below it.
+            <>
+              <div className="by-test-photo">
+                <Photo
+                  src={section.photo.src}
+                  alt={section.photo.alt}
+                  caption={section.photo.caption}
+                  sizes="(max-width: 900px) 92vw, 1096px"
+                />
+              </div>
               <div className="doc-col">
                 <h2>{section.title}{" "}</h2>
                 <p className="section-intro">{renderRich(section.body ?? "")}{" "}</p>
@@ -184,8 +195,7 @@ function PteSection({ section }: { section: Section }) {
                   </ul>
                 ) : null}
               </div>
-              <Photo src={section.photo.src} alt={section.photo.alt} caption={section.photo.caption} />
-            </div>
+            </>
           ) : null}
           {src ? (
             <div className="split-73">
