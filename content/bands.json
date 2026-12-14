@@ -14,10 +14,10 @@
     {
       "id": "how-to-read",
       "title": "How to read the tables",
-      "body": "Each row is one IELTS band and the range of scores the publisher gives it on the other test. The converter answers with the low end of the range — the conservative side, the number a minimum requirement is checked against. Still choosing which test to sit? Read our [IELTS vs PTE vs OET vs TOEFL comparison](/ielts-vs-pte-vs-oet-vs-toefl/).",
+      "body": "Each row is one IELTS band and the range of scores the publisher gives it on the other test. The converter answers with the low end of the range, the conservative side, the number a minimum requirement is checked against. Still choosing which test to sit? Read our [IELTS vs PTE vs OET vs TOEFL comparison](/ielts-vs-pte-vs-oet-vs-toefl/).",
       "aside": {
         "title": "Worked example",
-        "body": "A PTE 67 sits in Pearson's 7.0 row, 63–70 — the converter answers band 7.0, read straight off that one row."
+        "body": "A PTE 67 sits in Pearson's 7.0 row, 63–70: the converter answers band 7.0, read straight off that one row."
       }
     },
     {
@@ -28,7 +28,7 @@
     {
       "id": "det-table",
       "title": "IELTS and the Duolingo English Test",
-      "body": "Duolingo's comparison chart covers every score from 10 to 160, so no DET score is refused here. The chart's bottom label spans IELTS \"0–4\" at DET 10–55; this site prints those scores as \"< 4.0\". At the top, DET 160 carries IELTS 8.5–9, and the site answers 8.5 — the lower band, the conservative read. Each DET score's straight answer is on its own [duolingo to ielts conversion](/duolingo-english-test-ielts-equivalent/) page."
+      "body": "Duolingo's comparison chart covers every score from 10 to 160, so no DET score is refused here. The chart's bottom label spans IELTS \"0–4\" at DET 10–55; this site prints those scores as \"< 4.0\". At the top, DET 160 carries IELTS 8.5–9, and the site answers 8.5, the lower band, the conservative read. Each DET score's straight answer is on its own [duolingo to ielts conversion](/duolingo-english-test-ielts-equivalent/) page."
     },
     {
       "id": "toefl-table",
@@ -51,7 +51,7 @@
     },
     {
       "id": "ielts-6-5-to-pte",
-      "title": "What is IELTS 6.5 in PTE? 55–62 — the converter answers 55",
+      "title": "What is IELTS 6.5 in PTE? 55–62, the converter answers 55",
       "body": "Pearson's July 2025 PTE Academic concordance study maps IELTS 6.5 to PTE 55–62. Read the way the converter reads it, IELTS 6.5 is a PTE 55. The band sits between its neighbours: IELTS 6.0 maps to PTE 47–54 and IELTS 7.0 maps to PTE 63–70, so 55 is the first PTE score that reads as band 6.5, and 63 is where the 7.0 row takes over."
     },
     {
@@ -62,7 +62,7 @@
     {
       "id": "why-a-range",
       "title": "Why a range, not a single score",
-      "body": "The tests score at different grains: IELTS moves in half-band steps, PTE Academic in whole points. A concordance can only be exact to the band — one IELTS band maps onto a range of PTE scores — so the honest answer is a range, not a single number pretending to precision. IELTS 7.0 maps to PTE 63–70: a 63 and a 70 sit in the same band."
+      "body": "The tests score at different grains: IELTS moves in half-band steps, PTE Academic in whole points. A concordance can only be exact to the band, one IELTS band maps onto a range of PTE scores, so the honest answer is a range, not a single number pretending to precision. IELTS 7.0 maps to PTE 63–70: a 63 and a 70 sit in the same band."
     },
     {
       "id": "conservative-low",
@@ -83,11 +83,11 @@
   "faq": [
     {
       "question": "What PTE score is IELTS 6.5?",
-      "answer": "55–62, read off the 6.5 row in the table above — the same rows the [home-page converter](/) uses. The neighbouring rows read IELTS 6.0 as PTE 47–54 and IELTS 7.0 as PTE 63–70; every band sits in the tables above with its source and check date."
+      "answer": "55–62, read off the 6.5 row in the table above, the same rows the [home-page converter](/) uses. The neighbouring rows read IELTS 6.0 as PTE 47–54 and IELTS 7.0 as PTE 63–70; every band sits in the tables above with its source and check date."
     },
     {
       "question": "Which number should I check a minimum against?",
-      "answer": "The number the converter prints on its answer slip. The section above — \"How the low end answers a minimum requirement\" — walks through why that number is the safe side for a university or visa minimum."
+      "answer": "The number the converter prints on its answer slip. The section above, \"How the low end answers a minimum requirement\", walks through why that number is the safe side for a university or visa minimum."
     },
     {
       "question": "Why does the PTE table start at 24?",
@@ -95,11 +95,11 @@
     },
     {
       "question": "Why do three IELTS bands share one TOEFL range?",
-      "answer": "ETS's published tables tie IELTS 8.0, 8.5 and 9.0 to the same printed 0–120 range, 114–120. The site answers 8.0 — the lowest band the range can back."
+      "answer": "ETS's published tables tie IELTS 8.0, 8.5 and 9.0 to the same printed 0–120 range, 114–120. The site answers 8.0, the lowest band the range can back."
     },
     {
       "question": "Another site shows different numbers. Which table is right?",
-      "answer": "Tables change. The most common disagreement is PTE: the 2021 Pearson table, still copied on many sites, put IELTS 7.0 at PTE 79–83; the July 2025 study puts it at 63–70. Check the date on any table you rely on — every table here carries one."
+      "answer": "Tables change. The most common disagreement is PTE: the 2021 Pearson table, still copied on many sites, put IELTS 7.0 at PTE 79–83; the July 2025 study puts it at 63–70. Check the date on any table you rely on, every table here carries one."
     }
   ],
   "schema": {

@@ -192,7 +192,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 sizes="(max-width: 900px) 92vw, 1096px"
                 src="/images/study-desk.jpg"
                 alt="A person works at a bright desk on a laptop, a letterboard sign reading Make it happen and a desk lamp beside them."
-                caption="A printed score report and the application form it feeds: the band the tool answers is the one those forms ask for, read off the publisher's own table — never guessed."
+                caption="A printed score report and the application form it feeds: the band the tool answers is the one those forms ask for, read off the publisher's own table, never guessed."
               />
             </div>
           </div>

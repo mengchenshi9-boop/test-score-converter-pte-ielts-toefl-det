@@ -219,7 +219,7 @@ function CompareSection({ section }: { section: Section }) {
           <Photo
             src="/images/classroom-writing.jpg"
             alt="A student writes in a workbook with a pencil at a classroom desk, a water bottle at hand."
-            caption="The at-home option: Duolingo's test runs on any quiet desk with a browser — a real sit, a real score."
+            caption="The at-home option: Duolingo's test runs on any quiet desk with a browser: a real sit, a real score."
           />
         </div>
       </section>
@@ -232,11 +232,11 @@ function CompareSection({ section }: { section: Section }) {
           <h2>{section.title}{" "}</h2>
           {section.body ? richParas(section.body) : null}
           {(section.items ?? []).length ? (
-            <ul className="source-list" aria-label={section.title}>
+            <ul className="src-list src-list-one" aria-label={section.title}>
               {section.items!.map((item) => (
-                <li key={item.title}>
-                  <strong>{item.title}{" "}</strong>
-                  <span>{renderRich(item.body)}{" "}</span>
+                <li key={item.title} className="src-item">
+                  <h3>{item.title}{" "}</h3>
+                  <p>{renderRich(item.body)}{" "}</p>
                 </li>
               ))}
             </ul>

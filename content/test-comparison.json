@@ -24,7 +24,7 @@
     {
       "id": "at-a-glance",
       "title": "The four tests at a glance",
-      "body": "Each test scores on its own scale, which is why a converter exists at all. The scales below are the published ones. OET reports a score out of 500 as one of five grades, A to E ([OET](https://oet.com/test/results-and-scoring)). The Duolingo English Test scores on a 10–160 scale, and TOEFL iBT on the 0–120 scale it used before January 2026 — ETS has since moved it to 1–6 in half-point steps, with the comparable 0–120 value still printed on score reports during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)).",
+      "body": "Each test scores on its own scale, which is why a converter exists at all. The scales below are the published ones. OET reports a score out of 500 as one of five grades, A to E ([OET](https://oet.com/test/results-and-scoring)). The Duolingo English Test scores on a 10–160 scale, and TOEFL iBT on the 0–120 scale it used before January 2026, ETS has since moved it to 1–6 in half-point steps, with the comparable 0–120 value still printed on score reports during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)).",
       "table": {
         "caption": "The published scales",
         "columns": [
@@ -104,7 +104,7 @@
           "title": "OET"
         },
         {
-          "body": "Each of the four sections is scored 1–6, and the overall score is the average of those four, rounded to the nearest half band — not their sum, the way the old 0–120 scale worked ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)). A long-standing standard for United States universities, entirely computer-based, with recorded speaking responses.",
+          "body": "Each of the four sections is scored 1–6, and the overall score is the average of those four, rounded to the nearest half band, not their sum, the way the old 0–120 scale worked ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)). A long-standing standard for United States universities, entirely computer-based, with recorded speaking responses.",
           "title": "TOEFL iBT"
         }
       ]
@@ -112,7 +112,7 @@
     {
       "id": "oet-guide",
       "title": "OET in detail: grades and what they mean in IELTS terms",
-      "body": "OET (the Occupational English Test) is run by CBLA (Cambridge Boxhill Language Assessment). It is taken almost entirely by healthcare professionals — nurses, doctors, dentists, pharmacists and allied-health staff — because every listening, reading, writing and speaking task is set in a healthcare workplace: a referral letter, a patient consultation.\n\nRegulators and migration authorities in the United Kingdom, Ireland, Australia, New Zealand and beyond accept it for registration.\n\nPick OET when your regulator, employer or visa route names it, and when you would rather be tested on language you already use at work than on general academic English. Pick IELTS, PTE or TOEFL when your institution is a general university that does not accept OET.\n\nThe grades map to IELTS bands like this ([OET](https://oet.com/test/results-and-scoring), whose [published benchmarking chart](https://cdn-aus.aglty.io/oet/upload/OET%20Results%20Benchmarking%20IELTS_A4_Digital.jpg) plots each grade beside its IELTS band), and for the reverse direction of any of these tests [see the band tables](/bands/):",
+      "body": "OET (the Occupational English Test) is run by CBLA (Cambridge Boxhill Language Assessment). It is taken almost entirely by healthcare professionals, nurses, doctors, dentists, pharmacists and allied-health staff, because every listening, reading, writing and speaking task is set in a healthcare workplace: a referral letter, a patient consultation.\n\nRegulators and migration authorities in the United Kingdom, Ireland, Australia, New Zealand and beyond accept it for registration.\n\nPick OET when your regulator, employer or visa route names it, and when you would rather be tested on language you already use at work than on general academic English. Pick IELTS, PTE or TOEFL when your institution is a general university that does not accept OET.\n\nThe grades map to IELTS bands like this ([OET](https://oet.com/test/results-and-scoring), whose [published benchmarking chart](https://cdn-aus.aglty.io/oet/upload/OET%20Results%20Benchmarking%20IELTS_A4_Digital.jpg) plots each grade beside its IELTS band), and for the reverse direction of any of these tests [see the band tables](/bands/):",
       "table": {
         "caption": "OET grades and their usual IELTS band equivalents",
         "columns": [
@@ -171,11 +171,11 @@
     {
       "id": "oet-vs-ielts",
       "title": "Is OET easier than IELTS?",
-      "body": "Honestly: neither is easier — they test different things.",
+      "body": "Honestly: neither is easier; they test different things.",
       "items": [
         {
           "title": "OET is healthcare-specific",
-          "body": "Every listening, reading, writing and speaking task is a workplace scenario, and it reports grades A–E rather than bands — so it suits nurses, doctors and other healthcare workers being tested on the language they already use."
+          "body": "Every listening, reading, writing and speaking task is a workplace scenario, and it reports grades A–E rather than bands, so it suits nurses, doctors and other healthcare workers being tested on the language they already use."
         },
         {
           "title": "IELTS is the broader acceptance",
@@ -203,7 +203,7 @@
     {
       "id": "pte-vs-ielts",
       "title": "Is PTE easier than IELTS?",
-      "body": "PTE Academic's advantage is not a lower standard but a different experience: it is entirely machine-scored, and results usually arrive within days. The scoring itself maps band to band — IELTS 6.5 reads as PTE 55–62 — so a score stands for the same ability on both tests. Try your own number in the [home converter](/), or [browse the full band tables](/bands/).",
+      "body": "PTE Academic's advantage is not a lower standard but a different experience: it is entirely machine-scored, and results usually arrive within days. The scoring itself maps band to band, IELTS 6.5 reads as PTE 55–62, so a score stands for the same ability on both tests. Try your own number in the [home converter](/), or [browse the full band tables](/bands/).",
       "figure": {
         "label": "IELTS 6.5 reads as PTE 55–62: the same ability stands for the same band on both tests.",
         "segs": [
@@ -215,12 +215,12 @@
     {
       "id": "det-also",
       "title": "Also considering: the Duolingo English Test",
-      "body": "The Duolingo English Test scores from 10 to 160 and is taken online from home, which keeps the cost and logistics down. Acceptance is broader than it used to be, but always check the institution's list first — it is the one of the five most likely to be missing."
+      "body": "The Duolingo English Test scores from 10 to 160 and is taken online from home, which keeps the cost and logistics down. Acceptance is broader than it used to be, but always check the institution's list first, it is the one of the five most likely to be missing."
     },
     {
       "id": "how-to-choose",
       "title": "How to decide",
-      "body": "Work in this order: check which tests your institution accepts and what minimum it sets on each; among the accepted ones, pick the format that plays to your strengths — speaking to a person versus a microphone, home versus test centre; then prepare once and sit that test. Do not pick a test on rumour about difficulty: no ranking holds across every candidate. To see how a minimum on one test reads as a band or a score on another, [browse the band tables](/bands/). Once you have a result on one scale and your application asks for another, [convert it on the home page](/). Questions the comparison above does not answer go to [our contact page](/contact/)."
+      "body": "Work in this order: check which tests your institution accepts and what minimum it sets on each; among the accepted ones, pick the format that plays to your strengths, speaking to a person versus a microphone, home versus test centre; then prepare once and sit that test. Do not pick a test on rumour about difficulty: no ranking holds across every candidate. To see how a minimum on one test reads as a band or a score on another, [browse the band tables](/bands/). Once you have a result on one scale and your application asks for another, [convert it on the home page](/). Questions the comparison above does not answer go to [our contact page](/contact/)."
     }
   ],
   "faq": [
@@ -230,7 +230,7 @@
     },
     {
       "question": "What OET grade do I need for an IELTS 7.0 requirement?",
-      "answer": "Read it off the grades table above: OET grade B (350–440) is the grade whose usual IELTS equivalent covers band 7.0. But a converter cannot substitute for the institution's rule — healthcare regulators often set a minimum on each OET sub-test as well as an overall grade, which an overall-only comparison cannot answer."
+      "answer": "Read it off the grades table above: OET grade B (350–440) is the grade whose usual IELTS equivalent covers band 7.0. But a converter cannot substitute for the institution's rule, healthcare regulators often set a minimum on each OET sub-test as well as an overall grade, which an overall-only comparison cannot answer."
     },
     {
       "question": "Which test is the easiest?",
@@ -238,11 +238,11 @@
     },
     {
       "question": "I already have a score. How do I compare it with another test's scale?",
-      "answer": "Convert it. The home page's converter answers from the same published tables this page quotes — type your score, and it names the exact row it read, so you can check its work against the tables above."
+      "answer": "Convert it. The home page's converter answers from the same published tables this page quotes, type your score, and it names the exact row it read, so you can check its work against the tables above."
     },
     {
       "question": "Can I use two scores from different tests in one application?",
-      "answer": "Usually not — most institutions ask for one result from an accepted test. If you sat two tests, they will normally consider the one you nominate. Ask the institution directly; its answer overrides any general rule."
+      "answer": "Usually not, most institutions ask for one result from an accepted test. If you sat two tests, they will normally consider the one you nominate. Ask the institution directly; its answer overrides any general rule."
     }
   ],
   "schema": {

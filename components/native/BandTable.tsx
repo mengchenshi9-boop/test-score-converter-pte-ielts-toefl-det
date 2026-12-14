@@ -13,7 +13,7 @@ export function BandTable({ scaleId }: { scaleId: TestId }) {
     <div className="table-card">
       <table className="data">
         <caption>
-          IELTS band and {rangeLabel} —{" "}
+          IELTS band and {rangeLabel}:{" "}
           <a href={scale.sourceUrl} target="_blank" rel="noreferrer">
             {scale.sourceLinkLabel}
           </a>
