@@ -38,7 +38,7 @@
       "id": "old-reports",
       "timeline": true,
       "title": "How to read a score report printed before January 2026",
-      "body": "Every report dated before 21 January 2026 shows a TOEFL iBT total on the 0–120 scale — the four section scores added together, with no band beside it. That number sits on the same scale the table above reads, so to convert toefl to ielts from an old report you use the same rows as for a current one.\n\nThe timeline below marks the change of scale and the window in which the printed value keeps its meaning; the section after it asks whether a new-scale score and an old one can be compared directly.",
+      "body": "**Before 21 January 2026:** every report shows a TOEFL iBT total on the 0–120 scale — the four section scores added together, with no band beside it.\n\n**Converting that total:** it sits on the same scale the table above reads, so to convert toefl to ielts from an old report you use the same rows as for a current one.\n\n**What follows:** the timeline below marks the change of scale and the window in which the printed value keeps its meaning; the section after it asks whether a new-scale score and an old one can be compared directly.",
       "photo": {
         "src": "/images/deadline-clock-still.jpg",
         "alt": "A black analogue alarm clock standing on pale rock in low light, its face sharp against a dark background.",

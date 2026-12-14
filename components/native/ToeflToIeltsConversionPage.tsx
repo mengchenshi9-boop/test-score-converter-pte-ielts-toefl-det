@@ -87,7 +87,11 @@ function ToeflSection({ section }: { section: Section }) {
     const inner = (
       <>
         <h2>{section.title}</h2>
-        <p className="section-intro">{renderRich(section.body ?? "")}</p>
+        {(section.body ?? "").split("\n\n").filter((part) => part.trim().length > 0).map((part) => (
+          <p className="section-intro" key={part.slice(0, 32)}>
+            {renderRich(part)}
+          </p>
+        ))}
       </>
     );
     return (
