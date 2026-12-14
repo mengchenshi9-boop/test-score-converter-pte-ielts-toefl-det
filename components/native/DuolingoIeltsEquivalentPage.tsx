@@ -39,7 +39,7 @@ function DetScaleFigure() {
       </div>
       <figcaption>
         Every DET score from 10 to 160 has a row on Duolingo's chart. The pale
-        span on the left is the chart's "0–4" label — no band is named there, so
+        span on the left is the chart's "0–4" label. No band is named there, so
         this site prints those scores as &lt; 4.0.
       </figcaption>
     </figure>
@@ -76,7 +76,7 @@ function DetSection({ section }: { section: Section }) {
     );
   }
   const rows = (
-    <ul className="src-list">
+    <ul className="src-list src-list-one">
       {(section.items ?? []).map((item) => (
         <li key={item.title} className="src-item">
           <h3>{item.title}{" "}</h3>

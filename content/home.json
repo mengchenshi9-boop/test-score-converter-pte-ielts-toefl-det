@@ -1,8 +1,8 @@
 {
   "title": "PTE to IELTS Converter – Convert PTE, IELTS, TOEFL & DET Scores",
-  "description": "Convert a PTE score to IELTS instantly — or between TOEFL and Duolingo. Each equivalent score shows its official source and check date. Free, no sign-up.",
+  "description": "Convert a PTE score to IELTS instantly, or between TOEFL and Duolingo. Each equivalent score shows its official source and check date. Free, no sign-up.",
   "h1": "PTE to IELTS Converter",
-  "heroText": "Enter a score from any of the four big English proficiency tests — PTE Academic, IELTS, TOEFL iBT or the Duolingo English Test — and this PTE to IELTS converter shows its equivalent on the scale your application asks for. Every result carries the official source behind the number and the date it was checked, so you can put it on a form with confidence. Free, no account needed, and nothing you type leaves your browser.",
+  "heroText": "Enter a score from any of the four big English proficiency tests (PTE Academic, IELTS, TOEFL iBT or the Duolingo English Test) and this PTE to IELTS converter shows its equivalent on the scale your application asks for. Every result carries the official source behind the number and the date it was checked, so you can put it on a form with confidence. Free, no account needed, and nothing you type leaves your browser.",
   "ctas": [
     {
       "label": "Convert a score now",
@@ -42,11 +42,11 @@
     {
       "id": "data-sources",
       "title": "Where the numbers come from",
-      "body": "Every conversion is read off the test publishers' own concordance tables — the published comparisons that map one test's scale onto another's.\n\nInstitutions set their own minimum scores, so treat every equivalent as indicative and confirm it with the place you are applying to.\n\nWhen the publishers update a table, the check date shown with every result moves with it.\n\nThis site is independent and not affiliated with Pearson, IELTS, ETS or Duolingo — see our [Terms of Use](/terms/).",
+      "body": "Every conversion is read off the test publishers' own concordance tables: the published comparisons that map one test's scale onto another's.\n\nInstitutions set their own minimum scores, so treat every equivalent as indicative and confirm it with the place you are applying to.\n\nWhen the publishers update a table, the check date shown with every result moves with it.\n\nThis site is independent and not affiliated with Pearson, IELTS, ETS or Duolingo; see our [Terms of Use](/terms/).",
       "items": [
         {
           "label": "PTE Academic",
-          "body": "Scores run from 10 to 90 — [Pearson's own score guide](https://www.pearsonpte.com/scoreguide) sets them and shows how a score sits against [CEFR levels](https://www.pearsonpte.com/pte-academic/scoring/understand-your-score/)."
+          "body": "Scores run from 10 to 90: [Pearson's own score guide](https://www.pearsonpte.com/scoreguide) sets them and shows how a score sits against [CEFR levels](https://www.pearsonpte.com/pte-academic/scoring/understand-your-score/)."
         },
         {
           "label": "IELTS",
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "body": "Each case below has a page of its own — pick the one that matches where you are.",
+      "body": "Each case below has a page of its own: pick the one that matches where you are.",
       "id": "compare-link",
       "title": "Not sure which test to take?",
       "items": [
@@ -73,7 +73,7 @@
         },
         {
           "label": "Holding a TOEFL report?",
-          "body": "The [toefl to ielts conversion](/toefl-to-ielts-conversion/) page tables both of its scales — the printed 0–120 value and the new 1–6 band — with the source and check date on every row."
+          "body": "The [toefl to ielts conversion](/toefl-to-ielts-conversion/) page tables both of its scales (the printed 0–120 value and the new 1–6 band) with the source and check date on every row."
         },
         {
           "label": "Already converted one score?",
@@ -91,30 +91,30 @@
     }
   ],
   "closing": {
-    "line": "Got a score in hand? The converter is right above — one number in, one cited equivalent out.",
+    "line": "Got a score in hand? The converter is right above: one number in, one cited equivalent out.",
     "action": "Type your score",
     "href": "#converter"
   },
   "faq": [
     {
       "question": "Is a converted score something I can submit?",
-      "answer": "No. It is a reference reading of the score you hold — check a required minimum with it, and sit the test when an application wants an official result."
+      "answer": "No. It is a reference reading of the score you hold: check a required minimum with it, and sit the test when an application wants an official result."
     },
     {
       "question": "Do I need an account, and do you keep my score?",
-      "answer": "No account, no upload: the conversion runs in your browser and the number is never stored — details on our [privacy page](/privacy/)."
+      "answer": "No account, no upload: the conversion runs in your browser and the number is never stored; details on our [privacy page](/privacy/)."
     },
     {
       "question": "How long are converted scores valid for?",
-      "answer": "Scores are generally valid for two years; institutions may set other limits, and a conversion never extends them — confirm with the institution before you apply."
+      "answer": "Scores are generally valid for two years; institutions may set other limits, and a conversion never extends them; confirm with the institution before you apply."
     },
     {
       "question": "Is this an official converter?",
       "answer": "No. It reads the publishers' own tables, cites the source of every number, and is not run or endorsed by Pearson, IELTS, ETS or Duolingo."
     },
     {
-      "question": "Something looks wrong — can I flag it?",
-      "answer": "Yes — [write to us](/contact/) with the score you entered, the direction and what you expected, and we will check the table."
+      "question": "Something looks wrong: can I flag it?",
+      "answer": "Yes: [write to us](/contact/) with the score you entered, the direction and what you expected, and we will check the table."
     }
   ],
   "schema": {

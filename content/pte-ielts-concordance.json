@@ -2,7 +2,7 @@
   "title": "PTE to IELTS Concordance – Official Table, Source & Date",
   "description": "The official Pearson PTE Academic to IELTS concordance table in full, with the source named, the date checked, and how to read it correctly.",
   "h1": "PTE to IELTS Concordance: The Official Pearson Table",
-  "heroText": "A concordance is the score correspondence a test owner publishes between its own test and another — here, Pearson's official mapping between PTE Academic scores on the 10–90 scale and IELTS bands on the 0–9 scale. It is not a guess, a forum estimate or an agency's rule of thumb. This page gives the full official table with the source named and the date we checked it, explains how reading the concordance differs from converting a single score, and then hands you to the converter for your own number.",
+  "heroText": "A concordance is the score correspondence a test owner publishes between its own test and another, here, Pearson's official mapping between PTE Academic scores on the 10–90 scale and IELTS bands on the 0–9 scale. It is not a guess, a forum estimate or an agency's rule of thumb. This page gives the full official table with the source named and the date we checked it, explains how reading the concordance differs from converting a single score, and then hands you to the converter for your own number.",
   "ctas": [
     {
       "label": "All four tests' band tables",
@@ -18,7 +18,7 @@
     {
       "id": "direct-answers",
       "title": "Quick answers to the scores people ask about",
-      "body": "The questions this table gets asked most, answered straight from the official rows — the same figures the converter returns.",
+      "body": "The questions this table gets asked most, answered straight from the official rows, the same figures the converter returns.",
       "items": [
         {
           "title": "What is PTE 65 in IELTS?",
@@ -34,34 +34,52 @@
         },
         {
           "title": "What is IELTS 6.0 in PTE?",
-          "body": "**47–54.** That range is the whole answer — the table gives a row, not a single score."
+          "body": "**47–54.** That range is the whole answer, the table gives a row, not a single score."
         }
       ]
     },
     {
       "id": "the-official-table",
       "title": "The official Pearson concordance table",
-      "body": "The table below is the concordance Pearson published in its July 2025 report, taken from [pearsonpte.com](https://www.pearsonpte.com/). We last checked it against that source on 29 November 2026. Read a PTE score range on the left to find the IELTS band it concords to on the right.\n\nOne part of the table deserves a note before you scan it: Pearson's study concords PTE scores from 24 upward. Below 24, no IELTS equivalence is defined — not because the level is untested, but because the concordance does not extend that far down. A PTE score in that range simply has no official IELTS reading."
+      "body": "The table below is the concordance Pearson published in its July 2025 report, taken from [pearsonpte.com](https://www.pearsonpte.com/). We last checked it against that source on 29 November 2026. Read a PTE score range on the left to find the IELTS band it concords to on the right.\n\nOne part of the table deserves a note before you scan it: Pearson's study concords PTE scores from 24 upward. Below 24, no IELTS equivalence is defined, not because the level is untested, but because the concordance does not extend that far down. A PTE score in that range simply has no official IELTS reading."
     },
     {
       "id": "comparison-table",
       "title": "The same official table read the other way: IELTS band to PTE range",
-      "body": "The table above reads the direction a PTE result usually arrives from: find the score, read the band. Read the same official rows the other way, they answer the opposite question — what PTE score an IELTS requirement asks for. The last column is the figure the converter answers with, the row's low end: the conservative side to check a minimum against."
+      "body": "The table above reads the direction a PTE result usually arrives from: find the score, read the band. Read the same official rows the other way, they answer the opposite question, what PTE score an IELTS requirement asks for. The last column is the figure the converter answers with, the row's low end: the conservative side to check a minimum against."
     },
     {
       "id": "concordance-vs-conversion",
       "title": "Reading the concordance vs converting one score",
-      "body": "The concordance and a conversion answer different questions with the same underlying table.\n\nThe concordance is the whole-range statement: it maps every band on one scale to its range on the other, and you read it when you need the correspondence as a rule — checking whether a PTE 65 'counts as' an IELTS 7.0, comparing two requirement lists written on different scales, or setting an expectation before results arrive.\n\nA conversion is the single-score act: you have one PTE result on your score report and you want its IELTS reading right now, for one form.\n\nWhich one an application form wants is usually obvious from its wording. If the form asks 'what is the IELTS equivalent of your PTE score?', it wants a converted figure — read your row off the table above. If it asks whether you meet 'IELTS 7.0 or equivalent', it wants you to check the concordance row for band 7.0 — 63–70. And if the institution publishes its own minimum PTE score directly, that stated requirement governs your application: institutions are free to set their own PTE cutoffs, and theirs outrank the concordance in their own forms."
+      "body": "The concordance and a conversion answer different questions with the same underlying table.\n\nThe concordance is the whole-range statement: it maps every band on one scale to its range on the other, and you read it when you need the correspondence as a rule, checking whether a PTE 65 'counts as' an IELTS 7.0, comparing two requirement lists written on different scales, or setting an expectation before results arrive.\n\nA conversion is the single-score act: you have one PTE result on your score report and you want its IELTS reading right now, for one form.\n\nWhich one an application form wants is usually obvious from its wording. If the form asks 'what is the IELTS equivalent of your PTE score?', it wants a converted figure, read your row off the table above. If it asks whether you meet 'IELTS 7.0 or equivalent', it wants you to check the concordance row for band 7.0, 63–70. And if the institution publishes its own minimum PTE score directly, that stated requirement governs your application: institutions are free to set their own PTE cutoffs, and theirs outrank the concordance in their own forms."
     },
     {
       "id": "how-this-page-fits",
       "title": "This page, the band tables and the converter",
-      "body": "This site carries three overlapping things, and it helps to know which one you are on. The [band tables for all four tests](/bands/) are the reference hub: PTE, IELTS, TOEFL and the Duolingo English Test side by side, plus CEFR levels. The converter on the [home page](/) takes a score in any direction among the four tests and returns the equivalent with its source and check date attached. This page is narrower and deeper on purpose: it is the PTE–IELTS concordance itself — the one official table, its provenance, and how to read it — for the visitor who searched for that word. If you want to know why two tests on different scales can be linked at all, and what a concordance table is statistically doing, [how conversions work](#how-conversions-work) covers that."
+      "body": "This site carries three overlapping things, and it helps to know which one you are on.",
+      "items": [
+        {
+          "title": "The band tables",
+          "body": "The [band tables for all four tests](/bands/) are the reference hub: PTE, IELTS, TOEFL and the Duolingo English Test side by side, plus CEFR levels."
+        },
+        {
+          "title": "The converter",
+          "body": "The converter on the [home page](/) takes a score in any direction among the four tests and returns the equivalent with its source and check date attached."
+        },
+        {
+          "title": "This page",
+          "body": "This page is narrower and deeper on purpose: it is the PTE–IELTS concordance itself, the one official table, its provenance, and how to read it, for the visitor who searched for that word."
+        },
+        {
+          "title": "Why linking works",
+          "body": "If you want to know why two tests on different scales can be linked at all, and what a concordance table is statistically doing, [how conversions work](#how-conversions-work) covers that."
+        }
+      ]
     },
     {
       "id": "converter",
       "title": "Convert your own score",
-      "body": "The converter lives on its own page, running the same engine as the rest of the site, pointed at the PTE–IELTS table you have just read. Type your PTE score there and it returns the IELTS band with the source and check date shown beside the result — the same figures as the table above, applied to your number.",
+      "body": "The converter lives on its own page, running the same engine as the rest of the site, pointed at the PTE–IELTS table you have just read. Type your PTE score there and it returns the IELTS band with the source and check date shown beside the result, the same figures as the table above, applied to your number.",
       "cta": {
         "label": "Type your score",
         "href": "/"
@@ -76,7 +94,7 @@
     {
       "id": "how-conversions-work",
       "title": "How conversions work: the method and the sources",
-      "body": "Publishers publish concordance tables precisely so scores can be compared across tests. This site reads them and adds nothing: two reads do the whole job, and both go through the IELTS band.\n\nThe tests score at different granularities — IELTS in half bands, PTE Academic in whole points, the Duolingo English Test in fives, and TOEFL iBT in whole points on its printed scale. A conversion can only be as fine as its table: the honest answer is a band's range, not a decimal that pretends to be exact. When your input sits between the steps a real score takes, the converter snaps it to the nearest real step and says so on the slip. The [full conversion tables](/bands/) list every row, each with its publisher and check date.",
+      "body": "Publishers publish concordance tables precisely so scores can be compared across tests. This site reads them and adds nothing: two reads do the whole job, and both go through the IELTS band.\n\nThe tests score at different granularities, IELTS in half bands, PTE Academic in whole points, the Duolingo English Test in fives, and TOEFL iBT in whole points on its printed scale. A conversion can only be as fine as its table: the honest answer is a band's range, not a decimal that pretends to be exact. When your input sits between the steps a real score takes, the converter snaps it to the nearest real step and says so on the slip. The [full conversion tables](/bands/) list every row, each with its publisher and check date.",
       "steps": [
         {
           "title": "Find the published band",
@@ -84,7 +102,7 @@
         },
         {
           "title": "Read the other table at the same band",
-          "body": "The target test's row for that band gives the equivalent range — Duolingo's chart puts band 7.0 at DET 130–135."
+          "body": "The target test's row for that band gives the equivalent range, Duolingo's chart puts band 7.0 at DET 130–135."
         },
         {
           "title": "Report the band's low end",
@@ -94,7 +112,7 @@
       "photo": {
         "src": "/images/dictionary-entry-closeup.jpg",
         "alt": "Macro of an English dictionary page with one highlighted entry; the surrounding definitions fall out of focus.",
-        "caption": "The published tables speak in bands and half bands — the converter answers inside the row the publisher printed, never between two rows."
+        "caption": "The published tables speak in bands and half bands, the converter answers inside the row the publisher printed, never between two rows."
       },
       "items": [
         {
@@ -111,7 +129,7 @@
         },
         {
           "title": "It can age",
-          "body": "Publishers update their tables — Pearson's July 2025 study replaced the 2021 one. Every result on this site shows the date its table was last checked."
+          "body": "Publishers update their tables, Pearson's July 2025 study replaced the 2021 one. Every result on this site shows the date its table was last checked."
         }
       ],
       "sources": {
@@ -119,26 +137,26 @@
         "body": "Every table on this site is read from the publisher's own page. All four were re-read on 2026-11-29.",
         "items": [
           {
-            "title": "Pearson — PTE Academic",
+            "title": "Pearson: PTE Academic",
             "body": "Concordance study summary, July 2025 (PDF): the overall table this site's PTE rows come from. [pearsonpte.com](https://www.pearsonpte.com/content/dam/ELL/pte/pearsonpte/pdfs/Concordance-study-summary-pte-academic-july-2025.pdf)"
           },
           {
-            "title": "Duolingo — Duolingo English Test",
+            "title": "Duolingo: Duolingo English Test",
             "body": "Overall score comparison chart, read row by row. [englishtest.duolingo.com](https://englishtest.duolingo.com/test_takers/scores)"
           },
           {
-            "title": "ETS — TOEFL iBT",
+            "title": "ETS: TOEFL iBT",
             "body": "The score scale update page and its linked research report (Table B1 gives IELTS bands against the 1–6 scale). [ets.org](https://www.ets.org/toefl/institutions/ibt/score-scale-update.html)"
           },
           {
-            "title": "IELTS — band scale",
+            "title": "IELTS: band scale",
             "body": "The band scale's own reference: what each of the nine bands describes. [ielts.org](https://ielts.org/)"
           }
         ],
         "photo": {
           "src": "/images/proficiency-certificate.jpg",
           "alt": "A 1932 university Certificate of Proficiency examination document photographed flat: printed headings, handwritten name and subjects, a red crest.",
-          "caption": "Every figure above traces to a page a publisher keeps — each source below carries the date this site last checked it."
+          "caption": "Every figure above traces to a page a publisher keeps, each source below carries the date this site last checked it."
         }
       }
     }
@@ -146,15 +164,15 @@
   "faq": [
     {
       "question": "Is the Pearson concordance a joint agreement with IELTS?",
-      "answer": "No. The concordance is published by Pearson alone, from its own comparison study, as the official statement of how PTE Academic scores correspond to IELTS bands. IELTS's co-owners do not publish the table themselves. That is why some institutions quote it and others set their own minimum scores on each test instead — both practices are common, and the institution's own published requirement is the one that governs your application."
+      "answer": "No. The concordance is published by Pearson alone, from its own comparison study, as the official statement of how PTE Academic scores correspond to IELTS bands. IELTS's co-owners do not publish the table themselves. That is why some institutions quote it and others set their own minimum scores on each test instead, both practices are common, and the institution's own published requirement is the one that governs your application."
     },
     {
       "question": "What if Pearson publishes a newer concordance?",
-      "answer": "The July 2025 table is the version currently published at pearsonpte.com as of the check date shown above the table. If Pearson replaces it, the figures here would be out of date — which is why every number on this site carries a named source and a check date: you can see exactly how fresh the table you are relying on is, and the converter reads from the same checked dataset."
+      "answer": "The July 2025 table is the version currently published at pearsonpte.com as of the check date shown above the table. If Pearson replaces it, the figures here would be out of date, which is why every number on this site carries a named source and a check date: you can see exactly how fresh the table you are relying on is, and the converter reads from the same checked dataset."
     },
     {
       "question": "Is this how the official bodies convert scores themselves?",
-      "answer": "No. The tables are reference material, not a service: none of the four bodies converts an applicant's score or publishes cross-test arithmetic — each pairs whole bands, and the institution that receives a score does the reading. This site follows the same reading; where a table has no row there is nothing to read, and the converter refuses rather than estimate."
+      "answer": "No. The tables are reference material, not a service: none of the four bodies converts an applicant's score or publishes cross-test arithmetic, each pairs whole bands, and the institution that receives a score does the reading. This site follows the same reading; where a table has no row there is nothing to read, and the converter refuses rather than estimate."
     },
     {
       "question": "Why does the converter refuse some scores?",
@@ -162,11 +180,11 @@
     },
     {
       "question": "Why do other sites show different numbers?",
-      "answer": "Mostly because they copy older tables. The 2021 Pearson concordance, still widely reproduced, put IELTS 7.0 at PTE 79–83; the July 2025 study puts it at 63–70 — so a PTE 63 that sat in band 5.5 on the old table (58–64) reads 7.0 now. Check the date on any conversion you rely on."
+      "answer": "Mostly because they copy older tables. The 2021 Pearson concordance, still widely reproduced, put IELTS 7.0 at PTE 79–83; the July 2025 study puts it at 63–70, so a PTE 63 that sat in band 5.5 on the old table (58–64) reads 7.0 now. Check the date on any conversion you rely on."
     },
     {
       "question": "Do all PTE scores between 24 and 90 have an IELTS reading?",
-      "answer": "Yes. The published comparison covers every PTE score from 24 up to 90, and each score falls inside exactly one band's range — a 63 and a 70 are both band 7.0. What the table cannot do is split inside a range: the honest reading is the band itself, and when a minimum is being checked the converter answers the band's low end."
+      "answer": "Yes. The published comparison covers every PTE score from 24 up to 90, and each score falls inside exactly one band's range, a 63 and a 70 are both band 7.0. What the table cannot do is split inside a range: the honest reading is the band itself, and when a minimum is being checked the converter answers the band's low end."
     },
     {
       "question": "Which direction should I read the concordance?",

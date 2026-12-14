@@ -34,7 +34,7 @@ function PteConcordanceTable() {
     <div className="table-card">
       <table className="data">
         <caption>
-          PTE Academic score and IELTS band —{" "}
+          PTE Academic score and IELTS band:{" "}
           <a href={scale.sourceUrl} target="_blank" rel="noreferrer">
             {scale.sourceLinkLabel}
           </a>
@@ -71,7 +71,7 @@ function BandRangeTable() {
     <div className="table-card">
       <table className="data">
         <caption>
-          IELTS band and the PTE Academic range it concords to — same rows as
+          IELTS band and the PTE Academic range it concords to, same rows as
           the table above,{" "}
           <a href={scale.sourceUrl} target="_blank" rel="noreferrer">
             {scale.sourceLinkLabel}
@@ -261,6 +261,16 @@ function PteSection({ section }: { section: Section }) {
           {paragraphs(section.body ?? "").map((para) => (
             <p key={para.slice(0, 24)}>{renderRich(para)}{" "}</p>
           ))}
+          {(section.items ?? []).length ? (
+            <ul className="src-list">
+              {(section.items ?? []).map((item) => (
+                <li key={item.title} className="src-item">
+                  <h3>{item.title}{" "}</h3>
+                  <p>{renderRich(item.body)}{" "}</p>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       </div>
     </section>
@@ -319,7 +329,7 @@ export default function PteIeltsConcordancePage({ content, config }: NativeRoute
 
           <section className="band" id="closing">
             <div className="container doc-col">
-              <p className="section-intro">That is the whole concordance — the converter turns it into your number in one step.</p>
+              <p className="section-intro">That is the whole concordance: the converter turns it into your number in one step.</p>
               <div className="section-actions">
                 <a className="btn-primary" href="#converter">Type your score</a>
               </div>

@@ -2,7 +2,7 @@
   "title": "Contact – Pte to Ielts Converter",
   "description": "Write to the site's owner about a result that looks wrong, a missing feature, or a privacy question.",
   "h1": "Contact",
-  "heroText": "This site is run by its owner, who reads every message sent through the form below. Messages are kept only so the owner can reply — 12 months, then deleted (see the [privacy policy](/privacy/)).",
+  "heroText": "This site is run by its owner, who reads every message sent through the form below. Messages are kept only so the owner can reply, 12 months, then deleted (see the [privacy policy](/privacy/)).",
   "ctas": [],
   "sections": [
     {
@@ -12,7 +12,7 @@
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the score you typed, the direction, and what you expected — an official-table quote speeds the check."
+          "body": "Include the score you typed, the direction, and what you expected, an official-table quote speeds the check."
         },
         {
           "title": "A missing feature",
@@ -20,7 +20,7 @@
         },
         {
           "title": "A privacy or deletion request",
-          "body": "Say what you believe was stored — score inputs are never stored, so there is usually nothing to delete."
+          "body": "Say what you believe was stored, score inputs are never stored, so there is usually nothing to delete."
         }
       ]
     },

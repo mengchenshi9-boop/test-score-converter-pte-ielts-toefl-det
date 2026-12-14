@@ -212,8 +212,11 @@ p, li, dd, dt { text-wrap: pretty; }
 .doc-col p, .doc-col li { font-size: 18px; }
 .stage-slim { padding-block: var(--space-4) var(--space-2); }
 .doc-body { padding-block: var(--space-3) var(--space-5); }
-.doc-body section { margin-top: var(--space-4); }
-.doc-body h2 { margin-bottom: var(--space-2); }
+.doc-body section { padding-top: var(--space-4); }
+/* One section rhythm with the band pages: the h2 keeps no extra top margin
+   of its own (the band pages' h2 margin is zeroed by frame), so every page's
+   section content sits var(--space-4) under its section edge. */
+.doc-body h2 { margin-block-start: 0; margin-bottom: var(--space-2); }
 .doc-col .lede { max-width: 600px; }
 
 /* Owner measure (home, orq_r1x5uqsozl): top-level prose paragraphs cap at
@@ -267,6 +270,11 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
 .src-item { background: var(--surface); border-radius: 14px; padding: 16px 18px; }
 .src-item h3 { font-size: 16px; margin: 0 0 6px; }
 .src-item p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+/* Single-column variant (design-floor prose-measure): when a page's source
+   rows carry the section's reading text, one column keeps each card's
+   paragraph inside the 45–75-characters-a-line measure; two columns run
+   ~30 characters a line. */
+.src-list-one { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 900px) {
   .src-list { grid-template-columns: minmax(0, 1fr); }
 }

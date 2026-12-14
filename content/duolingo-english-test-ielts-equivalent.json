@@ -1,8 +1,8 @@
 {
   "title": "Duolingo English Test to IELTS Equivalent – Score Table",
-  "description": "Convert any Duolingo English Test score to its IELTS equivalent, straight from Duolingo's own chart — every score from 10 to 160.",
+  "description": "Convert any Duolingo English Test score to its IELTS equivalent, straight from Duolingo's own chart, every score from 10 to 160.",
   "h1": "Duolingo English Test to IELTS equivalent",
-  "heroText": "Duolingo publishes a comparison chart that maps every DET score from 10 to 160 onto an IELTS band. The table below is that chart, row by row, as this site reads it — and the converter on the home page turns any single score the same way.",
+  "heroText": "Duolingo publishes a comparison chart that maps every DET score from 10 to 160 onto an IELTS band. The table below is that chart, row by row, as this site reads it, and the converter on the home page turns any single score the same way.",
   "ctas": [
     {
       "label": "Convert your DET score",
@@ -14,7 +14,7 @@
     {
       "id": "det-table",
       "title": "The published rows, DET to IELTS",
-      "body": "The converter answers with the low end of each published range — the side a minimum requirement is checked against. Read from [Duolingo's own comparison chart](https://englishtest.duolingo.com/test_takers/scores). DET pairs with the other tests through the same IELTS pivot; Pearson's own PTE–IELTS table, for instance, is published in full on the [official concordance page](/pte-ielts-concordance/). For the band people ask about most, the [ielts 6.5 to pte](/bands/#ielts-6-5-to-pte) answer — PTE 55–62 — sits with its neighbouring bands on the conversion-tables page."
+      "body": "The converter answers with the low end of each published range, the side a minimum requirement is checked against. Read from [Duolingo's own comparison chart](https://englishtest.duolingo.com/test_takers/scores). DET pairs with the other tests through the same IELTS pivot; Pearson's own PTE–IELTS table, for instance, is published in full on the [official concordance page](/pte-ielts-concordance/). For the band people ask about most, the [ielts 6.5 to pte](/bands/#ielts-6-5-to-pte) answer, PTE 55–62, sits with its neighbouring bands on the conversion-tables page."
     },
     {
       "id": "at-a-glance",
@@ -22,11 +22,11 @@
       "items": [
         {
           "title": "DET 95 → IELTS 5.5",
-          "body": "Duolingo's chart puts DET 95–100 in band 5.5. This site answers the low end of the range, so a 95 reads as IELTS 5.5 — check yours in the converter above."
+          "body": "Duolingo's chart puts DET 95–100 in band 5.5. This site answers the low end of the range, so a 95 reads as IELTS 5.5; check yours in the converter above."
         },
         {
           "title": "DET 140 → IELTS 7.5",
-          "body": "Duolingo's chart puts DET 140–145 in band 7.5. Answering the low end, the site reads a 140 as IELTS 7.5 — enter it in the converter above."
+          "body": "Duolingo's chart puts DET 140–145 in band 7.5. Answering the low end, the site reads a 140 as IELTS 7.5; enter it in the converter above."
         },
         {
           "title": "DET 120 → IELTS 6.5"
@@ -47,7 +47,7 @@
       "items": [
         {
           "title": "The top of the chart",
-          "body": "DET 160 carries IELTS 8.5–9 on Duolingo's chart. This site answers 8.5 — the lower band, so you never overstate your score."
+          "body": "DET 160 carries IELTS 8.5–9 on Duolingo's chart. This site answers 8.5, the lower band, so you never overstate your score."
         },
         {
           "title": "The bottom of the chart",
@@ -61,7 +61,7 @@
       "photo": {
         "src": "/images/book-pages-closeup.jpg",
         "alt": "Macro photograph of a fan of colourful book page edges curling like a wave.",
-        "caption": "Every five-point score from 10 to 160 lands on a printed row — the notes below mark where the chart's edges sit."
+        "caption": "Every five-point score from 10 to 160 lands on a printed row, the notes below mark where the chart's edges sit."
       },
       "body": "\n\nDeciding between tests? The [ielts vs pte vs oet vs toefl](/ielts-vs-pte-vs-oet-vs-toefl/) comparison covers scales, who accepts each and which test suits which goal."
     }
@@ -69,15 +69,15 @@
   "faq": [
     {
       "question": "Is a DET 120 an IELTS 7.0?",
-      "answer": "No. Duolingo's chart puts 120–125 in band 6.5; band 7.0 starts at DET 130. Older conversion charts still circulating often disagree with the current one — this table is the publisher's own, checked 2026-11-29."
+      "answer": "No. Duolingo's chart puts 120–125 in band 6.5; band 7.0 starts at DET 130. Older conversion charts still circulating often disagree with the current one; this table is the publisher's own, checked 2026-11-29."
     },
     {
       "question": "What DET score do I need for IELTS 6.5?",
-      "answer": "The published band 6.5 covers DET 120–125, so 120 is the lowest DET score the chart backs for a \"IELTS 6.5 or equivalent\" requirement. The institution's own list decides — ask which DET minimum they set."
+      "answer": "The published band 6.5 covers DET 120–125, so 120 is the lowest DET score the chart backs for a \"IELTS 6.5 or equivalent\" requirement. The institution's own list decides, ask which DET minimum they set."
     },
     {
       "question": "Does the converter take every DET score?",
-      "answer": "Yes. The chart has a row for every score from 10 to 160, so nothing is refused. Real DET scores move in fives, so an in-between input is snapped to the nearest step — and the slip says so."
+      "answer": "Yes. The chart has a row for every score from 10 to 160, so nothing is refused. Real DET scores move in fives, so an in-between input is snapped to the nearest step, and the slip says so."
     }
   ],
   "schema": {
