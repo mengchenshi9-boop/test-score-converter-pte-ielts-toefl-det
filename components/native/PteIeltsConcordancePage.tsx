@@ -2,12 +2,11 @@
 // IELTS table in full, the direction the searcher for "pte ielts concordance"
 // asks for. The table renders live from lib/scores — the same July 2025 rows
 // the converter reads — with the range on the left and the IELTS band it
-// concords to on the right. The working tool is the site's own converter,
-// whose defaults are already PTE in, IELTS band out.
+// concords to on the right. The tool itself lives in one place — the site's
+// converter page (the home route); the `converter` section below is a call to
+// action into it, not an embedded copy of the tool.
 import { BANDS, CHECKED_ON, SCALES } from "@/lib/scores";
-import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import ScoreConverter from "./ScoreConverter";
 import { Photo } from "./Photo";
 import { renderRich } from "./rich";
 import type { NativeRouteProps } from "./registry";
@@ -21,6 +20,7 @@ type Section = {
   items?: Item[];
   steps?: Item[];
   photo?: PhotoSpec;
+  cta?: { label: string; href: string };
   sources?: { title?: string; body?: string; items?: Item[]; photo?: PhotoSpec };
 };
 
@@ -132,7 +132,13 @@ function PteSection({ section }: { section: Section }) {
         <div className="container">
           <h2>{section.title}{" "}</h2>
           <p className="section-intro">{renderRich(section.body ?? "")}{" "}</p>
-          <ScoreConverter t={uiStringsFor("en")} />
+          {section.cta ? (
+            <div className="section-actions">
+              <a className="btn-primary" href={section.cta.href}>
+                {section.cta.label}
+              </a>
+            </div>
+          ) : null}
           <ul className="src-list">
             {(section.items ?? []).map((item) => (
               <li key={item.title} className="src-item">
@@ -300,6 +306,15 @@ export default function PteIeltsConcordancePage({ content, config }: NativeRoute
               </div>
             </section>
           ) : null}
+
+          <section className="band" id="closing">
+            <div className="container doc-col">
+              <p className="section-intro">That is the whole concordance — the converter turns it into your number in one step.</p>
+              <div className="section-actions">
+                <a className="btn-primary" href="#converter">Type your score</a>
+              </div>
+            </div>
+          </section>
         </article>
       </main>
       <SiteFooter config={config} />

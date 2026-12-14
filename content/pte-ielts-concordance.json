@@ -2,7 +2,7 @@
   "title": "PTE to IELTS Concordance – Official Table, Source & Date",
   "description": "The official Pearson PTE Academic to IELTS concordance table in full, with the source named, the date checked, and how to read it correctly.",
   "h1": "PTE to IELTS Concordance: The Official Pearson Table",
-  "heroText": "A concordance is the score correspondence a test owner publishes between its own test and another — here, Pearson's official mapping between PTE Academic scores on the 10–90 scale and IELTS bands on the 0–9 scale. It is not a guess, a forum estimate or an agency's rule of thumb. This page gives the full official table with the source named and the date we checked it, explains how reading the concordance differs from converting a single score, and then hands you to the converter below for your own number.",
+  "heroText": "A concordance is the score correspondence a test owner publishes between its own test and another — here, Pearson's official mapping between PTE Academic scores on the 10–90 scale and IELTS bands on the 0–9 scale. It is not a guess, a forum estimate or an agency's rule of thumb. This page gives the full official table with the source named and the date we checked it, explains how reading the concordance differs from converting a single score, and then hands you to the converter for your own number.",
   "ctas": [
     {
       "label": "All four tests' band tables",
@@ -61,11 +61,15 @@
     {
       "id": "converter",
       "title": "Convert your own score",
-      "body": "The converter below runs on the same engine as the rest of the site, pointed at the PTE–IELTS table you have just read. Enter your PTE score and it returns the IELTS band with the source and check date shown beside the result — the same figures as the table above, applied to your number.",
+      "body": "The converter lives on its own page, running the same engine as the rest of the site, pointed at the PTE–IELTS table you have just read. Type your PTE score there and it returns the IELTS band with the source and check date shown beside the result — the same figures as the table above, applied to your number.",
+      "cta": {
+        "label": "Type your score",
+        "href": "/"
+      },
       "items": [
         {
           "title": "Ready when you are",
-          "body": "Type your PTE score into the converter on this page to convert it to an IELTS band now."
+          "body": "The converter opens on its own page: type your PTE score and the IELTS band comes back with its source and check date attached."
         }
       ]
     },
