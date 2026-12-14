@@ -109,9 +109,20 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
                 ))}
               </ul>
             ) : null}
-            {/* The scales as a real table: one small landing point per screen
-                between the excerpt table above and the questions below. */}
-            <div className="table-card scale-card">
+            {actions}
+          </div>
+          <div>
+            <Photo
+              src="/images/compare-link-books.png"
+              alt="Overhead view of a student writing on a printed worksheet beside a dictionary and test papers."
+              caption="Choosing by format, not by rumour: notes, a dictionary and the practice sheet for the test you will sit."
+            />
+          </div>
+          {/* The scales as a real table: one small landing point per screen
+              between the excerpt table above and the questions below. It spans
+              both columns so neither grid cell sits half empty at 1440px
+              (route-1:column-void). */}
+          <div className="table-card scale-card grid-span">
               <table className="data scale-table" aria-label="The four scales at a glance">
                 <caption>The four scales at a glance</caption>
                 <thead>
@@ -134,14 +145,7 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
                   ))}
                 </tbody>
               </table>
-            </div>
-            {actions}
           </div>
-          <Photo
-            src="/images/compare-link-books.png"
-            alt="Overhead view of a student writing on a printed worksheet beside a dictionary and test papers."
-            caption="Choosing by format, not by rumour: notes, a dictionary and the practice sheet for the test you will sit."
-          />
         </div>
       </section>
     );

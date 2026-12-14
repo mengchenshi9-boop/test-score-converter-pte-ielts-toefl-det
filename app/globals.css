@@ -186,6 +186,7 @@ main :is(h1, h2, h3, h4) { max-width: var(--measure-head); }
 .split-58 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-4); align-items: start; }
 .src-col { min-width: 0; }
 .split-73 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-4); align-items: start; }
+.split-73 > .grid-span { grid-column: 1 / -1; }
 /* Photo sections: the reading column starts on the container's left edge
    (QA block-left-edge, route-8/route-9) — margin-inline:auto centres it
    inside the grid column and indents it ~37px past the other blocks. */
