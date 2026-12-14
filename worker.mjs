@@ -151,6 +151,47 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// ---- Public hashed stylesheet retention -------------------------------------
+// A redeploy changes the hashed CSS names, and for a moment (propagation, a
+// stale HTML page held open) a browser still asks for the old name. The assets
+// layer answered that with a bare 404 and the page rendered unstyled. The
+// first 200 answer for each public hashed stylesheet is therefore kept in the
+// Cache API (30 days, not a year: the cache entry is a recovery copy, the
+// delivery header below still says immutable), and a production 404 for that
+// exact URL is answered with the kept copy. Production only, plain GET, no
+// query, no Authorization/Range; the restore hands back the exact cached
+// response — the security headers below are applied to it like to any asset.
+// Cache availability never blocks asset delivery.
+export async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+// Host canonicalization note: the maintenance brief's publicHostRedirect
+// helper (production-only, GET/HEAD, the www./apex twin moved to
+// NEXT_PUBLIC_SITE_URL) is NOT added: canonicalRedirectFor above already
+// performs that exact move for every non-canonical host, the twin included,
+// before the custom routes run — an added helper behind it could never fire,
+// and lifting it in front would drop the workers.dev → canonical move the
+// transport rules require. Both aliases are verified in checks/ below.
+
 // ---- The site's own API -----------------------------------------------------
 // POST /api/contact: the contact form's store. Each submission is one row in
 // the D1 table shipsite_contact_messages (id "msg_"+16 hex, the page path it
@@ -351,7 +392,7 @@ async function handleStats(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonicalUrl = canonicalRedirectFor(request.url, env);
@@ -367,7 +408,12 @@ export default {
     if (new URL(request.url).pathname === "/api/_site/stats") {
       return handleStats(request, env);
     }
-    const response = await env.ASSETS.fetch(request);
+    const response0 = await env.ASSETS.fetch(request);
+    // Awaited before any response header is applied: a production 404 for a
+    // public hashed stylesheet may be answered here with the exact cached copy,
+    // and the header pipeline below (Content-Type fallback, cache-control and
+    // every security header) must then apply to that restored response.
+    const response = await retainedStyle(request, response0, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
