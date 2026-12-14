@@ -419,7 +419,7 @@ section#faq dl.faq > div:last-child { margin-bottom: 0; }
    facts instead of one wall. */
 ul.test-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 640px) { ul.test-cards { grid-template-columns: minmax(0, 1fr); } }
-.test-cards li p + p { margin-top: 7px; }
+.test-cards li p + p { margin-top: var(--space-2); }
 /* The deciding order: a real sequence numbered plainly at text size. */
 .order-steps { margin: 0 0 16px; padding-left: 24px; display: grid; gap: 10px; }
 .order-steps li::marker { color: var(--text); font-weight: 600; }
@@ -644,9 +644,17 @@ button.primary:active:not(:disabled) { background: #c88c10; transform: translate
 /* stage-under (route-1 instrument-share): the lede and the desk photo sit
    below the converter, which owns the first screen; photo gets its own
    comfortable height instead of the stage's full-bleed one. */
-.stage-under { margin-top: var(--space-3); align-items: start; }
-.stage-under .lede { margin: 0; max-width: 58ch; }
-.stage-under figure.photo img { min-height: 220px; }
+/* A2 (route-1 column-void): compound selectors — recipe-styles.ts is injected
+   after globals.css and its .stage-grid rules win on order at equal
+   specificity, so each override names both classes to beat it on strength.
+   The short lede leads full-width above the photo, which becomes a wide
+   strip (the by-test-photo pattern) instead of a short column sitting
+   beside a 405px void. */
+.stage-grid.stage-under { display: block; margin-top: var(--space-3); }
+.stage-grid.stage-under .lede { margin: 0 0 var(--space-3); max-width: 58ch; }
+.stage-grid.stage-under figure.photo { height: auto; }
+.stage-grid.stage-under figure.photo picture { display: block; flex: initial; }
+.stage-grid.stage-under figure.photo img { width: 100%; height: clamp(180px, 20vw, 260px); min-height: 220px; aspect-ratio: auto; object-fit: cover; }
 /* route-1 instrument-share: the converter is the home page's subject — give it
    the centre of the first screen under the one-line headline instead of a
    shallow strip. */
@@ -659,8 +667,8 @@ button.primary:active:not(:disabled) { background: #c88c10; transform: translate
     padding-block: var(--space-3);
   }
 }
-@media (max-width: 900px) { .stage-under figure.photo img { min-height: 240px; } }
 @media (max-width: 900px) {
+  .stage-grid.stage-under figure.photo img { height: 240px; min-height: 0; }
   .stage-grid figure.photo img { min-height: 260px; }
 }
 /* The slip's own download action (orq_ro4eshmkul): a quiet secondary button

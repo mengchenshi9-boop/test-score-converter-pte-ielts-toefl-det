@@ -30,7 +30,7 @@
         },
         {
           "title": "The printed value's window closes",
-          "body": "ETS prints the comparable 0–120 value beside the band for two years from the 21 January 2026 switch — into early 2028. A report printed after that carries the 1–6 band alone, so the printed value this page reads is a number with an end date."
+          "body": "The printed value this page reads is a number with an end date: ETS's window for it runs out in early 2028, and a report printed after that carries the 1–6 band alone."
         }
       ]
     },
@@ -42,7 +42,7 @@
       "photo": {
         "src": "/images/deadline-clock-still.jpg",
         "alt": "A black analogue alarm clock standing on pale rock in low light, its face sharp against a dark background.",
-        "caption": "One report, two numbers: the current 1–6 band and the comparable 0–120 value printed beside it while the transition runs."
+        "caption": "The print date decides the scale a report shows: before 21 January 2026, the 0–120 total; from that date, the 1–6 band."
       }
     },
     {
@@ -50,11 +50,11 @@
       "title": "The scale changed on 21 January 2026",
       "body": "ETS moved TOEFL iBT from the 0–120 scale to 1–6 in half-point steps. During a two-year transition every score report also prints the comparable 0–120 value ([ETS's score scale update](https://www.ets.org/toefl/institutions/ibt/score-scale-update.html)). This site treats 0–120 as exactly that — a printed comparable value, labelled pre-2026, never a current score.",
       "figure": {
-        "label": "The two TOEFL iBT scales side by side: the old 0–120 total of four section scores; the new 1–6 scale, their average rounded to half points; and the 0–120 value still printed beside the band during the two-year transition.",
+        "label": "The two TOEFL iBT scales side by side: the old 0–120 total of four section scores, and the new 1–6 scale — their average, rounded to half points.",
         "segs": [
           { "b": "0–120", "small": "the old total — four section scores added together" },
           { "b": "1–6", "small": "the new scale — their average, rounded to half points" },
-          { "b": "0–120", "small": "still printed beside the band during the two-year transition" }
+          { "b": "0–120", "small": "the printed comparable value this page reads" }
         ]
       }
     },
@@ -119,7 +119,7 @@
       "items": [
         {
           "title": "ETS, TOEFL iBT score scale update",
-          "body": "The change of scale, the two-year transition and the 1–6 mapping against the printed 0–120 value — [ets.org/toefl/institutions/ibt/score-scale-update.html](https://www.ets.org/toefl/institutions/ibt/score-scale-update.html), checked 2026-11-29."
+          "body": "ETS's page on the scale change — its timing, its window and the 1–6 mapping table against the printed value — [ets.org/toefl/institutions/ibt/score-scale-update.html](https://www.ets.org/toefl/institutions/ibt/score-scale-update.html), checked 2026-11-29."
         },
         {
           "title": "ETS, compare TOEFL iBT scores",
@@ -143,7 +143,7 @@
     },
     {
       "question": "Is the 0–120 table outdated?",
-      "answer": "It is a labelled legacy view: the 0–120 value is the comparable figure ETS itself still prints on score reports during the two-year transition. It is never presented here as a current score."
+      "answer": "It is a labelled legacy view: it mirrors what a current report prints beside the band, and it is never presented here as a current score."
     }
   ],
   "schema": {

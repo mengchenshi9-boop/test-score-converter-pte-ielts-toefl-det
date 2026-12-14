@@ -171,17 +171,46 @@
     {
       "id": "oet-vs-ielts",
       "title": "Is OET easier than IELTS?",
-      "body": "Honestly: neither is easier — they test different things. OET is healthcare-specific — every listening, reading, writing and speaking task is a workplace scenario — and it reports grades A–E rather than bands, so it suits nurses, doctors and other healthcare workers being tested on the language they already use. IELTS is the broader acceptance: universities and visa routes of every kind take it, while OET is accepted mainly by healthcare regulators. How any band reads on another test is tabled in the [PTE–IELTS concordance](/pte-ielts-concordance/)."
+      "body": "Honestly: neither is easier — they test different things.",
+      "items": [
+        {
+          "title": "OET is healthcare-specific",
+          "body": "Every listening, reading, writing and speaking task is a workplace scenario, and it reports grades A–E rather than bands — so it suits nurses, doctors and other healthcare workers being tested on the language they already use."
+        },
+        {
+          "title": "IELTS is the broader acceptance",
+          "body": "Universities and visa routes of every kind take it, while OET is accepted mainly by healthcare regulators."
+        },
+        {
+          "title": "How any band reads on another test",
+          "body": "Tabled in the [PTE–IELTS concordance](/pte-ielts-concordance/)."
+        }
+      ]
     },
     {
       "id": "toefl-to-ielts",
       "title": "How do TOEFL scores convert to IELTS?",
-      "body": "Read off ETS's published concordance, TOEFL iBT 79–93 is the range that converts to IELTS 6.5–7.0; the rows on either side cover the rest of the scale. Take the printed total from your score report and find the IELTS band tabled beside it. The [TOEFL to IELTS conversion](/toefl-to-ielts-conversion/) page carries the full table, with the source and check date on every row."
+      "body": "Read off ETS's published concordance, TOEFL iBT 79–93 is the range that converts to IELTS 6.5–7.0; the rows on either side cover the rest of the scale. Take the printed total from your score report and find the IELTS band tabled beside it. The [TOEFL to IELTS conversion](/toefl-to-ielts-conversion/) page carries the full table, with the source and check date on every row.",
+      "figure": {
+        "label": "On ETS's published concordance, TOEFL iBT 79–93 converts to IELTS 6.5–7.0; the rows on either side of that range cover the rest of the scale.",
+        "segs": [
+          { "b": "Below 79", "small": "tabled in the rows above" },
+          { "b": "79–93", "small": "converts to IELTS 6.5–7.0" },
+          { "b": "Above 93", "small": "tabled in the rows below" }
+        ]
+      }
     },
     {
       "id": "pte-vs-ielts",
       "title": "Is PTE easier than IELTS?",
-      "body": "PTE Academic's advantage is not a lower standard but a different experience: it is entirely machine-scored, and results usually arrive within days. The scoring itself maps band to band — IELTS 6.5 reads as PTE 55–62 — so a score stands for the same ability on both tests. Try your own number in the [home converter](/), or [browse the full band tables](/bands/)."
+      "body": "PTE Academic's advantage is not a lower standard but a different experience: it is entirely machine-scored, and results usually arrive within days. The scoring itself maps band to band — IELTS 6.5 reads as PTE 55–62 — so a score stands for the same ability on both tests. Try your own number in the [home converter](/), or [browse the full band tables](/bands/).",
+      "figure": {
+        "label": "IELTS 6.5 reads as PTE 55–62: the same ability stands for the same band on both tests.",
+        "segs": [
+          { "b": "IELTS 6.5", "small": "reads as" },
+          { "b": "PTE 55–62", "small": "the same ability on both tests" }
+        ]
+      }
     },
     {
       "id": "det-also",
