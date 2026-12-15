@@ -140,7 +140,7 @@ function PteSection({ section }: { section: Section }) {
               </a>
             </div>
           ) : null}
-          <ul className="src-list">
+          <ul className="src-list src-list-one">
             {(section.items ?? []).map((item) => (
               <li key={item.title} className="src-item">
                 <h3>{item.title}{" "}</h3>
@@ -202,7 +202,7 @@ function PteSection({ section }: { section: Section }) {
                   </ol>
                 ) : null}
                 {section.items?.length ? (
-                  <ul className="src-list">
+                  <ul className="src-list src-list-one">
                     {section.items.map((item) => (
                       <li key={item.title} className="src-item">
                         <h3>{item.title}{" "}</h3>
@@ -221,7 +221,7 @@ function PteSection({ section }: { section: Section }) {
                 {src.body ? (
                   <p className="section-intro">{renderRich(src.body)}{" "}</p>
                 ) : null}
-                <ul className="src-list">
+                <ul className="src-list src-list-one">
                   {(src.items ?? []).map((item) => (
                     <li key={item.title} className="src-item">
                       <h4>{item.title}{" "}</h4>
@@ -246,7 +246,7 @@ function PteSection({ section }: { section: Section }) {
           <div className="doc-col">
             <h2>{section.title}{" "}</h2>
             <p className="section-intro">{renderRich(section.body ?? "")}{" "}</p>
-            <ul className="src-list">
+            <ul className="src-list src-list-one">
               {(section.items ?? []).map((item) => (
                 <li key={item.title} className="src-item">
                   <h3>{item.title}{" "}</h3>
@@ -279,7 +279,7 @@ function PteSection({ section }: { section: Section }) {
             <p key={para.slice(0, 24)}>{renderRich(para)}{" "}</p>
           ))}
           {(section.items ?? []).length ? (
-            <ul className="src-list">
+            <ul className="src-list src-list-one">
               {(section.items ?? []).map((item) => (
                 <li key={item.title} className="src-item">
                   <h3>{item.title}{" "}</h3>
