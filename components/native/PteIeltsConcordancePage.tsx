@@ -21,6 +21,7 @@ type Section = {
   steps?: Item[];
   photo?: PhotoSpec;
   cta?: { label: string; href: string };
+  granularity?: { lead: string; items: string[] };
   sources?: { title?: string; body?: string; items?: Item[]; photo?: PhotoSpec };
 };
 
@@ -156,6 +157,7 @@ function PteSection({ section }: { section: Section }) {
     // method as the sequence it is, each limit a scannable row, then the
     // sources block with its own photograph — the way the old page laid it out.
     const src = section.sources;
+    const paras = paragraphs(section.body ?? "");
     return (
       <section className="band" id={section.id}>
         <div className="container">
@@ -174,7 +176,22 @@ function PteSection({ section }: { section: Section }) {
               </div>
               <div className="doc-col">
                 <h2>{section.title}{" "}</h2>
-                <p className="section-intro">{renderRich(section.body ?? "")}{" "}</p>
+                {paras[0] ? (
+                  <p className="section-intro">{renderRich(paras[0])}{" "}</p>
+                ) : null}
+                {section.granularity ? (
+                  <div className="gran-block">
+                    <p className="gran-lead">{renderRich(section.granularity.lead)}{" "}</p>
+                    <ul className="gran-list">
+                      {section.granularity.items.map((entry) => (
+                        <li key={entry}>{entry}{" "}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {paras.slice(1).map((para) => (
+                  <p key={para.slice(0, 24)}>{renderRich(para)}{" "}</p>
+                ))}
                 {section.steps?.length ? (
                   <ol className="order-steps">
                     {section.steps.map((step) => (

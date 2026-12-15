@@ -94,7 +94,16 @@
     {
       "id": "how-conversions-work",
       "title": "How conversions work: the method and the sources",
-      "body": "Publishers publish concordance tables precisely so scores can be compared across tests. This site reads them and adds nothing: two reads do the whole job, and both go through the IELTS band.\n\nThe tests score at different granularities, IELTS in half bands, PTE Academic in whole points, the Duolingo English Test in fives, and TOEFL iBT in whole points on its printed scale. A conversion can only be as fine as its table: the honest answer is a band's range, not a decimal that pretends to be exact. When your input sits between the steps a real score takes, the converter snaps it to the nearest real step and says so on the slip. The [full conversion tables](/bands/) list every row, each with its publisher and check date.",
+      "body": "Publishers publish concordance tables precisely so scores can be compared across tests. This site reads them and adds nothing: two reads do the whole job, and both go through the IELTS band.\n\nA conversion can only be as fine as its table: the honest answer is a band's range, not a decimal that pretends to be exact. When your input sits between the steps a real score takes, the converter snaps it to the nearest real step and says so on the slip. The [full conversion tables](/bands/) list every row, each with its publisher and check date.",
+      "granularity": {
+        "lead": "The tests score at different granularities:",
+        "items": [
+          "IELTS in half bands",
+          "PTE Academic in whole points",
+          "the Duolingo English Test in fives",
+          "TOEFL iBT in whole points on its printed scale"
+        ]
+      },
       "steps": [
         {
           "title": "Find the published band",
