@@ -1,6 +1,6 @@
 {
-  "title": "Duolingo English Test to IELTS Equivalent – Score Table",
-  "description": "Convert any Duolingo English Test score to its IELTS equivalent, straight from Duolingo's own chart, every score from 10 to 160.",
+  "title": "DET to IELTS Score Conversion (140 = 7.5, 95 = 5.5)",
+  "description": "Every DET score to its IELTS band, from Duolingo's own chart — including DET 140 = IELTS 7.5 and DET 95 = IELTS 5.5.",
   "h1": "Duolingo English Test to IELTS equivalent",
   "heroText": "Duolingo publishes a comparison chart that maps every DET score from 10 to 160 onto an IELTS band. The table below is that chart, row by row, as this site reads it, and the converter on the home page turns any single score the same way.",
   "ctas": [
