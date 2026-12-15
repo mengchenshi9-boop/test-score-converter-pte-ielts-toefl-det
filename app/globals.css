@@ -271,6 +271,32 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
   .test-cards { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Post-launch finding (route-2 A29): the comparison page had three equal-card
+   grids out of nine sections. "What each test suits" becomes a roster — the
+   test name in its own column, one hairline per row, no card surfaces —
+   so the page's four-test rundown no longer repeats the grid tell. */
+.test-rows { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
+.test-rows li {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--slip-alt);
+}
+.test-rows li:last-child { border-bottom: 1px solid var(--slip-alt); }
+.test-rows h3 { font-size: 16px; margin: 0; }
+.test-rows p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); max-width: var(--measure-prose); }
+@media (max-width: 700px) {
+  .test-rows li { grid-template-columns: minmax(0, 1fr); }
+}
+/* The OET-vs-IELTS answers render as ruled verdict lines: an accent bar per
+   statement, no card surfaces, distinct from the roster above it and the
+   prose-plus-scale-strip section that follows it (route-2 A30). */
+.verdict-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: 14px; }
+.verdict-list li { border-left: 3px solid #2f6f5f; padding: 2px 0 2px 16px; }
+.verdict-list h3 { font-size: 16px; margin: 0 0 4px; }
+.verdict-list p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); max-width: var(--measure-prose); }
+
 /* Source rows (how-conversions-work, TOEFL and DET pages): each item reads as
    one scannable block in a card grid, never a packed wall of text. */
 .src-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -689,9 +715,22 @@ button.primary:active:not(:disabled) { background: #c88c10; transform: translate
 .table-aside table.data { font-size: 14px; }
 .table-aside th, .table-aside td { padding: 8px 10px; }
 /* scale-strip (route-6 text-run): a code-drawn ruler of the common band
-   ranges gives the concordance prose a landing point every screen. */
-.scale-strip { display: flex; gap: 4px; margin: var(--space-3) 0 0; max-width: var(--measure-head); }
-.scale-strip .scale-seg { flex: 1; text-align: center; padding: 8px 4px; background: var(--surface); border-radius: 10px; }
+   ranges gives the concordance prose a landing point every screen.
+   Post-launch (route-2 A29/A30): one continuous ruler — a shared hairline
+   frame with internal dividers, no per-segment card surfaces — so the
+   TOEFL section no longer reads as a third equal-card grid and the
+   adjacent OET verdict lines stand apart from it. */
+.scale-strip {
+  display: flex;
+  align-items: stretch;
+  margin: var(--space-3) 0 0;
+  max-width: var(--measure-head);
+  border: 1px solid var(--slip-alt);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.scale-strip .scale-seg { flex: 1; text-align: center; padding: 8px 4px; }
+.scale-strip .scale-seg + .scale-seg { border-left: 1px solid var(--slip-alt); }
 .scale-strip b { display: block; font-size: 15px; }
 .scale-strip small { color: var(--muted); font-size: 13px; }
 
