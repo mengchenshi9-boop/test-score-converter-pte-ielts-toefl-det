@@ -33,7 +33,7 @@
     {
       "id": "toefl-table",
       "title": "IELTS and TOEFL iBT (pre-2026 scale)",
-      "body": "TOEFL iBT left the 0–120 scale on 21 January 2026 and now scores 1–6 in half-point steps; during a two-year transition, score reports still print the comparable 0–120 value. These rows are that printed value, never a current score.",
+      "body": "TOEFL iBT left the 0–120 scale on 21 January 2026 and now scores 1–6 in half-point steps; during a two-year transition, score reports still print the comparable 0–120 value. These rows are that printed value, never a current score. Every row and its source is spelled out on the [toefl to ielts band table](/toefl-to-ielts-conversion/) page.",
       "items": [
         {
           "title": "Built from ETS's two published tables",
