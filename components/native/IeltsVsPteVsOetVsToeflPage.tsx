@@ -148,7 +148,7 @@ function CompareSection({ section }: { section: Section }) {
               its own strip instead of floating beside a half-empty column. */}
           <h2>{section.title}{" "}</h2>
           <p>{renderRich(section.body)}{" "}</p>
-          <ul className="test-cards">
+          <ul className="test-rows">
             {(section.items ?? []).map((item) => (
               <li key={item.title}>
                 <h3>{item.title}{" "}</h3>
@@ -165,6 +165,31 @@ function CompareSection({ section }: { section: Section }) {
               alt="Rows of empty school desks; the nearest holds a test paper, an answer sheet and a yellow pencil."
               caption="One exam hall, one seat per candidate: the four tests differ in form, not in rank."
             />
+          </div>
+        </div>
+      </section>
+    );
+  }
+  if (section.id === "oet-vs-ielts") {
+    // Post-launch finding (route-2 A30): this section sat directly on the
+    // TOEFL one as a second stack of equal cards and the pair read as
+    // repeated content. Its three answers render as ruled verdict lines —
+    // an accent bar per statement, no card surfaces — a third presentation
+    // between the roster above and the prose-plus-scale-strip below.
+    return (
+      <section className="band" id={section.id}>
+        <div className="container">
+          <div className="doc-col">
+            <h2>{section.title}{" "}</h2>
+            {section.body ? richParas(section.body) : null}
+            <ul className="verdict-list" aria-label={section.title}>
+              {(section.items ?? []).map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}{" "}</h3>
+                  <p>{renderRich(item.body)}{" "}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
