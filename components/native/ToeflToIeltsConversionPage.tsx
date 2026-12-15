@@ -140,7 +140,7 @@ function ToeflSection({ section }: { section: Section }) {
             <div className="table-card">
             <table className="data">
               <caption>
-                TOEFL iBT score (current 1–6 scale) and IELTS band —{" "}
+                TOEFL iBT score (current 1–6 scale) and IELTS band:{" "}
                 <a href={scale.sourceUrl} target="_blank" rel="noreferrer">
                   {scale.sourceLinkLabel}
                 </a>

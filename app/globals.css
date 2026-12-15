@@ -218,6 +218,13 @@ p, li, dd, dt { text-wrap: pretty; }
    section content sits var(--space-4) under its section edge. */
 .doc-body h2 { margin-block-start: 0; margin-bottom: var(--space-2); }
 .doc-col .lede { max-width: 600px; }
+/* The DET equivalence page's reading text (post-launch finding 2): its
+   paragraphs ran ~32 characters a line inside the 600px prose cap. One wider
+   measure for that page's own reading column only: 900px at the 18px body
+   size reads ~64 characters a line, inside the owner's 45–75 window. The
+   page opts in with .prose-wide; every other page keeps the one measure. */
+.prose-wide { max-width: 900px; }
+.prose-wide > p, .prose-wide .lede { max-width: 900px; }
 
 /* Owner measure (home, orq_r1x5uqsozl): top-level prose paragraphs cap at
    45–75 characters a line; the "independent" paragraph ran ~92. Instrument
@@ -274,7 +281,38 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
    rows carry the section's reading text, one column keeps each card's
    paragraph inside the 45–75-characters-a-line measure; two columns run
    ~30 characters a line. */
-.src-list-one { grid-template-columns: minmax(0, 1fr); }
+.src-list-one {
+  grid-template-columns: minmax(0, 1fr);
+  counter-reset: src-row;
+}
+/* Post-launch findings 3+4: the long single-column rows (25 words of body
+   each) read as one wall, and the title-to-body step ran looser than a 2.2
+   line rhythm. Each row is now one scannable numbered block: the chip in its
+   own column, the bold title beside it, the body under the title at the same
+   tight 1.55 rhythm as every other list on the site. */
+.src-list-one .src-item {
+  counter-increment: src-row;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  column-gap: 12px;
+}
+.src-list-one .src-item::before {
+  content: counter(src-row, decimal-leading-zero);
+  grid-column: 1;
+  padding-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  color: #2f6f5f;
+}
+.src-list-one .src-item h3 { grid-column: 2; margin: 0 0 6px; }
+.src-list-one .src-item p { grid-column: 2; margin: 0; }
+@media (max-width: 640px) {
+  .src-list-one .src-item { grid-template-columns: minmax(0, 1fr); }
+  .src-list-one .src-item::before { grid-column: 1; padding-bottom: 2px; }
+  .src-list-one .src-item h3, .src-list-one .src-item p { grid-column: 1; }
+}
 @media (max-width: 900px) {
   .src-list { grid-template-columns: minmax(0, 1fr); }
 }
@@ -284,6 +322,13 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
 .mini-slip { background: var(--surface); border-radius: 14px; padding: 16px 18px; max-width: 540px; margin-top: var(--space-3); }
 .mini-slip h3 { font-size: 16px; margin: 0 0 6px; }
 .mini-slip p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+
+/* Post-launch finding 6 (concordance page): the granularity list pulled out
+   of the long how-conversions-work paragraph renders as a short lead and a
+   disc list, so the four granularity facts scan instead of running as prose. */
+.gran-block { margin-top: var(--space-3); }
+.gran-lead { margin: 0; font-weight: 600; }
+.gran-list { margin: 0; padding-inline-start: 22px; display: grid; gap: 6px; }
 
 /* FAQ, quiet. */
 dl.faq { display: grid; gap: var(--space-3); max-width: 660px; margin: 0; }

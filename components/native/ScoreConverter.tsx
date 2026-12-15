@@ -93,11 +93,11 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
 
   async function downloadResult() {
     const lines = [
-      "Score conversion — " + r.source.name + " to " + r.target.name,
+      "Score conversion: " + r.source.name + " to " + r.target.name,
       "Entered score: " + fmtValue(r.sourceValue, r.source.decimals) + " (" + r.source.name + ")",
       "Equivalent: " + r.display,
       "Published band read: " + r.pivotBand.toFixed(1),
-      r.sources.map((source) => source.label + " — " + source.url).join("\n"),
+      r.sources.map((source) => source.label + ": " + source.url).join("\n"),
       "Tables checked: " + CHECKED_ON,
       "Saved " + new Date().toISOString() + " from the browser; the score is never sent anywhere.",
     ];

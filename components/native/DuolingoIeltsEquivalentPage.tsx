@@ -89,25 +89,21 @@ function DetSection({ section }: { section: Section }) {
     <section className="band" id={section.id}>
       <div className="container">
         {section.photo ? (
-          <div className="split-73">
-            <div className="doc-col">
-              <h2>{section.title}{" "}</h2>
-              {section.body ? (
-                <p className="section-intro">{renderRich(section.body)}{" "}</p>
-              ) : null}
-              {rows}
-            </div>
-            <Photo src={section.photo.src} alt={section.photo.alt} caption={section.photo.caption} />
+          <div className="by-test-photo">
+            <Photo
+              src={section.photo.src}
+              alt={section.photo.alt}
+              caption={section.photo.caption}
+            />
           </div>
-        ) : (
-          <div className="doc-col">
-            <h2>{section.title}{" "}</h2>
-            {section.body ? (
-              <p className="section-intro">{renderRich(section.body)}{" "}</p>
-            ) : null}
-            {rows}
-          </div>
-        )}
+        ) : null}
+        <div className="doc-col prose-wide">
+          <h2>{section.title}{" "}</h2>
+          {section.body ? (
+            <p className="section-intro">{renderRich(section.body)}{" "}</p>
+          ) : null}
+          {rows}
+        </div>
       </div>
     </section>
   );
@@ -125,7 +121,7 @@ export default function DuolingoIeltsEquivalentPage({ content, config }: NativeR
         <article>
           <div className="stage stage-slim">
             <div className="container">
-              <div className="doc-col doc-left">
+              <div className="doc-col doc-left prose-wide">
                 <h1>{content.h1}{" "}</h1>
                 <p className="lede">{renderRich(content.heroText)}{" "}</p>
                 <div className="section-actions">
