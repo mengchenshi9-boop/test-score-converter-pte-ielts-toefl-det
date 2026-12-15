@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Pick your test",
-          "body": "Choose which of the four scales your score is on: PTE Academic, IELTS, TOEFL iBT or the Duolingo English Test."
+          "body": "Use the first select in the converter above and pick the test your score is on."
         },
         {
           "title": "Enter your score",
