@@ -289,11 +289,13 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
 @media (max-width: 700px) {
   .test-rows li { grid-template-columns: minmax(0, 1fr); }
 }
-/* The OET-vs-IELTS answers render as ruled verdict lines: an accent bar per
-   statement, no card surfaces, distinct from the roster above it and the
-   prose-plus-scale-strip section that follows it (route-2 A30). */
-.verdict-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: 14px; }
-.verdict-list li { border-left: 3px solid #2f6f5f; padding: 2px 0 2px 16px; }
+/* The OET-vs-IELTS answers render as space-separated verdict lines, no card
+   surfaces, distinct from the roster above it and the prose-plus-scale-strip
+   section that follows it (route-2 A30). Post-launch taste-hairline: the
+   decorative accent bars read as divider lines, so separation is the grid's
+   own space plus the heading's scale — rules stay for tables and fields. */
+.verdict-list { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: 20px; }
+.verdict-list li { padding: 0; }
 .verdict-list h3 { font-size: 16px; margin: 0 0 4px; }
 .verdict-list p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); max-width: var(--measure-prose); }
 
