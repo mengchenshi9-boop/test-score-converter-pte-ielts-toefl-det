@@ -272,18 +272,18 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
 }
 
 /* Post-launch finding (route-2 A29): the comparison page had three equal-card
-   grids out of nine sections. "What each test suits" becomes a roster — the
-   test name in its own column, one hairline per row, no card surfaces —
-   so the page's four-test rundown no longer repeats the grid tell. */
-.test-rows { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
+   grids out of nine sections. "What each test suits" becomes a roster —
+   the test name in its own column, rows separated by space, no hairlines
+   (post-launch taste-hairline: rules are for tables and fields only) and
+   no card surfaces — so the page's four-test rundown no longer repeats the
+   grid tell. */
+.test-rows { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: 20px; }
 .test-rows li {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
   gap: 4px 24px;
-  padding: 14px 0;
-  border-top: 1px solid var(--slip-alt);
 }
-.test-rows li:last-child { border-bottom: 1px solid var(--slip-alt); }
+.test-rows li + li { padding-top: 2px; }
 .test-rows h3 { font-size: 16px; margin: 0; }
 .test-rows p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); max-width: var(--measure-prose); }
 @media (max-width: 700px) {
