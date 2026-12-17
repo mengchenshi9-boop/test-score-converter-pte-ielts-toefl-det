@@ -18,6 +18,7 @@
     },
     {
       "id": "gaps",
+      "layout": "verdict",
       "title": "The rows worth knowing",
       "items": [
         {
@@ -84,6 +85,7 @@
     },
     {
       "id": "worked-example",
+      "layout": "steps",
       "title": "Example: converting a TOEFL score into an IELTS band",
       "items": [
         {

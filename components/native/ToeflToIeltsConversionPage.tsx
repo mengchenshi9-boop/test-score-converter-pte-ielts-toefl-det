@@ -13,6 +13,10 @@ import type { NativeRouteProps } from "./registry";
 type Item = { title: string; body: string };
 type Section = {
   id: string;
+  /** How the items list is laid out: "steps" is the numbered single-column
+      row (worked example), "verdict" is a card-free list (gaps); unset is
+      the two-column card grid (sources). Post-launch route-7 A17 + A30. */
+  layout?: "steps" | "verdict";
   title?: string;
   body?: string;
   items?: Item[];
@@ -172,10 +176,24 @@ function ToeflSection({ section }: { section: Section }) {
   }
   const body = section.body ?? "";
   const paragraphs = body.split("\n\n").filter((part) => part.trim().length > 0);
+  // Post-launch route-7 (A17 + A30): the three item sections used to share
+  // one equal-card grid, whose long rows read as a wall. Each now takes its
+  // own scannable structure from the site's shared list kit: the worked
+  // example reads as numbered steps, the gaps rows run card-free, and only
+  // sources keeps the card grid.
+  const listClass =
+    section.layout === "steps"
+      ? "src-list src-list-one"
+      : section.layout === "verdict"
+        ? "verdict-list"
+        : "src-list";
   const rows = (
-    <ul className="src-list">
+    <ul className={listClass}>
       {(section.items ?? []).map((item) => (
-        <li key={item.title} className="src-item">
+        <li
+          key={item.title}
+          className={listClass === "verdict-list" ? undefined : "src-item"}
+        >
           <h3>{item.title}{" "}</h3>
           <p>{renderRich(item.body)}{" "}</p>
         </li>
