@@ -320,12 +320,19 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
    each) read as one wall, and the title-to-body step ran looser than a 2.2
    line rhythm. Each row is now one scannable numbered block: the chip in its
    own column, the bold title beside it, the body under the title at the same
-   tight 1.55 rhythm as every other list on the site. */
+   tight 1.55 rhythm as every other list on the site.
+   Post-launch variety finding (route /pte-ielts-concordance/): at full width
+   three sections of that page were the same equal-card grid. A single-column
+   numbered row reads as a list, not a card, so this variant drops the card
+   surface (the two-column .src-item cards elsewhere keep theirs). */
 .src-list-one .src-item {
   counter-increment: src-row;
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr);
   column-gap: 12px;
+  background: none;
+  border-radius: 0;
+  padding: 0;
 }
 .src-list-one .src-item::before {
   content: counter(src-row, decimal-leading-zero);
