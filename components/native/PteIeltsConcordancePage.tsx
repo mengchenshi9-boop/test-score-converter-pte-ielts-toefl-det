@@ -246,9 +246,9 @@ function PteSection({ section }: { section: Section }) {
           <div className="doc-col">
             <h2>{section.title}{" "}</h2>
             <p className="section-intro">{renderRich(section.body ?? "")}{" "}</p>
-            <ul className="src-list src-list-one">
+            <ul className="verdict-list">
               {(section.items ?? []).map((item) => (
-                <li key={item.title} className="src-item">
+                <li key={item.title}>
                   <h3>{item.title}{" "}</h3>
                   <p>{renderRich(item.body)}{" "}</p>
                 </li>
@@ -266,6 +266,28 @@ function PteSection({ section }: { section: Section }) {
           <h2>{section.title}{" "}</h2>
           <p className="section-intro">{renderRich(section.body ?? "")}{" "}</p>
           <BandRangeTable />
+        </div>
+      </section>
+    );
+  }
+  if (section.id === "how-this-page-fits") {
+    return (
+      <section className="band" id={section.id}>
+        <div className="container">
+          <div className="doc-col">
+            <h2>{section.title}{" "}</h2>
+            {paragraphs(section.body ?? "").map((para) => (
+              <p key={para.slice(0, 24)}>{renderRich(para)}{" "}</p>
+            ))}
+            <ul className="test-rows">
+              {(section.items ?? []).map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}{" "}</h3>
+                  <p>{renderRich(item.body)}{" "}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
     );
