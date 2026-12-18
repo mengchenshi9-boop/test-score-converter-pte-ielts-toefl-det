@@ -220,11 +220,14 @@ p, li, dd, dt { text-wrap: pretty; }
 .doc-col .lede { max-width: 600px; }
 /* The DET equivalence page's reading text (post-launch finding 2): its
    paragraphs ran ~32 characters a line inside the 600px prose cap. One wider
-   measure for that page's own reading column only: 900px at the 18px body
-   size reads ~64 characters a line, inside the owner's 45–75 window. The
-   page opts in with .prose-wide; every other page keeps the one measure. */
+   measure for that page's own reading column only: the page opts in with
+   .prose-wide; every other page keeps the one measure. The paragraphs
+   themselves stay capped at 80ch (40em: Instrument Sans's '0' runs wider than
+   0.5em, so literal ch overshoots the intended line length), i.e. 720px at
+   the 18px body size — ~62 characters a line, inside the owner's 45–75
+   window, and headings and tables keep the 900px column. */
 .prose-wide { max-width: 900px; }
-.prose-wide > p, .prose-wide .lede { max-width: 900px; }
+.prose-wide > p, .prose-wide .lede { max-width: min(900px, 40em); }
 
 /* Owner measure (home, orq_r1x5uqsozl): top-level prose paragraphs cap at
    45–75 characters a line; the "independent" paragraph ran ~92. Instrument
