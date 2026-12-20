@@ -315,6 +315,7 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
 .src-list-one {
   grid-template-columns: minmax(0, 1fr);
   counter-reset: src-row;
+  gap: 0;
 }
 /* Post-launch findings 3+4: the long single-column rows (25 words of body
    each) read as one wall, and the title-to-body step ran looser than a 2.2
@@ -325,22 +326,30 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
    three sections of that page were the same equal-card grid. A single-column
    numbered row reads as a list, not a card, so this variant drops the card
    surface (the two-column .src-item cards elsewhere keep theirs). */
+/* Post-launch route-7 finding: four 28-word rows stacked as one wall. Each
+   row is now a visibly separated step: a "Step n" chip in its own column and
+   a hairline between rows, so the eye lands on one block at a time. */
 .src-list-one .src-item {
   counter-increment: src-row;
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
-  column-gap: 12px;
+  grid-template-columns: 60px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
   background: none;
   border-radius: 0;
-  padding: 0;
+  border-top: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  padding: 16px 0;
 }
 .src-list-one .src-item::before {
-  content: counter(src-row, decimal-leading-zero);
+  content: "Step " counter(src-row);
   grid-column: 1;
-  padding-top: 2px;
-  font-size: 13px;
+  width: max-content;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(47, 111, 95, 0.1);
+  font-size: 12px;
   font-weight: 600;
-  line-height: 1.55;
+  line-height: 1.6;
   font-variant-numeric: tabular-nums;
   color: #2f6f5f;
 }
@@ -348,7 +357,7 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
 .src-list-one .src-item p { grid-column: 2; margin: 0; }
 @media (max-width: 640px) {
   .src-list-one .src-item { grid-template-columns: minmax(0, 1fr); }
-  .src-list-one .src-item::before { grid-column: 1; padding-bottom: 2px; }
+  .src-list-one .src-item::before { grid-column: 1; margin-bottom: 6px; }
   .src-list-one .src-item h3, .src-list-one .src-item p { grid-column: 1; }
 }
 @media (max-width: 900px) {
