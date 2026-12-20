@@ -1,6 +1,6 @@
 {
-  "title": "IELTS vs PTE vs OET vs TOEFL: Which English Test?",
-  "description": "Compare IELTS, PTE Academic, OET and TOEFL iBT: scales, OET grades and their IELTS equivalents, what each test suits, and how to convert a score you already have.",
+  "title": "IELTS vs PTE vs OET vs TOEFL: Which Test Is Easier?",
+  "description": "How IELTS, PTE Academic, OET and TOEFL iBT differ: scales, who accepts them, which is easier, and what your score means on another test.",
   "h1": "IELTS vs PTE vs OET vs TOEFL: which English test should you take?",
   "heroText": "The test you take is usually decided for you: the institution you are applying to names the tests it accepts and the minimum score on each. What you can choose is which of the accepted tests fits your situation best. This page compares IELTS, PTE Academic, OET and TOEFL iBT side by side, with the Duolingo English Test as an also-considering option at the end. Here is the short version of how they differ.",
   "ctas": [
@@ -250,7 +250,7 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "IELTS vs PTE vs OET vs TOEFL: Which English Test?",
+        "headline": "IELTS vs PTE vs OET vs TOEFL: Which Test Is Easier?",
         "about": [
           "IELTS",
           "PTE Academic",
