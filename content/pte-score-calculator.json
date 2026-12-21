@@ -2,7 +2,7 @@
   "title": "PTE Score Calculator: Convert a PTE Score to an IELTS Band",
   "description": "Understand how a PTE Academic overall score relates to the four communicative skills scores, read a PTE score report, and convert it to an IELTS band.",
   "h1": "PTE Score Calculator",
-  "heroText": "Enter a PTE Academic overall score from 10 to 90 to get its IELTS band. The band is read from Pearson's published concordance table, with its source and check date.",
+  "heroText": "The site's converter turns a PTE Academic overall score from 10 to 90 into its IELTS band. The band is read from Pearson's published concordance table, with its source and check date.",
   "ctas": [
     {
       "label": "See the equivalent-score tables",
@@ -70,7 +70,7 @@
     {
       "id": "pte-to-ielts",
       "title": "Turn the overall score into an IELTS band: a worked example",
-      "body": "Two steps: take the overall score from your report, then match it in the concordance table. If you would rather not read the table by hand, the [pte score calculator](#converter) above does the matching for you. If you would rather read the whole mapping at once, or want to see the same scores against other tests as well, the [equivalent-score tables on /bands/](/bands/) are the reference. Two things to keep straight: always convert the overall score, and convert in the direction your form needs, because the table pairs a range of PTE scores with each band rather than a single number.",
+      "body": "Two steps: take the overall score from your report, then match it in the concordance table. If you would rather not read the table by hand, the [pte score calculator](/#converter) on the homepage does the matching for you. If you would rather read the whole mapping at once, or want to see the same scores against other tests as well, the [equivalent-score tables on /bands/](/bands/) are the reference. Two things to keep straight: always convert the overall score, and convert in the direction your form needs, because the table pairs a range of PTE scores with each band rather than a single number.",
       "items": [
         {
           "title": "Worked example",
@@ -104,7 +104,7 @@
     {
       "id": "check-the-requirement",
       "title": "Check the score requirement, not just the number",
-      "body": "A [pte academic score calculator](#converter) reads only the number you give it, so the requirement itself is yours to check.",
+      "body": "A [pte academic score calculator](/#converter) reads only the number you give it, so the requirement itself is yours to check.",
       "items": [
         {
           "title": "Check the requirement, not just the number",
