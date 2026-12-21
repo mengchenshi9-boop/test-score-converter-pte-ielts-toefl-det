@@ -1,11 +1,12 @@
-// /pte-score-calculator/ (guide): how the PTE Academic overall score is worked
-// out and read. Content only: the same header, footer, type and section
-// components as /ielts-vs-pte-vs-oet-vs-toefl/. Each section is a heading,
-// its prose, then its three points as equal-width cards.
+// /pte-score-calculator/ (tool page): the converter sits directly under the h1
+// (mounted exactly as on HomePage); the explanation follows below it. Same
+// header, footer, type and section components as the other guide pages.
 
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderRich } from "./rich";
 import type { NativeRouteProps } from "./registry";
+import ScoreConverter from "./ScoreConverter";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 type Item = { title: string; body: string };
 type Section = { id: string; title?: string; body?: string; items?: Item[] };
@@ -46,30 +47,24 @@ function GuideSection({ section }: { section: Section }) {
 export default function PteScoreCalculatorPage({ content, config }: NativeRouteProps) {
   const sections = content.sections as unknown as Section[];
   const ctas = content.ctas ?? [];
-  const primary = ctas.find((cta) => cta.primary) ?? null;
-  const quiet = ctas.filter((cta) => !cta.primary);
+  const t = uiStringsFor(config.language || "en");
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
         <article>
-          <div className="stage stage-slim">
+          <div className="stage" id="converter">
             <div className="container">
-              <div className="doc-col">
-                <h1>{content.h1}{" "}</h1>
-                <p className="lede">{renderRich(content.heroText)}{" "}</p>
-                <div className="section-actions">
-                  {primary ? (
-                    <a className="btn-primary" href={primary.href}>
-                      {primary.label}
-                    </a>
-                  ) : null}
-                  {quiet.map((cta) => (
-                    <a key={cta.href} className="quiet-link" href={cta.href}>
-                      {cta.label}
-                    </a>
-                  ))}
-                </div>
+              <h1>{content.h1}{" "}</h1>
+              <p className="lede">{renderRich(content.heroText)}{" "}</p>
+              <h2>PTE score calculator: enter your overall score</h2>
+              <ScoreConverter t={t} />{" "}
+              <div className="section-actions">
+                {ctas.map((cta) => (
+                  <a key={cta.href} className="quiet-link" href={cta.href}>
+                    {cta.label}
+                  </a>
+                ))}
               </div>
             </div>
           </div>
@@ -81,6 +76,7 @@ export default function PteScoreCalculatorPage({ content, config }: NativeRouteP
           {content.faq?.length ? (
             <section className="band" id="faq">
               <div className="container">
+                <h2>Common questions</h2>
                 <dl className="faq">
                   {content.faq.map((entry) => (
                     <div key={entry.question}>
