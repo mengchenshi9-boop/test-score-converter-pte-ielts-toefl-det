@@ -1,13 +1,11 @@
-// /pte-score-calculator/ (tool page): the converter sits directly under the h1
-// (mounted exactly as on HomePage); the explanation follows below it. Same
-// header, footer, type and section components as the other guide pages.
+// /pte-score-calculator/ (guide): the page teaches what the overall score is
+// and how it is matched to a band, then hands the reader to the converter on
+// the homepage (/#converter). The tool itself lives in one place, there.
 
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderRich } from "./rich";
-import type { NativeRouteProps } from "./registry";
-import ScoreConverter from "./ScoreConverter";
 import { uiStringsFor } from "@/lib/ui-strings";
-
+import type { NativeRouteProps } from "./registry";
 type Item = { title: string; body: string };
 type Section = { id: string; title?: string; body?: string; items?: Item[] };
 
@@ -57,9 +55,11 @@ export default function PteScoreCalculatorPage({ content, config }: NativeRouteP
             <div className="container">
               <h1>{content.h1}{" "}</h1>
               <p className="lede">{renderRich(content.heroText)}{" "}</p>
-              <h2>PTE score calculator: enter your overall score</h2>
-              <ScoreConverter t={t} />{" "}
+              <h2>Ready to convert your score?</h2>
               <div className="section-actions">
+                <a className="btn-primary" href="/#converter">
+                  {t.headerCta}
+                </a>
                 {ctas.map((cta) => (
                   <a key={cta.href} className="quiet-link" href={cta.href}>
                     {cta.label}
