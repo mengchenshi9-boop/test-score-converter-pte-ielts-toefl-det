@@ -1,0 +1,147 @@
+{
+  "title": "PTE Score Calculator: How the Overall Score Works",
+  "description": "Understand how a PTE Academic overall score relates to the four communicative skills scores, read a PTE score report, and convert it to an IELTS band.",
+  "h1": "How the PTE Academic overall score is worked out",
+  "heroText": "You have a PTE Academic score report in front of you and two questions: what does the overall number on the 10–90 scale actually mean, and how does it read on another test's scale? This page walks through how the overall score relates to your four communicative skills scores, how to find it on the report, and how to turn it into an IELTS band with a source you can trust. When you are ready, the converter on the homepage does the last step in seconds.",
+  "ctas": [
+    {
+      "label": "Convert a PTE score to IELTS",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the equivalent-score tables",
+      "href": "/bands/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-calculator-does",
+      "title": "What a PTE score calculator does",
+      "body": "PTE Academic reports one overall score on a 10–90 scale, built from your performance across the whole test, plus four communicative skills scores: listening, reading, speaking and writing, each on the same scale ([Pearson's score guide](https://www.pearsonpte.com/scoreguide), checked 2026-11-29). A PTE score calculator takes one of those numbers, usually the overall score, and shows you what it equals on another scale, most often the IELTS 0–9 band scale, using a published concordance table rather than a guess. It does not re-mark your test: it translates the number you already have.",
+      "items": [
+        {
+          "title": "The overall score",
+          "body": "A single number from 10 to 90 that summarises your performance on the whole test. This is the number institutions usually ask for."
+        },
+        {
+          "title": "The communicative skills scores",
+          "body": "Four separate scores, listening, reading, speaking and writing, each on the 10–90 scale, showing how you did in each skill."
+        },
+        {
+          "title": "What the calculator needs from you",
+          "body": "Just the overall score from your report, typed in. No upload of your score report and no account, and the result appears on the same screen with its source and check date."
+        }
+      ]
+    },
+    {
+      "id": "not-a-simple-average",
+      "title": "Why the overall score is not a simple average",
+      "body": "It is tempting to add the four skills scores, divide by four and expect the overall. It does not work that way. The overall score is not calculated from the four communicative skills scores alone: many task types in PTE Academic contribute to more than one skill at once, so a single answer can feed both your reading and your writing score. Pearson's scoring model is an item-response-theory based one that weighs every task, not a spreadsheet average of four numbers ([Pearson's score guide](https://www.pearsonpte.com/scoreguide), checked 2026-11-29). In plain words: the overall score and the skills scores are worked out together from your answers, side by side, rather than one being built from the other. So a profile of 74, 71, 78 and 69 does not have to produce an overall of 73, and the fact that it does not is not an error on your report.",
+      "items": [
+        {
+          "title": "Tasks feed more than one skill",
+          "body": "Because many tasks are integrated, one answer can count towards two communicative skills at once, so the four scores overlap in what they measure."
+        },
+        {
+          "title": "Tasks carry different weight",
+          "body": "The scoring model weighs task types differently rather than treating every question equally, which an arithmetic average cannot reflect."
+        },
+        {
+          "title": "What this means for you",
+          "body": "Read the overall score as the headline number and the skills scores as the breakdown beside it, and do not try to recompute one from the other."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-report",
+      "title": "How to read a PTE Academic score report",
+      "body": "The score report is one page with a clear structure, described in [Pearson's guide to understanding your score](https://www.pearsonpte.com/preparation-tips/understanding-your-pte-academic-score), checked 2026-11-29.",
+      "items": [
+        {
+          "title": "Find the overall score first",
+          "body": "It sits at the top of the report as a single number on the 10–90 scale. This is the figure almost every institution or visa table refers to."
+        },
+        {
+          "title": "Then the communicative skills",
+          "body": "Below the overall score are the four skills scores, listening, reading, speaking and writing, each on the same 10–90 scale, giving the per-skill breakdown."
+        },
+        {
+          "title": "Ignore nothing, but convert the overall",
+          "body": "If a form asks for a PTE score, enter the overall score, not the average of the four skills and not your best skill. The converter on the homepage expects the overall score too."
+        }
+      ]
+    },
+    {
+      "id": "where-the-concordance-comes-from",
+      "title": "Where the official PTE–IELTS concordance table comes from",
+      "body": "The link between the PTE Academic 10–90 scale and the IELTS 0–9 band scale is not this site's invention. It is the official concordance published by Pearson, based on joint research between Pearson and IELTS, which tabled which PTE overall score corresponds to each IELTS band ([the published concordance table](https://www.pearsonpte.com/pte-academic-concordance-table), checked 2026-11-29). It exists because institutions and visa routes that set an IELTS requirement needed a defensible way to accept a PTE score instead. This site's converter reads directly from that table, and every result it shows carries the source and the date the table was last checked. For the background on the two scales and how they relate, the [PTE–IELTS concordance page](/pte-ielts-concordance/) covers it in full.",
+      "items": [
+        {
+          "title": "Who publishes it",
+          "body": "Pearson, from research conducted jointly with IELTS, and it is the table institutions point to when they accept a PTE score against an IELTS requirement."
+        },
+        {
+          "title": "What it is used for",
+          "body": "Reading an IELTS band equivalent off a PTE overall score, in either direction, when an application form asks for the other test's scale."
+        },
+        {
+          "title": "How this site uses it",
+          "body": "The converter's numbers come straight from that published table, each with its source and check date, and are re-checked against it regularly."
+        }
+      ]
+    },
+    {
+      "id": "pte-to-ielts",
+      "title": "How to turn a PTE score into an IELTS band",
+      "body": "Two steps: take the overall score from your report, then match it in the concordance table. The fastest way is the [converter on the homepage](/): choose PTE Academic to IELTS, type the overall score, and the equivalent band appears on the same screen with the source and check date attached. If you would rather read the whole mapping at once, or want to see the same scores against other tests as well, the [equivalent-score tables on /bands/](/bands/) are the reference. Two things to keep straight: always convert the overall score, and convert in the direction your form needs, because the table pairs a range of PTE scores with each band rather than a single number.",
+      "items": [
+        {
+          "title": "Worked example",
+          "body": "A report with an overall score of 68 lands in the tabled range for IELTS 7.0. Type 68 into the converter and it returns the band with the concordance source and its check date. The skills scores beside it do not change this result."
+        },
+        {
+          "title": "Bands pair with ranges, not single numbers",
+          "body": "The concordance maps a band like 6.5 to a range of PTE overall scores, so several neighbouring PTE scores convert to the same band."
+        },
+        {
+          "title": "Check the requirement, not just the number",
+          "body": "Some institutions set a skills minimum alongside the overall score, so read what the form asks for before converting only the headline figure."
+        }
+      ]
+    },
+    {
+      "id": "validity",
+      "title": "Score validity and what the numbers do and do not say",
+      "body": "A PTE Academic score report is valid for two years, after which most institutions will not accept it ([Pearson's score guide](https://www.pearsonpte.com/scoreguide), checked 2026-11-29). What the numbers do say: how you performed on the tasks you were given, on the published scale, on the day you sat the test. What they do not say: how you would score on another day, or an exact equivalence between tests, the concordance is a research-based alignment of the two scales, not a promise that you would achieve that IELTS band if you sat IELTS tomorrow. And what this site does not say: this site is not affiliated with or endorsed by Pearson, IELTS or any other test provider. It is an independent, free converter that quotes the published tables with their sources and check dates, and the test providers remain the only authority on your own scores.",
+      "items": [
+        {
+          "title": "What the numbers say",
+          "body": "Your performance on one sitting of the test, reported on the 10–90 scale, aligned to IELTS bands through published research."
+        },
+        {
+          "title": "What they do not say",
+          "body": "A guaranteed result on another test, or an exact one-to-one equivalence, the concordance pairs each band with a range, not a point."
+        },
+        {
+          "title": "Who we are",
+          "body": "An independent free tool, not a test provider: every figure quoted here carries its official source and the date it was checked, so you can verify it yourself."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I calculate my overall PTE score from the four skills scores?",
+      "answer": "No. Because many tasks feed more than one skill and the scoring model weighs task types differently, the overall score cannot be reconstructed from the four skills scores by averaging or any other arithmetic. Read it from your report as printed."
+    },
+    {
+      "question": "Which score should I convert to IELTS: the overall or a skills score?",
+      "answer": "Convert the overall score, unless a form specifically names one communicative skill. The concordance table, and the converter on the homepage, are built on the overall score."
+    },
+    {
+      "question": "Is the converter free, and do I need an account?",
+      "answer": "It is completely free with no account, no quota and no upload of your score report. Type the score, read the equivalent on the same screen, with the source and check date attached."
+    }
+  ]
+}
