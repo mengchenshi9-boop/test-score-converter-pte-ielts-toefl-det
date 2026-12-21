@@ -250,6 +250,17 @@
       "navLabel": "PTE–IELTS concordance",
       "lastModified": "2026-12-07",
       "canonical": "/pte-ielts-concordance/"
+    },
+    {
+      "path": "/pte-score-calculator/",
+      "contentKey": "pte-score-calculator",
+      "role": "guide",
+      "title": "PTE Score Calculator: How the Overall Score Works",
+      "description": "Understand how a PTE Academic overall score relates to the four communicative skills scores, read a PTE score report, and convert it to an IELTS band.",
+      "index": true,
+      "navLabel": "PTE score calculator",
+      "lastModified": "2026-12-21",
+      "canonical": "/pte-score-calculator/"
     }
   ],
   "nav": [
@@ -268,6 +279,10 @@
     {
       "label": "PTE–IELTS concordance",
       "href": "/pte-ielts-concordance/"
+    },
+    {
+      "label": "PTE score calculator",
+      "href": "/pte-score-calculator/"
     }
   ],
   "navGroups": [],
@@ -1361,6 +1376,10 @@
         {
           "label": "TOEFL to IELTS",
           "href": "/toefl-to-ielts-conversion/"
+        },
+        {
+          "label": "PTE score calculator",
+          "href": "/pte-score-calculator/"
         }
       ]
     },
@@ -1385,7 +1404,7 @@
   "footerNote": "An independent site run by its owner, not affiliated with Pearson, IELTS, ETS or Duolingo. Equivalents are indicative - confirm the minimum with the institution you are applying to. Scores are converted in your browser and never stored.",
   "attribution": false,
   "analyticsTags": {
-   "ga4": "G-4CTJXSRN6C",
+    "ga4": "G-4CTJXSRN6C",
     "clarity": "zs8d93ro8n",
     "cloudflare": "19103d9f892e4f8ea59e984aa57c3f0f",
     "plausible": {
