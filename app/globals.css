@@ -307,7 +307,7 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
 @media (min-width: 901px) {
   .verdict-list li { display: grid; grid-template-columns: minmax(180px, 220px) minmax(0, 1fr); gap: 4px 24px; align-items: baseline; }
   .verdict-list li h3 { margin: 0; line-height: 1.55; }
-  .verdict-list li p { max-width: none; }
+  .verdict-list li p { max-width: 52ch; }
 }
 
 /* Source rows (how-conversions-work, TOEFL and DET pages): each item reads as
