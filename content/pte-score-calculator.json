@@ -1,14 +1,9 @@
 {
-  "title": "PTE Score Calculator: How the Overall Score Works",
+  "title": "PTE Score Calculator: Convert a PTE Score to an IELTS Band",
   "description": "Understand how a PTE Academic overall score relates to the four communicative skills scores, read a PTE score report, and convert it to an IELTS band.",
-  "h1": "How the PTE Academic overall score is worked out",
-  "heroText": "You have a PTE Academic score report in front of you and two questions: what does the overall number on the 10–90 scale actually mean, and how does it read on another test's scale? This page walks through how the overall score relates to your four communicative skills scores, how to find it on the report, and how to turn it into an IELTS band with a source you can trust. When you are ready, the converter on the homepage does the last step in seconds.",
+  "h1": "PTE Score Calculator",
+  "heroText": "Enter a PTE Academic overall score from 10 to 90 to get its IELTS band. The band is read from Pearson's published concordance table, with its source and check date.",
   "ctas": [
-    {
-      "label": "Convert a PTE score to IELTS",
-      "href": "/",
-      "primary": true
-    },
     {
       "label": "See the equivalent-score tables",
       "href": "/bands/"
@@ -55,7 +50,7 @@
     },
     {
       "id": "reading-the-report",
-      "title": "How to read a PTE Academic score report",
+      "title": "Find the overall score first, then the four skills",
       "body": "The score report is one page with a clear structure, described in [Pearson's guide to understanding your score](https://www.pearsonpte.com/preparation-tips/understanding-your-pte-academic-score), checked 2026-11-29.",
       "items": [
         {
@@ -73,9 +68,20 @@
       ]
     },
     {
+      "id": "pte-to-ielts",
+      "title": "Turn the overall score into an IELTS band: a worked example",
+      "body": "Two steps: take the overall score from your report, then match it in the concordance table. The fastest way is the [pte score calculator](#converter) above: choose PTE Academic to IELTS, type the overall score, and the equivalent band appears on the same screen with the source and check date attached. If you would rather read the whole mapping at once, or want to see the same scores against other tests as well, the [equivalent-score tables on /bands/](/bands/) are the reference. Two things to keep straight: always convert the overall score, and convert in the direction your form needs, because the table pairs a range of PTE scores with each band rather than a single number.",
+      "items": [
+        {
+          "title": "Worked example",
+          "body": "A report with an overall score of 68 lands in the tabled range for IELTS 7.0. Type 68 into the converter and it returns the band with the concordance source and its check date. The skills scores beside it do not change this result."
+        }
+      ]
+    },
+    {
       "id": "where-the-concordance-comes-from",
-      "title": "Where the official PTE–IELTS concordance table comes from",
-      "body": "The link between the PTE Academic 10–90 scale and the IELTS 0–9 band scale is not this site's invention. It is the official concordance published by Pearson, based on joint research between Pearson and IELTS, which tabled which PTE overall score corresponds to each IELTS band ([the published concordance table](https://www.pearsonpte.com/pte-academic-concordance-table), checked 2026-11-29). It exists because institutions and visa routes that set an IELTS requirement needed a defensible way to accept a PTE score instead. This site's converter reads directly from that table, and every result it shows carries the source and the date the table was last checked. For the background on the two scales and how they relate, the [PTE–IELTS concordance page](/pte-ielts-concordance/) covers it in full.",
+      "title": "Each band is a range, not a single number",
+      "body": "The link between the PTE Academic 10–90 scale and the IELTS 0–9 band scale is not this site's invention. It is the official concordance published by Pearson, based on joint research between Pearson and IELTS, which tabled which PTE overall score corresponds to each IELTS band ([the published concordance table](https://www.pearsonpte.com/pte-academic-concordance-table), checked 2026-11-29). It exists because institutions and visa routes that set an IELTS requirement needed a defensible way to accept a PTE score instead. This site's converter reads directly from that table, and every result it shows carries the source and the date the table was last checked. For the background on the two scales and how they relate, the [PTE–IELTS concordance page](/pte-ielts-concordance/) covers it in full. That is also why a pte overall score calculator returns one band for each neighbouring score, never a finer value.",
       "items": [
         {
           "title": "Who publishes it",
@@ -88,22 +94,18 @@
         {
           "title": "How this site uses it",
           "body": "The converter's numbers come straight from that published table, each with its source and check date, and are re-checked against it regularly."
-        }
-      ]
-    },
-    {
-      "id": "pte-to-ielts",
-      "title": "How to turn a PTE score into an IELTS band",
-      "body": "Two steps: take the overall score from your report, then match it in the concordance table. The fastest way is the [converter on the homepage](/): choose PTE Academic to IELTS, type the overall score, and the equivalent band appears on the same screen with the source and check date attached. If you would rather read the whole mapping at once, or want to see the same scores against other tests as well, the [equivalent-score tables on /bands/](/bands/) are the reference. Two things to keep straight: always convert the overall score, and convert in the direction your form needs, because the table pairs a range of PTE scores with each band rather than a single number.",
-      "items": [
-        {
-          "title": "Worked example",
-          "body": "A report with an overall score of 68 lands in the tabled range for IELTS 7.0. Type 68 into the converter and it returns the band with the concordance source and its check date. The skills scores beside it do not change this result."
         },
         {
           "title": "Bands pair with ranges, not single numbers",
           "body": "The concordance maps a band like 6.5 to a range of PTE overall scores, so several neighbouring PTE scores convert to the same band."
-        },
+        }
+      ]
+    },
+    {
+      "id": "check-the-requirement",
+      "title": "Check the score requirement, not just the number",
+      "body": "A [pte academic score calculator](#converter) reads only the number you give it, so the requirement itself is yours to check.",
+      "items": [
         {
           "title": "Check the requirement, not just the number",
           "body": "Some institutions set a skills minimum alongside the overall score, so read what the form asks for before converting only the headline figure."
@@ -112,7 +114,7 @@
     },
     {
       "id": "validity",
-      "title": "Score validity and what the numbers do and do not say",
+      "title": "Validity, and what a number cannot tell you",
       "body": "A PTE Academic score report is valid for two years, after which most institutions will not accept it ([Pearson's score guide](https://www.pearsonpte.com/scoreguide), checked 2026-11-29). What the numbers do say: how you performed on the tasks you were given, on the published scale, on the day you sat the test. What they do not say: how you would score on another day, or an exact equivalence between tests, the concordance is a research-based alignment of the two scales, not a promise that you would achieve that IELTS band if you sat IELTS tomorrow. And what this site does not say: this site is not affiliated with or endorsed by Pearson, IELTS or any other test provider. It is an independent, free converter that quotes the published tables with their sources and check dates, and the test providers remain the only authority on your own scores.",
       "items": [
         {
