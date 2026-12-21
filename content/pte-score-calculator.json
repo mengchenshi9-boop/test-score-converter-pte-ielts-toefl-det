@@ -21,7 +21,7 @@
         },
         {
           "title": "The communicative skills scores",
-          "body": "Four separate scores, listening, reading, speaking and writing, each on the 10–90 scale, showing how you did in each skill."
+          "body": "The same number your report prints as the overall score, typed in as it stands: the calculator does not average anything or take the skills scores, so you need nothing else from the report to use it."
         },
         {
           "title": "What the calculator needs from you",
@@ -70,7 +70,7 @@
     {
       "id": "pte-to-ielts",
       "title": "Turn the overall score into an IELTS band: a worked example",
-      "body": "Two steps: take the overall score from your report, then match it in the concordance table. The fastest way is the [pte score calculator](#converter) above: choose PTE Academic to IELTS, type the overall score, and the equivalent band appears on the same screen with the source and check date attached. If you would rather read the whole mapping at once, or want to see the same scores against other tests as well, the [equivalent-score tables on /bands/](/bands/) are the reference. Two things to keep straight: always convert the overall score, and convert in the direction your form needs, because the table pairs a range of PTE scores with each band rather than a single number.",
+      "body": "Two steps: take the overall score from your report, then match it in the concordance table. If you would rather not read the table by hand, the [pte score calculator](#converter) above does the matching for you. If you would rather read the whole mapping at once, or want to see the same scores against other tests as well, the [equivalent-score tables on /bands/](/bands/) are the reference. Two things to keep straight: always convert the overall score, and convert in the direction your form needs, because the table pairs a range of PTE scores with each band rather than a single number.",
       "items": [
         {
           "title": "Worked example",

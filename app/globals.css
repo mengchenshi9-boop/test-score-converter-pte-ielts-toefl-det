@@ -301,6 +301,14 @@ table.data tbody tr:last-child td, table.data tbody tr:last-child th { border-bo
 .verdict-list li { padding: 0; }
 .verdict-list h3 { font-size: 16px; margin: 0 0 4px; }
 .verdict-list p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); max-width: var(--measure-prose); }
+/* Post-launch scan structure: on wide screens each item is a label column
+   (bold phrase) beside its explanation, so the phrases can be read down the
+   page and one item opened at a time. Narrow screens keep the stack. */
+@media (min-width: 901px) {
+  .verdict-list li { display: grid; grid-template-columns: minmax(180px, 220px) minmax(0, 1fr); gap: 4px 24px; align-items: baseline; }
+  .verdict-list li h3 { margin: 0; line-height: 1.55; }
+  .verdict-list li p { max-width: none; }
+}
 
 /* Source rows (how-conversions-work, TOEFL and DET pages): each item reads as
    one scannable block in a card grid, never a packed wall of text. */
