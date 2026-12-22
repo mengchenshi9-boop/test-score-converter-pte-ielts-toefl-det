@@ -67,7 +67,7 @@
     {
       "id": "conservative-low",
       "title": "How the low end answers a minimum requirement",
-      "body": "A university or a visa body checks your score against one minimum. Checking against the band's low end is the safe side: if your PTE score reaches the mapped band's low end (55 for the 6.5 band, say), your score sits inside the band with room to spare; below it, nobody can promise the band."
+      "body": "A university or a visa body checks your score against one minimum, so a planning estimate is read against the mapped band's low end: if your PTE score reaches the mapped band's low end (55 for the 6.5 band, say), it sits inside the band on the published table; below it, the table gives no basis for the band. That reading is a plan, not a promise. Use this estimate for planning only. For an application, submit the official result for a test your program accepts, and check its overall and component-score requirements. A program may also require component (skills) scores — listening, reading, speaking, writing — that no overall conversion can replace; the concordance tables cover overall scores only."
     },
     {
       "id": "use-the-converter",
@@ -87,7 +87,7 @@
     },
     {
       "question": "Which number should I check a minimum against?",
-      "answer": "The number the converter prints on its answer slip. The section above, \"How the low end answers a minimum requirement\", walks through why that number is the safe side for a university or visa minimum."
+      "answer": "The number the converter prints on its answer slip, which is a planning estimate read off the published table. The section above, \"How the low end answers a minimum requirement\", walks through how to read it against a minimum. Use this estimate for planning only. For an application, submit the official result for a test your program accepts, and check its overall and component-score requirements."
     },
     {
       "question": "Why does the PTE table start at 24?",

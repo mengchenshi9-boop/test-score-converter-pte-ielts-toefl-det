@@ -2,7 +2,7 @@
   "title": "PTE to IELTS Calculator & Converter – PTE, IELTS, TOEFL, Duolingo",
   "description": "Convert a PTE score to IELTS with a free calculator. Includes TOEFL and Duolingo score equivalents, official sources and check dates. No sign-up.",
   "h1": "PTE to IELTS Converter",
-  "heroText": "Enter a score from any of the four big English proficiency tests (PTE Academic, IELTS, TOEFL iBT or the Duolingo English Test) and this PTE to IELTS converter shows its equivalent on the scale your application asks for. Every result carries the official source behind the number and the date it was checked, so you can put it on a form with confidence. Free, no account needed, and nothing you type leaves your browser.",
+  "heroText": "Enter a score from any of the four big English proficiency tests (PTE Academic, IELTS, TOEFL iBT or the Duolingo English Test) and this PTE to IELTS converter shows its equivalent on the scale your application asks for. Every result carries the official source behind the number and the date it was checked, so you can plan your next step; the estimate itself is not a submittable score. Use this estimate for planning only. For an application, submit the official result for a test your program accepts, and check its overall and component-score requirements. Free, no account needed, and nothing you type leaves your browser.",
   "ctas": [
     {
       "label": "Convert a score now",
@@ -42,7 +42,7 @@
     {
       "id": "data-sources",
       "title": "Where the numbers come from",
-      "body": "Every conversion is read off the test publishers' own concordance tables: the published comparisons that map one test's scale onto another's. The [pte–ielts concordance table](/pte-ielts-concordance/) is tabled in full on its own page.\n\nInstitutions set their own minimum scores, so treat every equivalent as indicative and confirm it with the place you are applying to.\n\nWhen the publishers update a table, the check date shown with every result moves with it.\n\nThis site is independent and not affiliated with Pearson, IELTS, ETS or Duolingo; see our [Terms of Use](/terms/).",
+      "body": "Every conversion is read off the test publishers' own concordance tables: the published comparisons that map one test's scale onto another's. The [pte–ielts concordance table](/pte-ielts-concordance/) is tabled in full on its own page.\n\nInstitutions set their own minimum scores, so treat every equivalent as indicative and confirm it with the place you are applying. Use this estimate for planning only. For an application, submit the official result for a test your program accepts, and check its overall and component-score requirements.\n\nWhen the publishers update a table, the check date shown with every result moves with it.\n\nThis site is independent and not affiliated with Pearson, IELTS, ETS or Duolingo; see our [Terms of Use](/terms/).",
       "items": [
         {
           "label": "PTE Academic",

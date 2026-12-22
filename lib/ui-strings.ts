@@ -55,6 +55,8 @@ const primary = {
   slipRecheckNote:
     "Couldn't re-verify this one against the original this round. Treat it as indicative and confirm with your university.",
   slipPrivacy: "Runs in your browser: your score never leaves this page.",
+  slipPlanningHint:
+    "Use this estimate for planning only. For an application, submit the official result for a test your program accepts, and check its overall and component-score requirements.",
   slipDownload: "Download the result (.txt)",
   slipDownloadSaved: "Saved: check your downloads",
   slipBookmark:

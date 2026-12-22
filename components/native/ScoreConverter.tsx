@@ -183,6 +183,7 @@ function SlipView({ r, t }: { r: ConversionOk; t: UiStrings }) {
         {" · "}
         {formatMessage(t.slipChecked, { date: CHECKED_ON })}
       </p>
+      <p className="hint" style={{ marginTop: 10 }}>{t.slipPlanningHint}</p>
       {rechecked.length > 0 ? (
         <div className="recheck">
           <span className="flag">

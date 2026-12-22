@@ -2,7 +2,7 @@
   "title": "PTE Score Calculator: Convert a PTE Score to an IELTS Band",
   "description": "Understand how a PTE Academic overall score relates to the four communicative skills scores, read a PTE score report, and convert it to an IELTS band.",
   "h1": "PTE Score Calculator",
-  "heroText": "The site's converter turns a PTE Academic overall score from 10 to 90 into its IELTS band. The band is read from Pearson's published concordance table, with its source and check date.",
+  "heroText": "The site's converter turns a PTE Academic overall score from 10 to 90 into its IELTS band. The band is read from Pearson's published concordance table, with its source and check date. Use this estimate for planning only. For an application, submit the official result for a test your program accepts, and check its overall and component-score requirements.",
   "ctas": [
     {
       "label": "See the equivalent-score tables",
@@ -89,7 +89,7 @@
         },
         {
           "title": "What it is used for",
-          "body": "Reading an IELTS band equivalent off a PTE overall score, in either direction, when an application form asks for the other test's scale."
+          "body": "Reading an IELTS band equivalent off a PTE overall score, in either direction, when an application form asks for the other test's scale. Use this estimate for planning only. For an application, submit the official result for a test your program accepts, and check its overall and component-score requirements."
         },
         {
           "title": "How this site uses it",
@@ -104,7 +104,7 @@
     {
       "id": "check-the-requirement",
       "title": "Check the score requirement, not just the number",
-      "body": "A [pte academic score calculator](/#converter) reads only the number you give it, so the requirement itself is yours to check.",
+      "body": "A [pte academic score calculator](/#converter) reads only the number you give it, so the requirement itself is yours to check. The overall conversion the calculator prints cannot stand in for component-score requirements, and it is not a score you can submit. Use this estimate for planning only. For an application, submit the official result for a test your program accepts, and check its overall and component-score requirements.",
       "items": [
         {
           "title": "Check the requirement, not just the number",
