@@ -30,8 +30,9 @@ export function ScoreReportFigure() {
         </div>
       </div>
       <figcaption>
-        A printed PTE Academic score report showing 79, and the equivalent
-        IELTS band {band} written in on the application form beside it.
+        A printed PTE Academic score report showing 79, beside an application
+        form that needs the official result a program accepts — the band{" "}
+        {band} here is a planning estimate, not something to submit.
       </figcaption>
     </figure>
   );
@@ -63,7 +64,7 @@ export function ConcordanceExcerpt() {
         </table>
       </div>
       <figcaption>
-        Source: Pearson plc 2021 concordance report,{" "}
+        Source: Pearson PTE Academic and IELTS Academic Concordance Study Summary, July 2025,{" "}
         <a href={SCALES.pte.sourceUrl} target="_blank" rel="noopener noreferrer">
           {SCALES.pte.sourceLinkLabel}
         </a>

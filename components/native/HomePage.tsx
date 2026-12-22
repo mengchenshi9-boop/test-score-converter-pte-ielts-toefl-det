@@ -42,7 +42,7 @@ function HomeSection({ section, actions }: { section: Section; actions?: ReactNo
             <Photo
               src="/images/application-form.jpg"
               alt="A hand fills in a printed form with a pen at a desk, laptop and notebooks beside it."
-              caption="Where the tables end: an application form waiting for the band the converter answers."
+              caption="Where the tables end: an application form that asks for an official result — the converter's estimate is for planning only."
             />
           </div>
           <div>
@@ -192,7 +192,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 sizes="(max-width: 900px) 92vw, 1096px"
                 src="/images/study-desk.jpg"
                 alt="A person works at a bright desk on a laptop, a letterboard sign reading Make it happen and a desk lamp beside them."
-                caption="A printed score report and the application form it feeds: the band the tool answers is the one those forms ask for, read off the publisher's own table, never guessed."
+                caption="A printed score report beside an application form: the estimate here plans the step; the form itself needs an official result."
               />
             </div>
           </div>
