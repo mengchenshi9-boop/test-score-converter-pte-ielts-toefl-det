@@ -89,7 +89,7 @@
         },
         {
           "title": "What it is used for",
-          "body": "Reading an IELTS band equivalent off a PTE overall score, in either direction, when an application form asks for the other test's scale. Use this estimate for planning only. For an application, submit the official result for a test your program accepts, and check its overall and component-score requirements."
+          "body": "Reading an IELTS band equivalent off a PTE overall score, in either direction, when an application form asks for the other test's scale."
         },
         {
           "title": "How this site uses it",
@@ -104,7 +104,7 @@
     {
       "id": "check-the-requirement",
       "title": "Check the score requirement, not just the number",
-      "body": "A [pte academic score calculator](/#converter) reads only the number you give it, so the requirement itself is yours to check. The overall conversion the calculator prints cannot stand in for component-score requirements, and it is not a score you can submit. Use this estimate for planning only. For an application, submit the official result for a test your program accepts, and check its overall and component-score requirements.",
+      "body": "A [pte academic score calculator](/#converter) reads only the number you give it, so the requirement itself is yours to check. The overall conversion the calculator prints cannot stand in for component-score requirements, and it is not a score you can submit.",
       "items": [
         {
           "title": "Check the requirement, not just the number",
