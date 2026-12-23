@@ -26,3 +26,38 @@ export function renderRich(text: string | undefined | null): ReactNode[] {
   if (last < text.length) nodes.push(text.slice(last));
   return nodes;
 }
+
+// A long intro reads as a wall of text; the copy can break itself into short
+// paragraphs and bold-led bullets with a blank line ("\n\n") between blocks.
+// Lines starting with "- " inside a block become one scannable list.
+export function renderRichBlocks(
+  text: string | undefined | null,
+  paragraphClass?: string,
+): ReactNode[] {
+  if (!text) return [];
+  // JSON copy sometimes carries literal "\n" (backslash-n) sequences instead
+  // of real newlines; normalise both so block and list detection work.
+  text = text.replace(/\\n/g, "\n");
+  const blocks: ReactNode[] = [];
+  let key = 0;
+  for (const block of text.split(/\n\n+/)) {
+    const trimmed = block.trim();
+    if (!trimmed) continue;
+    if (trimmed.split("\n").every((line) => line.trim().startsWith("- "))) {
+      blocks.push(
+        <ul key={key++} className="prose-list">
+          {trimmed.split("\n").map((line, i) => (
+            <li key={i}>{renderRich(line.trim().slice(2))}</li>
+          ))}
+        </ul>,
+      );
+    } else {
+      blocks.push(
+        <p key={key++} className={paragraphClass}>
+          {renderRich(trimmed)}
+        </p>,
+      );
+    }
+  }
+  return blocks;
+}

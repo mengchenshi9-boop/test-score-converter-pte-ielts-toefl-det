@@ -166,12 +166,21 @@ function sanitizeProse(value: string): string {
   return normalized
     .split(/\n{2,}/)
     .map((paragraph) =>
-      (paragraph.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
-        .map((sentence) => sentence.replace(/\s+/g, " ").trim())
+      // A single newline inside a paragraph is a line boundary (a bullet list
+      // is "- "-led lines); collapse whitespace only WITHIN a line so the
+      // line structure survives to renderRichBlocks (orq_r1y5dtoh1u).
+      paragraph
+        .split("\n")
+        .map((line) =>
+          (line.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+            .map((sentence) => sentence.replace(/\s+/g, " ").trim())
+            .filter(Boolean)
+            .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
+            .join(" ")
+            .trim()
+        )
         .filter(Boolean)
-        .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
-        .join(" ")
-        .trim()
+        .join("\n")
     )
     .filter(Boolean)
     .join("\n\n");
