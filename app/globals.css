@@ -867,6 +867,24 @@ section#faq .split-73 dl.faq { columns: 1; max-width: 560px; }
    45–75-chars-per-line measure as the rest of the reading text. */
 .test-cards p { max-width: var(--measure-prose); }
 .source-list li span { line-height: 1.55; }
+/* Scannable bold-led bullet lists (renderRichBlocks on long section intros). */
+.prose-list { margin: var(--space-3) 0; padding: 0; list-style: none; }
+.prose-list li {
+  position: relative;
+  padding-left: 18px;
+  margin: 0 0 10px;
+}
+.prose-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent, #2f6f5f);
+}
+
 /* Contact item bodies: one short line each, never a wide run. */
 .help-list p { max-width: 480px; }
 

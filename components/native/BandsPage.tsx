@@ -5,7 +5,7 @@
 // tables use; jump links stay quiet under the primary action.
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { BandTable } from "./BandTable";
-import { renderRich } from "./rich";
+import { renderRich, renderRichBlocks } from "./rich";
 import { BANDS } from "../../lib/scores";
 import type { NativeRouteProps } from "./registry";
 
@@ -129,7 +129,7 @@ function BandsSection({ section }: { section: Section }) {
       <div className="container">
         <h2>{section.title}{" "}</h2>
         <div className={"table-split" + (asideBlock ? " split-73" : "")}>
-          <p className="section-intro">{renderRich(section.body ?? "")}{" "}</p>
+          <div className="section-intro">{renderRichBlocks(section.body, undefined)}{" "}</div>
           {isTable ? (
             <>
               {itemsBlock}
