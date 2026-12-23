@@ -109,7 +109,7 @@
     {
       "id": "check-your-score",
       "title": "Check your own score",
-      "body": "The converter on the home page does this for any score: pick TOEFL iBT, enter the printed 0–120 value, and it answers with the band read off the official rows above, at the low end of the range, with the source and check date on the slip. Working from a PTE score instead? The [pte–ielts concordance table](/pte-ielts-concordance/) sits on its own page.",
+      "body": "The converter on the home page does this for any score: pick TOEFL iBT, enter the printed 0–120 value, and it answers with the band read off the official rows above, at the low end of the range, with the source and check date on the slip. Working from a PTE score instead? The [pte–ielts concordance table](/pte-ielts-concordance/) sits on its own page. Holding a DET score instead? The [duolingo to ielts](/duolingo-english-test-ielts-equivalent/) equivalent is tabled on its own page.",
       "cta": {
         "label": "Convert your TOEFL score",
         "href": "/#converter"
