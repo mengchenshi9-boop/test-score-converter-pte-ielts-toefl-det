@@ -261,6 +261,17 @@
       "navLabel": "PTE score calculator",
       "lastModified": "2026-12-21",
       "canonical": "/pte-score-calculator/"
+    },
+    {
+      "path": "/ielts-toefl-score-comparison/",
+      "contentKey": "ielts-toefl-score-comparison",
+      "role": "compare",
+      "title": "IELTS vs TOEFL Score Comparison: Bands to TOEFL iBT",
+      "description": "Compare IELTS band scores with TOEFL iBT scores on the published scales: the 0–120 total before 2026 and the new 1–6 scale from January 2026, with cited sources.",
+      "index": true,
+      "navLabel": "IELTS vs TOEFL scores",
+      "lastModified": "2026-12-24",
+      "canonical": "/ielts-toefl-score-comparison/"
     }
   ],
   "nav": [
@@ -283,6 +294,10 @@
     {
       "label": "PTE score calculator",
       "href": "/pte-score-calculator/"
+    },
+    {
+      "label": "IELTS vs TOEFL scores",
+      "href": "/ielts-toefl-score-comparison/"
     }
   ],
   "navGroups": [],
@@ -1375,8 +1390,12 @@
         },
         {
           "label": "TOEFL to IELTS",
-          "href": "/toefl-to-ielts-conversion/"
-        },
+      "href": "/toefl-to-ielts-conversion/"
+     },
+     {
+      "label": "IELTS vs TOEFL scores",
+      "href": "/ielts-toefl-score-comparison/"
+     },
         {
           "label": "PTE score calculator",
           "href": "/pte-score-calculator/"

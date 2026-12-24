@@ -14,6 +14,7 @@ import DuolingoIeltsEquivalentPage from "./DuolingoIeltsEquivalentPage";
 import ToeflToIeltsConversionPage from "./ToeflToIeltsConversionPage";
 import PteIeltsConcordancePage from "./PteIeltsConcordancePage";
 import PteScoreCalculatorPage from "./PteScoreCalculatorPage";
+import IeltsToeflScoreComparisonPage from "./IeltsToeflScoreComparisonPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -36,5 +37,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/toefl-to-ielts-conversion/": ToeflToIeltsConversionPage,
   "/pte-ielts-concordance/": PteIeltsConcordancePage,
   "/pte-score-calculator/": PteScoreCalculatorPage,
+  "/ielts-toefl-score-comparison/": IeltsToeflScoreComparisonPage,
 };
 
