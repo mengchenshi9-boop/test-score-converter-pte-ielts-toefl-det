@@ -1,12 +1,12 @@
 {
-  "title": "TOEFL to IELTS Conversion – Score Table & Instant Converter",
+  "title": "TOEFL to IELTS Conversion – Score Tables, Old 0–120 & New 1–6 Scales",
   "description": "Convert a TOEFL iBT score to its IELTS equivalent: the old 0–120 table (ETS RR-25-02 Table 8) and the official new 1–6 scale, each named by source and check date.",
   "h1": "TOEFL to IELTS conversion",
   "heroText": "To convert a TOEFL score to an IELTS band, first ask when the test was taken: tests taken before 21 January 2026 were scored on the 0–120 scale, tests taken on or after that date on the new 1–6 scale. Each scale has its own table on this page, read off ETS's published comparisons, and each caption names its source and the date it was checked.",
   "ctas": [
     {
-      "label": "Convert your TOEFL score",
-      "href": "/",
+      "label": "Find your TOEFL score in the tables",
+      "href": "/toefl-to-ielts-conversion/#toefl-table",
       "primary": true
     }
   ],
@@ -31,7 +31,7 @@
     {
       "id": "old-reports",
       "timeline": true,
-      "title": "How to read a score report printed before January 2026",
+      "title": "How to read a score report from a test taken before 21 January 2026",
       "body": "**Before 21 January 2026:** every report shows a TOEFL iBT total on the 0–120 scale, the four section scores added together, with no band beside it.\n\n**Converting that total:** a test taken before 21 January 2026 reads off the old-scale table above, whatever year the report is printed in.\n\n**What follows:** the timeline below marks the change of scale; the sections after it give each table in full and the worked examples.",
       "photo": {
         "src": "/images/deadline-clock-still.jpg",
@@ -81,8 +81,8 @@
       "title": "For study and planning",
       "body": "The two tables on this page are read off ETS's published comparisons and are for study and planning only. For an application, submit the official result for a test your program accepts, and check its overall and component-score requirements. Working from a PTE score instead? The [pte–ielts concordance table](/pte-ielts-concordance/) sits on its own page. Holding a DET score instead? The [duolingo to ielts](/duolingo-english-test-ielts-equivalent/) equivalent is tabled on its own page. Want the whole scale side by side rather than one converted score? The [IELTS vs TOEFL score comparison](/ielts-toefl-score-comparison/) is tabled on its own page.",
       "cta": {
-        "label": "Convert your TOEFL score",
-        "href": "/#converter"
+        "label": "Find your TOEFL score in the tables",
+        "href": "/toefl-to-ielts-conversion/#toefl-table"
       }
     },
     {
@@ -123,7 +123,7 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "TOEFL to IELTS Conversion – Score Table & Instant Converter",
+        "name": "TOEFL to IELTS Conversion – Score Tables, Old 0–120 & New 1–6 Scales",
         "publisher": {
           "@type": "Organization",
           "name": "Pte to Ielts Converter"
