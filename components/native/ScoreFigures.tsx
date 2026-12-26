@@ -44,7 +44,7 @@ export function ConcordanceExcerpt() {
     <figure className="concord-fig">
       <div className="table-card concord-card">
         <table className="data concord-table">
-          <caption>The Pearson concordance rows this converter reads, middle bands</caption>
+          <caption>The <a href="/pte-ielts-concordance/">Pearson concordance rows</a> this converter reads, middle bands</caption>
           <thead>
             <tr>
               <th scope="col">IELTS band</th>
