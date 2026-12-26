@@ -1,0 +1,73 @@
+{
+  "title": "IELTS vs TOEFL Score Comparison: Bands to TOEFL iBT",
+  "description": "Compare IELTS band scores with TOEFL iBT scores on the published scales: the 0–120 total before 2026 and the new 1–6 scale from January 2026, with cited sources.",
+  "h1": "IELTS vs TOEFL Score Comparison",
+  "heroText": "You have an IELTS band and want to know what it means on the TOEFL iBT scale, or the other way round. On ETS's published concordance, IELTS 6.5 sits beside TOEFL iBT 79–93, and the full table is below — with one honest caveat up front: any figure that crosses from one test's scale to the other is an estimate for planning, not a substitute for the official result. IELTS and TOEFL are built by different publishers, so no cross-test number is an equivalence. For a specific score in either direction, use the converter on the homepage or the [TOEFL to IELTS conversion](/toefl-to-ielts-conversion/) page.",
+  "ctas": [
+    {
+      "label": "Convert a score now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "TOEFL to IELTS conversion",
+      "href": "/toefl-to-ielts-conversion/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "which-scale",
+      "title": "First: which TOEFL scale applies to your score?",
+      "body": "TOEFL iBT is currently in a scale transition, so the comparison splits into two eras. Check the test date on your score report before reading any table:\n\n- **Tests taken before January 2026** report a total on the 0–120 scale.\n- **Tests taken from January 2026 onward** report on the new 1–6 scale in half-point steps, with the comparable 0–120 value still printed on score reports during a two-year transition ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)).\n\nBoth eras are tabled separately below, each against its own cited source. The two tables are never merged: a 0–120 value back-derived into a 1–6 row would be an invented number."
+    },
+    {
+      "id": "table-0-120",
+      "title": "IELTS bands against TOEFL iBT 0–120 (pre-2026 scale)",
+      "body": "This is the long-standing concordance, rendered as ETS published it. Every row is a range on both sides, because a single IELTS half-band covers a span of TOEFL totals. Read across from the band on your report, or up from the total, to get a planning figure.\n\n**Source:** ETS, TOEFL iBT score comparison. **Checked:** 29 November 2026.\n\n| IELTS band | TOEFL iBT total (0–120) |\n|---|---|\n| 9.0 | 118–120 |\n| 8.5 | 115–117 |\n| 8.0 | 110–114 |\n| 7.5 | 102–109 |\n| 7.0 | 94–101 |\n| 6.5 | 79–93 |\n| 6.0 | 60–78 |\n| 5.5 | 46–59 |\n| 5.0 | 35–45 |\n| 4.5 | 31–34 |\n| 4.0 | 32 or below on section scores — see ETS's table for the section-level rows |\n| below 4.0 | 0–31 |\n\nThe bottom rows are where back-derivation is most tempting and least reliable: at low scores the two tests' section weightings diverge, so ETS publishes those rows section by section rather than as a clean total. We reproduce what is published and leave the rest alone. The [TOEFL to IELTS conversion](/toefl-to-ielts-conversion/) page carries this table in the reverse direction."
+    },
+    {
+      "id": "table-1-6",
+      "title": "IELTS bands against the new TOEFL iBT 1–6 scale (from January 2026)",
+      "body": "From January 2026, each TOEFL iBT section is scored 1–6, and the overall score is the average of the four sections rounded to the nearest half band — not a sum out of 120 ([ETS](https://www.ets.org/toefl/score-users/ibt/compare-scores.html)). During the two-year transition, score reports also print the comparable 0–120 value.\n\n**What we can honestly table today:** for scores from January 2026 onward, the reliable route is via the comparable 0–120 value printed on the report — take that number to the pre-2026 table above. ETS's published comparison material for the new 1–6 scale is organised section by section, and where it gives no IELTS band directly beside a 1–6 overall value, we do not back-derive one to fill the gap.\n\n**Source:** ETS, TOEFL iBT score comparison (new scale). **Checked:** 29 November 2026. **Note:** this section is version-dependent content on the 90-day review cadence — as ETS publishes band-to-1–6 rows, they are added here with their own check date, never interpolated.\n\nIf your application asks for a TOEFL score on the new scale and you hold an IELTS band, the planning estimate for the transition period is the 0–120 row above plus the comparable value ETS prints on your report."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "Say your IELTS report shows **6.5 overall** and a program's old-equivalent requirement is TOEFL iBT 80.\n\n1. Find 6.5 in the left column of the pre-2026 table above.\n2. Read across: the checked row gives **79–93** on the 0–120 total.\n3. Compare: 80 falls inside that range, so as a planning estimate your band sits at or above that threshold — worth confirming against the program's component-score requirements, not just its total.\n4. If the application form asks for the new 1–6 score instead, use the comparable 0–120 value printed on the transition-era report and check the program's stated 1–6 requirement directly with the program.\n\nNotice what the estimate is not: it is not a TOEFL score. You cannot submit 79–93 as a TOEFL total — the range exists because concordance maps bands to spans, not point to point."
+    },
+    {
+      "id": "why-not-exact",
+      "title": "Why the two scales can never match exactly",
+      "body": "IELTS bands and TOEFL scores come from different publishers — IELTS from the British Council, IDP and Cambridge; TOEFL from ETS — who build and calibrate their tests independently. A concordance is a statistical comparison between those two calibrations, so every row carries spread: that is why the table maps one band to a range of totals rather than a single number. Three practical limits follow:\n\n- **Ranges, not points.** If your TOEFL total falls mid-range, the matching band is the row you are in, not a decimal you can calculate.\n- **Component scores are their own question.** A program can require an IELTS 6.5 with no component below 6.0; a total-score concordance says nothing about whether your four TOEFL sections meet that.\n- **No equivalence claim.** Neither publisher treats the table as saying the tests are interchangeable. Treat every cross-test figure on this page as an estimate for planning."
+    },
+    {
+      "id": "planning-use",
+      "title": "Using this comparison in a real application",
+      "body": "For a binding decision, the comparison is an aid, never sufficient. The safe sequence:\n\n1. **Submit the official result for a test the program accepts.** If it accepts both IELTS and TOEFL, submitting your existing score avoids the conversion question entirely.\n2. **Check the program's requirements yourself** — the overall minimum and any component minimums, published by the program, not inferred from a concordance table.\n3. **If the form only accepts the other test's scale**, ask the admissions office how they want a cross-test estimate handled before you rely on one.\n\nNeither ETS nor the IELTS partners adjudicate conversions for individual applicants; that call belongs to the institution asking for the score."
+    },
+    {
+      "id": "convert",
+      "title": "Convert a specific score",
+      "body": "The tables here give you the shape of the scales; the tools give you a single row. Enter a score on the [homepage converter](/) to get its equivalent in the other direction, with the official source and check date shown alongside every result — the same sourcing discipline as the tables above. The [TOEFL to IELTS conversion](/toefl-to-ielts-conversion/) page carries the full 0–120 table in the TOEFL-to-IELTS direction, and this page is linked from there for readers starting from an IELTS band."
+    },
+    {
+      "id": "sources-and-review",
+      "title": "Sources and when this page is re-checked",
+      "body": "Sources cited on this page: [ETS, TOEFL iBT score comparison](https://www.ets.org/toefl/score-users/ibt/compare-scores.html) (both the 0–120 concordance and the January 2026 1–6 scale), [ETS, TOEFL iBT tests](https://www.ets.org/toefl.html) (scale transition and score reporting), and [IELTS](https://www.ielts.org/) (band scoring by the British Council, IDP and Cambridge). The page was last updated on 29 November 2026. Both tables carry a check date of 29 November 2026. The 1–6 scale section is flagged as version-dependent and sits on the 90-day review cadence: it is re-verified against ETS's published material each cycle, and new band-to-1–6 rows appear only when ETS publishes them."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is IELTS 7.0 the same as TOEFL 100?",
+      "answer": "As a planning estimate, IELTS 7.0 sits beside TOEFL iBT 94–101 on ETS's published concordance, so a total of 100 falls within that band's range — but it is a range, not an equivalence. Admissions decisions should rest on the official result for a test the program accepts."
+    },
+    {
+      "question": "My score report shows both a 1–6 score and a 0–120 value. Which do I use?",
+      "answer": "Both are printed during the two-year transition after January 2026. Use whichever scale the program's requirement is written in; if you need the other scale for planning, the comparable 0–120 value reads directly against the pre-2026 table on this page."
+    },
+    {
+      "question": "Can a university reject my score because a conversion table suggested it met the requirement?",
+      "answer": "Yes. Institutions set and adjudicate their own requirements, and a concordance estimate is not an official result on the required scale. Always confirm with the program before relying on a cross-test figure."
+    }
+  ]
+}
